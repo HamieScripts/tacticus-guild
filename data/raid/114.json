@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1795936543,
+  "fetchedOn": 1795943766,
   "season": 114,
   "seasonConfigId": "guild_boss_season_config_5",
   "guild": {
@@ -27766,6 +27766,84 @@
         "unitId": "tyranBiovore",
         "power": 16046
       }
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 8193,
+      "damageType": "Bomb",
+      "remainingHp": 39437310,
+      "maxHp": 45000000,
+      "startedOn": 1795940801,
+      "completedOn": 1795940801,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 110614,
+      "damageType": "Battle",
+      "remainingHp": 39326696,
+      "maxHp": 45000000,
+      "startedOn": 1795942296,
+      "completedOn": 1795942389,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 270675
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 671402
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 380834
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 380022
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 143378
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 370
+      }
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 9523,
+      "damageType": "Bomb",
+      "remainingHp": 39317173,
+      "maxHp": 45000000,
+      "startedOn": 1795942393,
+      "completedOn": 1795942393,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
