@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1795968954,
+  "fetchedOn": 1795976256,
   "season": 114,
   "seasonConfigId": "guild_boss_season_config_5",
   "guild": {
@@ -28509,6 +28509,48 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 370
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 193805,
+      "damageType": "Battle",
+      "remainingHp": 36423046,
+      "maxHp": 45000000,
+      "startedOn": 1795975015,
+      "completedOn": 1795975138,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 734271
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 942815
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 889839
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 906661
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 476066
       }
     }
   ]
