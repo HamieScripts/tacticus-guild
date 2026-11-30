@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796073358,
+  "fetchedOn": 1796080489,
   "season": 114,
   "seasonConfigId": "guild_boss_season_config_5",
   "guild": {
@@ -30718,6 +30718,84 @@
         "unitId": "tyranBiovore",
         "power": 105653
       }
+    },
+    {
+      "userId": "3062a0b8-d318-44a8-a8f2-fe239835c307",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 8541,
+      "damageType": "Bomb",
+      "remainingHp": 27116220,
+      "maxHp": 45000000,
+      "startedOn": 1796077956,
+      "completedOn": 1796077956,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "3062a0b8-d318-44a8-a8f2-fe239835c307",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 40490,
+      "damageType": "Battle",
+      "remainingHp": 27075730,
+      "maxHp": 45000000,
+      "startedOn": 1796077965,
+      "completedOn": 1796078097,
+      "heroDetails": [
+        {
+          "unitId": "ultraTitus",
+          "power": 537167
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 625276
+        },
+        {
+          "unitId": "blackTerminator",
+          "power": 749423
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 521340
+        },
+        {
+          "unitId": "astraOrdnance",
+          "power": 716346
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 20019
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 9955,
+      "damageType": "Bomb",
+      "remainingHp": 27065775,
+      "maxHp": 45000000,
+      "startedOn": 1796078803,
+      "completedOn": 1796078803,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
