@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796001525,
+  "fetchedOn": 1796008894,
   "season": 114,
   "seasonConfigId": "guild_boss_season_config_5",
   "guild": {
@@ -29283,6 +29283,108 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 152768
+      }
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 9008,
+      "damageType": "Bomb",
+      "remainingHp": 32709899,
+      "maxHp": 45000000,
+      "startedOn": 1796006432,
+      "completedOn": 1796006432,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 229307,
+      "damageType": "Battle",
+      "remainingHp": 32480592,
+      "maxHp": 45000000,
+      "startedOn": 1796006436,
+      "completedOn": 1796006530,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 663817
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 850369
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 702792
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 730423
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 954936
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 667836
+      }
+    },
+    {
+      "userId": "3062a0b8-d318-44a8-a8f2-fe239835c307",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 61921,
+      "damageType": "Battle",
+      "remainingHp": 32418671,
+      "maxHp": 45000000,
+      "startedOn": 1796006970,
+      "completedOn": 1796007122,
+      "heroDetails": [
+        {
+          "unitId": "ultraTitus",
+          "power": 537167
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 625276
+        },
+        {
+          "unitId": "blackTerminator",
+          "power": 749423
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 521340
+        },
+        {
+          "unitId": "astraOrdnance",
+          "power": 716346
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 20019
       }
     }
   ]
