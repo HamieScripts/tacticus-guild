@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796106909,
+  "fetchedOn": 1796110069,
   "season": 114,
   "seasonConfigId": "guild_boss_season_config_5",
   "guild": {
@@ -31863,6 +31863,48 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 73768
+      }
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 75626,
+      "damageType": "Battle",
+      "remainingHp": 22422462,
+      "maxHp": 45000000,
+      "startedOn": 1796108521,
+      "completedOn": 1796108594,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 501668
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 244289
+        },
+        {
+          "unitId": "blackTerminator",
+          "power": 762603
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 506810
+        },
+        {
+          "unitId": "thousTerminator",
+          "power": 986508
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 3448
       }
     }
   ]
