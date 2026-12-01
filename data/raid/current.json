@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796088574,
+  "fetchedOn": 1796095565,
   "season": 114,
   "seasonConfigId": "guild_boss_season_config_5",
   "guild": {
@@ -31431,6 +31431,90 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 85
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 120846,
+      "damageType": "Battle",
+      "remainingHp": 23342844,
+      "maxHp": 45000000,
+      "startedOn": 1796093046,
+      "completedOn": 1796093140,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 196189
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 182320
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 263370
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 789374
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 884233
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 73768
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Mythic",
+      "damageDealt": 52572,
+      "damageType": "Battle",
+      "remainingHp": 23290272,
+      "maxHp": 45000000,
+      "startedOn": 1796093180,
+      "completedOn": 1796093244,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 196189
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 182320
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 263370
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 789374
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 884233
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 73768
       }
     }
   ]
