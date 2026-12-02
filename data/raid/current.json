@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796231973,
+  "fetchedOn": 1796236011,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -1338,6 +1338,48 @@
       "machineOfWarDetails": {
         "unitId": "tauBroadside",
         "power": 1030
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 3,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Epic",
+      "damageDealt": 776646,
+      "damageType": "Battle",
+      "remainingHp": 1250031,
+      "maxHp": 2080000,
+      "startedOn": 1796232850,
+      "completedOn": 1796233034,
+      "heroDetails": [
+        {
+          "unitId": "tauCrisis",
+          "power": 870510
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 534802
+        },
+        {
+          "unitId": "eldarLhykhis",
+          "power": 725010
+        },
+        {
+          "unitId": "admecManipulus",
+          "power": 531544
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 532273
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 476066
       }
     }
   ]
