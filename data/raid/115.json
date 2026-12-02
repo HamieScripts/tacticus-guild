@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796246478,
+  "fetchedOn": 1796249985,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -1464,6 +1464,174 @@
       "machineOfWarDetails": {
         "unitId": "tauBroadside",
         "power": 1030
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 3,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Epic",
+      "damageDealt": 502751,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 2080000,
+      "startedOn": 1796247512,
+      "completedOn": 1796247900,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 589955
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 113138
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 493407
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 105680
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss3TyranTervigonGorgon",
+      "type": "TervigonGorgon",
+      "rarity": "Legendary",
+      "damageDealt": 809856,
+      "damageType": "Battle",
+      "remainingHp": 4190144,
+      "maxHp": 5000000,
+      "startedOn": 1796248896,
+      "completedOn": 1796249043,
+      "heroDetails": [
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 571241
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 688826
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 717167
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 742272
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 742353
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 11623
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss3TyranTervigonGorgon",
+      "type": "TervigonGorgon",
+      "rarity": "Legendary",
+      "damageDealt": 961995,
+      "damageType": "Battle",
+      "remainingHp": 3228149,
+      "maxHp": 5000000,
+      "startedOn": 1796249061,
+      "completedOn": 1796249187,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 717167
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 742353
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 571241
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 742272
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 688826
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 11623
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 4,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss3TyranTervigonGorgon",
+      "type": "TervigonGorgon",
+      "rarity": "Legendary",
+      "damageDealt": 834290,
+      "damageType": "Battle",
+      "remainingHp": 2393859,
+      "maxHp": 5000000,
+      "startedOn": 1796249440,
+      "completedOn": 1796249714,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 493407
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 113138
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 516106
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 9411
       }
     }
   ]
