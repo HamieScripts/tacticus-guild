@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796322204,
+  "fetchedOn": 1796325468,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -3768,6 +3768,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 370
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 232856,
+      "damageType": "Battle",
+      "remainingHp": 380612,
+      "maxHp": 10000000,
+      "startedOn": 1796324282,
+      "completedOn": 1796324546,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 182320
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 231580
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 789374
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 884233
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 263370
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 73768
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 323247,
+      "damageType": "Battle",
+      "remainingHp": 57365,
+      "maxHp": 10000000,
+      "startedOn": 1796324573,
+      "completedOn": 1796324728,
+      "heroDetails": [
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 463846
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 349563
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 555561
+        },
+        {
+          "unitId": "lostaBile",
+          "power": 71490
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 604704
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 23776
       }
     }
   ]
