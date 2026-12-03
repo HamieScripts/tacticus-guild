@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796332698,
+  "fetchedOn": 1796339986,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -4056,6 +4056,168 @@
       "machineOfWarDetails": {
         "unitId": "ultraDreadnought",
         "power": 22222
+      }
+    },
+    {
+      "userId": "c47778d3-3a3c-4cc0-b405-3aed0d993c45",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 8354,
+      "damageType": "Bomb",
+      "remainingHp": 12471546,
+      "maxHp": 12500000,
+      "startedOn": 1796337839,
+      "completedOn": 1796337839,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "c47778d3-3a3c-4cc0-b405-3aed0d993c45",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 328748,
+      "damageType": "Battle",
+      "remainingHp": 12142798,
+      "maxHp": 12500000,
+      "startedOn": 1796337848,
+      "completedOn": 1796338072,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 629072
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 490666
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 691708
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 641490
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 589581
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 504
+      }
+    },
+    {
+      "userId": "957d53a7-f24e-4e91-bcf9-078919628720",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss7MiniBoss2AstraOrdnance",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 9006,
+      "damageType": "Bomb",
+      "remainingHp": 990994,
+      "maxHp": 1000000,
+      "startedOn": 1796338326,
+      "completedOn": 1796338326,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "957d53a7-f24e-4e91-bcf9-078919628720",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss7MiniBoss2AstraOrdnance",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 143950,
+      "damageType": "Battle",
+      "remainingHp": 847044,
+      "maxHp": 1000000,
+      "startedOn": 1796338330,
+      "completedOn": 1796338416,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 486270
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 214090
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 419497
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 59827
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 211611
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1701
+      }
+    },
+    {
+      "userId": "957d53a7-f24e-4e91-bcf9-078919628720",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss7MiniBoss2AstraOrdnance",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 136799,
+      "damageType": "Battle",
+      "remainingHp": 710245,
+      "maxHp": 1000000,
+      "startedOn": 1796338426,
+      "completedOn": 1796338501,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 486270
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 214090
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 419497
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 59827
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 211611
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1701
       }
     }
   ]
