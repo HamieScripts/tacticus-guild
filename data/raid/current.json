@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796289832,
+  "fetchedOn": 1796296872,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -3240,6 +3240,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 476066
+      }
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 9671,
+      "damageType": "Bomb",
+      "remainingHp": 5281941,
+      "maxHp": 10000000,
+      "startedOn": 1796295631,
+      "completedOn": 1796295631,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 622070,
+      "damageType": "Battle",
+      "remainingHp": 4659871,
+      "maxHp": 10000000,
+      "startedOn": 1796295653,
+      "completedOn": 1796295815,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 850369
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 992667
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 730423
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 677048
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 994976
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 667836
       }
     }
   ]
