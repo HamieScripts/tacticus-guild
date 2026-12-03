@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796258944,
+  "fetchedOn": 1796261430,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -2320,6 +2320,147 @@
       "completedOn": 1796258918,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 198376,
+      "damageType": "Battle",
+      "remainingHp": 205246,
+      "maxHp": 7500000,
+      "startedOn": 1796259206,
+      "completedOn": 1796259367,
+      "heroDetails": [
+        {
+          "unitId": "eldarAutarch",
+          "power": 219584
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 105607
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 764878
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 196510
+        }
+      ],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss6MiniBoss1TyranNeurothrope",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 185649,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 600000,
+      "startedOn": 1796259268,
+      "completedOn": 1796259359,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 316024
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 335668
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 87985
+        },
+        {
+          "unitId": "orksRuntherd",
+          "power": 75975
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 1312
+      }
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 10374,
+      "damageType": "Bomb",
+      "remainingHp": 194872,
+      "maxHp": 7500000,
+      "startedOn": 1796259798,
+      "completedOn": 1796259798,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 194872,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 7500000,
+      "startedOn": 1796259852,
+      "completedOn": 1796260081,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 199983
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 154373
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 238032
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 366547
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 7276
+      }
     }
   ]
 }
