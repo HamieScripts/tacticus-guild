@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796390172,
+  "fetchedOn": 1796393860,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -5904,6 +5904,66 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 1312
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 8201,
+      "damageType": "Bomb",
+      "remainingHp": 2000896,
+      "maxHp": 12500000,
+      "startedOn": 1796393012,
+      "completedOn": 1796393012,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 585209,
+      "damageType": "Battle",
+      "remainingHp": 1415687,
+      "maxHp": 12500000,
+      "startedOn": 1796393025,
+      "completedOn": 1796393303,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 695733
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 808621
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 583850
       }
     }
   ]
