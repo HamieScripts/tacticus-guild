@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796365512,
+  "fetchedOn": 1796368647,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -5497,6 +5497,168 @@
       "completedOn": 1796363749,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 450121,
+      "damageType": "Battle",
+      "remainingHp": 4211159,
+      "maxHp": 12500000,
+      "startedOn": 1796365829,
+      "completedOn": 1796366090,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 656246
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 267393
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 715124
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 494327
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 500330
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 85605
+      }
+    },
+    {
+      "userId": "293f4b63-28b1-4b5e-88ee-59936eed8ddb",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 8868,
+      "damageType": "Bomb",
+      "remainingHp": 5037976,
+      "maxHp": 12500000,
+      "startedOn": 1796365905,
+      "completedOn": 1796365905,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "293f4b63-28b1-4b5e-88ee-59936eed8ddb",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 376696,
+      "damageType": "Battle",
+      "remainingHp": 4661280,
+      "maxHp": 12500000,
+      "startedOn": 1796365909,
+      "completedOn": 1796366041,
+      "heroDetails": [
+        {
+          "unitId": "ultraTitus",
+          "power": 885602
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 908816
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 890615
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 863255
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 884953
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 22222
+      }
+    },
+    {
+      "userId": "c9b88058-b28d-49da-9e8d-a2c68770ac97",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 9644,
+      "damageType": "Bomb",
+      "remainingHp": 4201515,
+      "maxHp": 12500000,
+      "startedOn": 1796366494,
+      "completedOn": 1796366494,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "c9b88058-b28d-49da-9e8d-a2c68770ac97",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 269497,
+      "damageType": "Battle",
+      "remainingHp": 3932018,
+      "maxHp": 12500000,
+      "startedOn": 1796366498,
+      "completedOn": 1796366639,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 841384
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 407426
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 751718
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 480981
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 448588
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152308
+      }
     }
   ]
 }
