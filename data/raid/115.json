@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796368647,
+  "fetchedOn": 1796372394,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -5658,6 +5658,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 152308
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 9754,
+      "damageType": "Bomb",
+      "remainingHp": 3922264,
+      "maxHp": 12500000,
+      "startedOn": 1796371868,
+      "completedOn": 1796371868,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 847224,
+      "damageType": "Battle",
+      "remainingHp": 3075040,
+      "maxHp": 12500000,
+      "startedOn": 1796371881,
+      "completedOn": 1796372109,
+      "heroDetails": [
+        {
+          "unitId": "admecManipulus",
+          "power": 607459
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 532273
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 540369
+        },
+        {
+          "unitId": "eldarLhykhis",
+          "power": 725010
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 870510
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 476066
       }
     }
   ]
