@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796386935,
+  "fetchedOn": 1796390172,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -5863,6 +5863,48 @@
       "completedOn": 1796386866,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 53286,
+      "damageType": "Battle",
+      "remainingHp": 2009097,
+      "maxHp": 12500000,
+      "startedOn": 1796387043,
+      "completedOn": 1796387172,
+      "heroDetails": [
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 316024
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 91646
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 335668
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 87985
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 1312
+      }
     }
   ]
 }
