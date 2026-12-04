@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796408358,
+  "fetchedOn": 1796411608,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -6192,6 +6192,288 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 16415
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss8MiniBoss1EldarAutarch",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 269246,
+      "damageType": "Battle",
+      "remainingHp": 442898,
+      "maxHp": 1200000,
+      "startedOn": 1796407626,
+      "completedOn": 1796408990,
+      "heroDetails": [
+        {
+          "unitId": "blackAbaddon",
+          "power": 196510
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 140544
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 105607
+        },
+        {
+          "unitId": "orksRuntherd",
+          "power": 91532
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 764878
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 115
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 9652,
+      "damageType": "Bomb",
+      "remainingHp": 12480397,
+      "maxHp": 12500000,
+      "startedOn": 1796409121,
+      "completedOn": 1796409121,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss8MiniBoss2EldarFarseer",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 553370,
+      "damageType": "Battle",
+      "remainingHp": 646630,
+      "maxHp": 1200000,
+      "startedOn": 1796409165,
+      "completedOn": 1796409337,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 376208
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 121422
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 63710
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
+      }
+    },
+    {
+      "userId": "957d53a7-f24e-4e91-bcf9-078919628720",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss8MiniBoss2EldarFarseer",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 445649,
+      "damageType": "Battle",
+      "remainingHp": 200981,
+      "maxHp": 1200000,
+      "startedOn": 1796409475,
+      "completedOn": 1796409590,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 233435
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 486270
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 214090
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 419497
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 59827
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1701
+      }
+    },
+    {
+      "userId": "957d53a7-f24e-4e91-bcf9-078919628720",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 9348,
+      "damageType": "Bomb",
+      "remainingHp": 12471049,
+      "maxHp": 12500000,
+      "startedOn": 1796409633,
+      "completedOn": 1796409633,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "957d53a7-f24e-4e91-bcf9-078919628720",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 141893,
+      "damageType": "Battle",
+      "remainingHp": 12319970,
+      "maxHp": 12500000,
+      "startedOn": 1796409684,
+      "completedOn": 1796409803,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 486270
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 214090
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 419497
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 233435
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 59827
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1701
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 9186,
+      "damageType": "Bomb",
+      "remainingHp": 12461863,
+      "maxHp": 12500000,
+      "startedOn": 1796409722,
+      "completedOn": 1796409722,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "c47778d3-3a3c-4cc0-b405-3aed0d993c45",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 10288,
+      "damageType": "Bomb",
+      "remainingHp": 12309682,
+      "maxHp": 12500000,
+      "startedOn": 1796409968,
+      "completedOn": 1796409968,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 222879,
+      "damageType": "Battle",
+      "remainingHp": 12086803,
+      "maxHp": 12500000,
+      "startedOn": 1796410052,
+      "completedOn": 1796410219,
+      "heroDetails": [
+        {
+          "unitId": "admecDominus",
+          "power": 374570
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 447528
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 734064
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 814996
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 945568
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 127322
       }
     }
   ]
