@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796440640,
+  "fetchedOn": 1796444223,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -7426,6 +7426,108 @@
       "completedOn": 1796438868,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "293f4b63-28b1-4b5e-88ee-59936eed8ddb",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 560111,
+      "damageType": "Battle",
+      "remainingHp": 5532381,
+      "maxHp": 12500000,
+      "startedOn": 1796440824,
+      "completedOn": 1796441005,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 908816
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 890615
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 884953
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 482638
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 863255
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 19936
+      }
+    },
+    {
+      "userId": "3062a0b8-d318-44a8-a8f2-fe239835c307",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 8258,
+      "damageType": "Bomb",
+      "remainingHp": 5524123,
+      "maxHp": 12500000,
+      "startedOn": 1796442607,
+      "completedOn": 1796442607,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "3062a0b8-d318-44a8-a8f2-fe239835c307",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 144460,
+      "damageType": "Battle",
+      "remainingHp": 5379663,
+      "maxHp": 12500000,
+      "startedOn": 1796442611,
+      "completedOn": 1796442842,
+      "heroDetails": [
+        {
+          "unitId": "ultraTitus",
+          "power": 537167
+        },
+        {
+          "unitId": "astraOrdnance",
+          "power": 716346
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 521340
+        },
+        {
+          "unitId": "blackTerminator",
+          "power": 757434
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 625276
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 20019
+      }
     }
   ]
 }
