@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796487312,
+  "fetchedOn": 1796490784,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -8482,6 +8482,90 @@
       "completedOn": 1796485040,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "c47778d3-3a3c-4cc0-b405-3aed0d993c45",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss2AdmecManipulus",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 732336,
+      "damageType": "Battle",
+      "remainingHp": 1151379,
+      "maxHp": 2400000,
+      "startedOn": 1796487646,
+      "completedOn": 1796487784,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 691708
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 641490
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 629072
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 665127
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 589581
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 178
+      }
+    },
+    {
+      "userId": "c47778d3-3a3c-4cc0-b405-3aed0d993c45",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss2AdmecManipulus",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 370703,
+      "damageType": "Battle",
+      "remainingHp": 780676,
+      "maxHp": 2400000,
+      "startedOn": 1796487805,
+      "completedOn": 1796487936,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 691708
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 641490
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 629072
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 665127
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 589581
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 178
+      }
     }
   ]
 }
