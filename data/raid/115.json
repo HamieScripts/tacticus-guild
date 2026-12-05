@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796480081,
+  "fetchedOn": 1796483655,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -8319,6 +8319,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 91711
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 8395,
+      "damageType": "Bomb",
+      "remainingHp": 29991605,
+      "maxHp": 30000000,
+      "startedOn": 1796481201,
+      "completedOn": 1796481201,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss2AdmecManipulus",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 516285,
+      "damageType": "Battle",
+      "remainingHp": 1883715,
+      "maxHp": 2400000,
+      "startedOn": 1796481224,
+      "completedOn": 1796481398,
+      "heroDetails": [
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 376208
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 125328
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 131052
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
       }
     }
   ]
