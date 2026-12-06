@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796517490,
+  "fetchedOn": 1796519763,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -9064,6 +9064,48 @@
       "completedOn": 1796517303,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "3062a0b8-d318-44a8-a8f2-fe239835c307",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 34757,
+      "damageType": "Battle",
+      "remainingHp": 1511427,
+      "maxHp": 2400000,
+      "startedOn": 1796517309,
+      "completedOn": 1796517513,
+      "heroDetails": [
+        {
+          "unitId": "astraOrdnance",
+          "power": 716346
+        },
+        {
+          "unitId": "blackTerminator",
+          "power": 757434
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 537167
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 521340
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 625276
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 20019
+      }
     }
   ]
 }
