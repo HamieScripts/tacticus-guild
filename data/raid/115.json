@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796584368,
+  "fetchedOn": 1796588110,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -10883,6 +10883,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 694
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 10263,
+      "damageType": "Bomb",
+      "remainingHp": 22939004,
+      "maxHp": 30000000,
+      "startedOn": 1796584468,
+      "completedOn": 1796584468,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 317014,
+      "damageType": "Battle",
+      "remainingHp": 22621990,
+      "maxHp": 30000000,
+      "startedOn": 1796584474,
+      "completedOn": 1796584693,
+      "heroDetails": [
+        {
+          "unitId": "orksRuntherd",
+          "power": 521617
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 528570
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 516106
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 589955
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 107138
       }
     }
   ]
