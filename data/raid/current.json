@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796527130,
+  "fetchedOn": 1796534099,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -9334,6 +9334,168 @@
         "unitId": "tyranBiovore",
         "power": 496
       }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 77116,
+      "damageType": "Battle",
+      "remainingHp": 926274,
+      "maxHp": 2400000,
+      "startedOn": 1796530766,
+      "completedOn": 1796530987,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 772275
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 684751
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 612090
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
+      }
+    },
+    {
+      "userId": "0e331fd9-66be-466e-8525-f27cf7d5859f",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 8198,
+      "damageType": "Bomb",
+      "remainingHp": 1003390,
+      "maxHp": 2400000,
+      "startedOn": 1796530925,
+      "completedOn": 1796530925,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "0e331fd9-66be-466e-8525-f27cf7d5859f",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 150299,
+      "damageType": "Battle",
+      "remainingHp": 775975,
+      "maxHp": 2400000,
+      "startedOn": 1796530942,
+      "completedOn": 1796531200,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 901718
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 868061
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 948275
+        },
+        {
+          "unitId": "tyranWingedPrime",
+          "power": 1037373
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 1044518
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 255563
+      }
+    },
+    {
+      "userId": "c47778d3-3a3c-4cc0-b405-3aed0d993c45",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 46546,
+      "damageType": "Battle",
+      "remainingHp": 729429,
+      "maxHp": 2400000,
+      "startedOn": 1796532952,
+      "completedOn": 1796533034,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 691708
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 641490
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 629072
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 665127
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 589581
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 178
+      }
+    },
+    {
+      "userId": "c47778d3-3a3c-4cc0-b405-3aed0d993c45",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 10322,
+      "damageType": "Bomb",
+      "remainingHp": 29750313,
+      "maxHp": 30000000,
+      "startedOn": 1796533045,
+      "completedOn": 1796533045,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
