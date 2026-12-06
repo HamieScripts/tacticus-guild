@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796577183,
+  "fetchedOn": 1796584368,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -10823,6 +10823,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 16046
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 8257,
+      "damageType": "Bomb",
+      "remainingHp": 22953422,
+      "maxHp": 30000000,
+      "startedOn": 1796581109,
+      "completedOn": 1796581109,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 4155,
+      "damageType": "Battle",
+      "remainingHp": 22949267,
+      "maxHp": 30000000,
+      "startedOn": 1796581115,
+      "completedOn": 1796581226,
+      "heroDetails": [
+        {
+          "unitId": "eldarAutarch",
+          "power": 219584
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 140544
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 105607
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 764878
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 694
       }
     }
   ]
