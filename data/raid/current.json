@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796660251,
+  "fetchedOn": 1796663731,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -12827,6 +12827,48 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 694
+      }
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 52883,
+      "damageType": "Battle",
+      "remainingHp": 10073337,
+      "maxHp": 30000000,
+      "startedOn": 1796661916,
+      "completedOn": 1796662019,
+      "heroDetails": [
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 673554
+        },
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "necroDestroyer",
+          "power": 169317
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 15994
       }
     }
   ]
