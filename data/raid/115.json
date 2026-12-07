@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796642135,
+  "fetchedOn": 1796646130,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -12323,6 +12323,108 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 144154
+      }
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 10378,
+      "damageType": "Bomb",
+      "remainingHp": 12651235,
+      "maxHp": 30000000,
+      "startedOn": 1796643237,
+      "completedOn": 1796643237,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 392253,
+      "damageType": "Battle",
+      "remainingHp": 12258982,
+      "maxHp": 30000000,
+      "startedOn": 1796643249,
+      "completedOn": 1796643402,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 850369
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 994976
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 677048
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 992667
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 730423
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 667836
+      }
+    },
+    {
+      "userId": "c47778d3-3a3c-4cc0-b405-3aed0d993c45",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 243037,
+      "damageType": "Battle",
+      "remainingHp": 12015945,
+      "maxHp": 30000000,
+      "startedOn": 1796645167,
+      "completedOn": 1796645333,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 691708
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 641490
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 629072
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 490666
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 589581
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 178
       }
     }
   ]
