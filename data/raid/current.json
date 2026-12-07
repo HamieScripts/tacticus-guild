@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796656554,
+  "fetchedOn": 1796660251,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -12743,6 +12743,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 127322
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 173883,
+      "damageType": "Battle",
+      "remainingHp": 10134124,
+      "maxHp": 30000000,
+      "startedOn": 1796659427,
+      "completedOn": 1796659529,
+      "heroDetails": [
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 571241
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 688826
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 717167
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 778748
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 742353
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 76622
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 7904,
+      "damageType": "Battle",
+      "remainingHp": 10126220,
+      "maxHp": 30000000,
+      "startedOn": 1796659519,
+      "completedOn": 1796659620,
+      "heroDetails": [
+        {
+          "unitId": "eldarAutarch",
+          "power": 219584
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 140544
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 105607
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 764878
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 694
       }
     }
   ]
