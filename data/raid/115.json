@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796735816,
+  "fetchedOn": 1796739425,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -14939,6 +14939,108 @@
         "unitId": "astraOrdnanceBattery",
         "power": 1704
       }
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 55306,
+      "damageType": "Battle",
+      "remainingHp": 966424,
+      "maxHp": 3000000,
+      "startedOn": 1796735854,
+      "completedOn": 1796735915,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 316024
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 335668
+        },
+        {
+          "unitId": "blackObliterator",
+          "power": 75011
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 91646
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 1126
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 822405,
+      "damageType": "Battle",
+      "remainingHp": 144019,
+      "maxHp": 3000000,
+      "startedOn": 1796736080,
+      "completedOn": 1796736251,
+      "heroDetails": [
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 743693
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 10303,
+      "damageType": "Bomb",
+      "remainingHp": 31178395,
+      "maxHp": 31250000,
+      "startedOn": 1796736470,
+      "completedOn": 1796736470,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
