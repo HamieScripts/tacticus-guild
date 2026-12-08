@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796685313,
+  "fetchedOn": 1796690098,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -13253,6 +13253,62 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 107138
+      }
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 10141,
+      "damageType": "Bomb",
+      "remainingHp": 7487335,
+      "maxHp": 30000000,
+      "startedOn": 1796685389,
+      "completedOn": 1796685389,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 28931,
+      "damageType": "Battle",
+      "remainingHp": 7458404,
+      "maxHp": 30000000,
+      "startedOn": 1796685397,
+      "completedOn": 1796685475,
+      "heroDetails": [
+        {
+          "unitId": "thousTerminator",
+          "power": 986508
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 702666
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 529510
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 545842
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 156494
       }
     }
   ]
