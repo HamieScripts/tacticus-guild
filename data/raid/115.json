@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796732508,
+  "fetchedOn": 1796735816,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -14797,6 +14797,147 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 99685
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 10276,
+      "damageType": "Bomb",
+      "remainingHp": 31188698,
+      "maxHp": 31250000,
+      "startedOn": 1796734189,
+      "completedOn": 1796734189,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 91408,
+      "damageType": "Battle",
+      "remainingHp": 1610330,
+      "maxHp": 3000000,
+      "startedOn": 1796734214,
+      "completedOn": 1796734305,
+      "heroDetails": [
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 77566
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 162671
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 196510
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 170937
+        }
+      ],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 90989,
+      "damageType": "Battle",
+      "remainingHp": 1519341,
+      "maxHp": 3000000,
+      "startedOn": 1796734341,
+      "completedOn": 1796734405,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 162671
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 170937
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 77566
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 196510
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 85
+      }
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 497611,
+      "damageType": "Battle",
+      "remainingHp": 1021730,
+      "maxHp": 3000000,
+      "startedOn": 1796735349,
+      "completedOn": 1796735448,
+      "heroDetails": [
+        {
+          "unitId": "tauCrisis",
+          "power": 449701
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 866505
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 642718
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 982212
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 662657
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 1704
       }
     }
   ]
