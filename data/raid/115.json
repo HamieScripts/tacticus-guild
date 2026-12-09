@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796822417,
+  "fetchedOn": 1796826027,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -17491,6 +17491,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 7066
+      }
+    },
+    {
+      "userId": "c9b88058-b28d-49da-9e8d-a2c68770ac97",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 10465,
+      "damageType": "Bomb",
+      "remainingHp": 15733441,
+      "maxHp": 31250000,
+      "startedOn": 1796824768,
+      "completedOn": 1796824768,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "c9b88058-b28d-49da-9e8d-a2c68770ac97",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 454635,
+      "damageType": "Battle",
+      "remainingHp": 15278806,
+      "maxHp": 31250000,
+      "startedOn": 1796824771,
+      "completedOn": 1796824910,
+      "heroDetails": [
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 312297
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 480981
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 751718
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 448588
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 841384
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152308
       }
     }
   ]
