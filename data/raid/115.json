@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796797796,
+  "fetchedOn": 1796800892,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -16855,6 +16855,108 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 152768
+      }
+    },
+    {
+      "userId": "670868de-e8ec-4e3f-b422-e7767ed82eaa",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 8933,
+      "damageType": "Bomb",
+      "remainingHp": 20397702,
+      "maxHp": 31250000,
+      "startedOn": 1796798047,
+      "completedOn": 1796798047,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "670868de-e8ec-4e3f-b422-e7767ed82eaa",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 150588,
+      "damageType": "Battle",
+      "remainingHp": 20247114,
+      "maxHp": 31250000,
+      "startedOn": 1796798068,
+      "completedOn": 1796798288,
+      "heroDetails": [
+        {
+          "unitId": "templAggressor",
+          "power": 315561
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 405199
+        },
+        {
+          "unitId": "templHelbrecht",
+          "power": 298832
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 220706
+        },
+        {
+          "unitId": "spaceWulfen",
+          "power": 714661
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 220506
+      }
+    },
+    {
+      "userId": "670868de-e8ec-4e3f-b422-e7767ed82eaa",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 185573,
+      "damageType": "Battle",
+      "remainingHp": 20061541,
+      "maxHp": 31250000,
+      "startedOn": 1796798313,
+      "completedOn": 1796798508,
+      "heroDetails": [
+        {
+          "unitId": "templAggressor",
+          "power": 315561
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 405199
+        },
+        {
+          "unitId": "templHelbrecht",
+          "power": 298832
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 220706
+        },
+        {
+          "unitId": "spaceWulfen",
+          "power": 714661
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 220506
       }
     }
   ]
