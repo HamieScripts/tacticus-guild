@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796786561,
+  "fetchedOn": 1796790143,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -16471,6 +16471,108 @@
       "machineOfWarDetails": {
         "unitId": "deathCrawler",
         "power": 115
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 889714,
+      "damageType": "Battle",
+      "remainingHp": 22549090,
+      "maxHp": 31250000,
+      "startedOn": 1796786358,
+      "completedOn": 1796786576,
+      "heroDetails": [
+        {
+          "unitId": "tauFarsight",
+          "power": 371865
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 396884
+        },
+        {
+          "unitId": "eldarLhykhis",
+          "power": 377975
+        },
+        {
+          "unitId": "admecManipulus",
+          "power": 411653
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 629646
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 478
+      }
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 10152,
+      "damageType": "Bomb",
+      "remainingHp": 22538938,
+      "maxHp": 31250000,
+      "startedOn": 1796789080,
+      "completedOn": 1796789080,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 534157,
+      "damageType": "Battle",
+      "remainingHp": 22004781,
+      "maxHp": 31250000,
+      "startedOn": 1796789145,
+      "completedOn": 1796789341,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 558807
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 518193
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 535442
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 668503
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 892176
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 144154
       }
     }
   ]
