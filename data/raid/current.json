@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796829528,
+  "fetchedOn": 1796833258,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -17635,6 +17635,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 548075
+      }
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 126531,
+      "damageType": "Battle",
+      "remainingHp": 13878827,
+      "maxHp": 31250000,
+      "startedOn": 1796829412,
+      "completedOn": 1796829571,
+      "heroDetails": [
+        {
+          "unitId": "blackObliterator",
+          "power": 75011
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 91646
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 335668
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 316024
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 1126
+      }
+    },
+    {
+      "userId": "16e00ef2-0ded-495b-93d2-da40a92f65a3",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 309623,
+      "damageType": "Battle",
+      "remainingHp": 13569204,
+      "maxHp": 31250000,
+      "startedOn": 1796831301,
+      "completedOn": 1796831591,
+      "heroDetails": [
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 237335
+        },
+        {
+          "unitId": "darkaAzrael",
+          "power": 588015
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 511238
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 208319
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 184588
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 30771
       }
     }
   ]
