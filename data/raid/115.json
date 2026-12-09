@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796850985,
+  "fetchedOn": 1796854576,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -18007,6 +18007,108 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 1198
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 10655,
+      "damageType": "Bomb",
+      "remainingHp": 11472292,
+      "maxHp": 31250000,
+      "startedOn": 1796851711,
+      "completedOn": 1796851711,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 223153,
+      "damageType": "Battle",
+      "remainingHp": 11249139,
+      "maxHp": 31250000,
+      "startedOn": 1796852097,
+      "completedOn": 1796852239,
+      "heroDetails": [
+        {
+          "unitId": "genesKelermorph",
+          "power": 484411
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 263370
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 884233
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 231580
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 182320
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 73768
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 494105,
+      "damageType": "Battle",
+      "remainingHp": 10755034,
+      "maxHp": 31250000,
+      "startedOn": 1796852268,
+      "completedOn": 1796852454,
+      "heroDetails": [
+        {
+          "unitId": "genesKelermorph",
+          "power": 484411
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 263370
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 884233
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 231580
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 182320
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 73768
       }
     }
   ]
