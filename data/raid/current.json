@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796819175,
+  "fetchedOn": 1796822417,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -17365,6 +17365,132 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 144154
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 42536,
+      "damageType": "Battle",
+      "remainingHp": 16060235,
+      "maxHp": 31250000,
+      "startedOn": 1796819579,
+      "completedOn": 1796819733,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 36892
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 59721
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 63734
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 386721
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
+      }
+    },
+    {
+      "userId": "670868de-e8ec-4e3f-b422-e7767ed82eaa",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 202488,
+      "damageType": "Battle",
+      "remainingHp": 15857747,
+      "maxHp": 31250000,
+      "startedOn": 1796819604,
+      "completedOn": 1796819771,
+      "heroDetails": [
+        {
+          "unitId": "templAggressor",
+          "power": 315561
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 405199
+        },
+        {
+          "unitId": "templHelbrecht",
+          "power": 298832
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 220706
+        },
+        {
+          "unitId": "spaceWulfen",
+          "power": 714661
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 220506
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 113841,
+      "damageType": "Battle",
+      "remainingHp": 15743906,
+      "maxHp": 31250000,
+      "startedOn": 1796819759,
+      "completedOn": 1796819981,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 36892
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 59721
+        },
+        {
+          "unitId": "admecDominus",
+          "power": 80265
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 386721
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
       }
     }
   ]
