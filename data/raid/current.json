@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796854576,
+  "fetchedOn": 1796858142,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -18109,6 +18109,108 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 73768
+      }
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 9099,
+      "damageType": "Bomb",
+      "remainingHp": 10745935,
+      "maxHp": 31250000,
+      "startedOn": 1796857003,
+      "completedOn": 1796857003,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 311766,
+      "damageType": "Battle",
+      "remainingHp": 10434169,
+      "maxHp": 31250000,
+      "startedOn": 1796857059,
+      "completedOn": 1796857280,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 510744
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 520843
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 500330
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 322704
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 656246
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 85605
+      }
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 387553,
+      "damageType": "Battle",
+      "remainingHp": 10046616,
+      "maxHp": 31250000,
+      "startedOn": 1796857306,
+      "completedOn": 1796857540,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 656246
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 520843
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 500330
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 322704
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 510744
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 85605
       }
     }
   ]
