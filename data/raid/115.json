@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796884217,
+  "fetchedOn": 1796887343,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -19243,6 +19243,108 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 73768
+      }
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 539368,
+      "damageType": "Battle",
+      "remainingHp": 2235833,
+      "maxHp": 31250000,
+      "startedOn": 1796884567,
+      "completedOn": 1796884784,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 558807
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 668503
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 535442
+        },
+        {
+          "unitId": "admecDominus",
+          "power": 457603
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 892176
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 144154
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 10682,
+      "damageType": "Bomb",
+      "remainingHp": 2225151,
+      "maxHp": 31250000,
+      "startedOn": 1796886430,
+      "completedOn": 1796886430,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 517339,
+      "damageType": "Battle",
+      "remainingHp": 1707812,
+      "maxHp": 31250000,
+      "startedOn": 1796886441,
+      "completedOn": 1796886806,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
       }
     }
   ]
