@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796897990,
+  "fetchedOn": 1796905608,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -19508,6 +19508,186 @@
         "unitId": "tyranBiovore",
         "power": 100412
       }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 357950,
+      "damageType": "Battle",
+      "remainingHp": 3242050,
+      "maxHp": 3600000,
+      "startedOn": 1796901361,
+      "completedOn": 1796901540,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 516106
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "orksRuntherd",
+          "power": 521617
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 589955
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 108758
+      }
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8994,
+      "damageType": "Bomb",
+      "remainingHp": 3591006,
+      "maxHp": 3600000,
+      "startedOn": 1796902592,
+      "completedOn": 1796902592,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 254933,
+      "damageType": "Battle",
+      "remainingHp": 3336073,
+      "maxHp": 3600000,
+      "startedOn": 1796902611,
+      "completedOn": 1796902752,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900992
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 764070
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 935505
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 737805
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 657040
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 713700
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 9661,
+      "damageType": "Bomb",
+      "remainingHp": 44990339,
+      "maxHp": 45000000,
+      "startedOn": 1796905352,
+      "completedOn": 1796905352,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 7715,
+      "damageType": "Battle",
+      "remainingHp": 3328358,
+      "maxHp": 3600000,
+      "startedOn": 1796905402,
+      "completedOn": 1796905511,
+      "heroDetails": [
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 386721
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        },
+        {
+          "unitId": "admecDominus",
+          "power": 80265
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 9672,
+      "damageType": "Bomb",
+      "remainingHp": 3318686,
+      "maxHp": 3600000,
+      "startedOn": 1796905592,
+      "completedOn": 1796905592,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
