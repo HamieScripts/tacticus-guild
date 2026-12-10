@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796865865,
+  "fetchedOn": 1796869596,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -18715,6 +18715,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 99685
+      }
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 9288,
+      "damageType": "Bomb",
+      "remainingHp": 6468406,
+      "maxHp": 31250000,
+      "startedOn": 1796867677,
+      "completedOn": 1796867677,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 513671,
+      "damageType": "Battle",
+      "remainingHp": 5954735,
+      "maxHp": 31250000,
+      "startedOn": 1796867689,
+      "completedOn": 1796867880,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 327972
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 801637
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 272947
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 767753
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 1024915
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 518336
       }
     }
   ]
