@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796980812,
+  "fetchedOn": 1796984340,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -21481,6 +21481,48 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 602966
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 0,
+      "damageType": "Battle",
+      "remainingHp": 317180,
+      "maxHp": 3600000,
+      "startedOn": 1796982398,
+      "completedOn": 1796982554,
+      "heroDetails": [
+        {
+          "unitId": "emperLucius",
+          "power": 252984
+        },
+        {
+          "unitId": "astraDreir",
+          "power": 563501
+        },
+        {
+          "unitId": "deathBlightlord",
+          "power": 614622
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 789374
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 196189
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 73768
       }
     }
   ]
