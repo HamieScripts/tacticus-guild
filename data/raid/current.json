@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796977398,
+  "fetchedOn": 1796980812,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -21379,6 +21379,108 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 548075
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 52193,
+      "damageType": "Battle",
+      "remainingHp": 44690960,
+      "maxHp": 45000000,
+      "startedOn": 1796978409,
+      "completedOn": 1796978739,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 772202
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 683481
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 640984
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8411,
+      "damageType": "Bomb",
+      "remainingHp": 44682549,
+      "maxHp": 45000000,
+      "startedOn": 1796980362,
+      "completedOn": 1796980362,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 320313,
+      "damageType": "Battle",
+      "remainingHp": 44362236,
+      "maxHp": 45000000,
+      "startedOn": 1796980376,
+      "completedOn": 1796980606,
+      "heroDetails": [
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
       }
     }
   ]
