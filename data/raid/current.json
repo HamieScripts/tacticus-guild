@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796970594,
+  "fetchedOn": 1796977398,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -21319,6 +21319,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 496
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 9058,
+      "damageType": "Bomb",
+      "remainingHp": 837042,
+      "maxHp": 3600000,
+      "startedOn": 1796975234,
+      "completedOn": 1796975234,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 519862,
+      "damageType": "Battle",
+      "remainingHp": 317180,
+      "maxHp": 3600000,
+      "startedOn": 1796975264,
+      "completedOn": 1796975439,
+      "heroDetails": [
+        {
+          "unitId": "worldExecutions",
+          "power": 528688
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 666212
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 889839
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 951331
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 548075
       }
     }
   ]
