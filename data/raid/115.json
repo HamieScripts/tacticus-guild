@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796987875,
+  "fetchedOn": 1796991916,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -21602,6 +21602,48 @@
       "completedOn": 1796987847,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 19095,
+      "damageType": "Battle",
+      "remainingHp": 44273323,
+      "maxHp": 45000000,
+      "startedOn": 1796987891,
+      "completedOn": 1796988007,
+      "heroDetails": [
+        {
+          "unitId": "blackAbaddon",
+          "power": 210193
+        },
+        {
+          "unitId": "eldarAutarch",
+          "power": 219584
+        },
+        {
+          "unitId": "templAncient",
+          "power": 35390
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772065
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 135838
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 316
+      }
     }
   ]
 }
