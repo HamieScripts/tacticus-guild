@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796949627,
+  "fetchedOn": 1796952203,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -20750,6 +20750,108 @@
       "completedOn": 1796949463,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 2442,
+      "damageType": "Battle",
+      "remainingHp": 2512296,
+      "maxHp": 3600000,
+      "startedOn": 1796950142,
+      "completedOn": 1796950280,
+      "heroDetails": [
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 170937
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 116779
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 162671
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 210193
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 316
+      }
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 10703,
+      "damageType": "Bomb",
+      "remainingHp": 2514738,
+      "maxHp": 3600000,
+      "startedOn": 1796950147,
+      "completedOn": 1796950147,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 21446,
+      "damageType": "Battle",
+      "remainingHp": 2490850,
+      "maxHp": 3600000,
+      "startedOn": 1796950154,
+      "completedOn": 1796950308,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 801637
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 1025311
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 272947
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 767753
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 791169
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 518336
+      }
     }
   ]
 }
