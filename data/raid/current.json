@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796984340,
+  "fetchedOn": 1796987875,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -21524,6 +21524,84 @@
         "unitId": "thousDaemonPrince",
         "power": 73768
       }
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 9340,
+      "damageType": "Bomb",
+      "remainingHp": 44352896,
+      "maxHp": 45000000,
+      "startedOn": 1796987305,
+      "completedOn": 1796987305,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 52285,
+      "damageType": "Battle",
+      "remainingHp": 44300611,
+      "maxHp": 45000000,
+      "startedOn": 1796987349,
+      "completedOn": 1796987643,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        },
+        {
+          "unitId": "deathBlightlord",
+          "power": 293336
+        },
+        {
+          "unitId": "deathRotbone",
+          "power": 352627
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 154373
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 366547
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 100412
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8193,
+      "damageType": "Bomb",
+      "remainingHp": 44292418,
+      "maxHp": 45000000,
+      "startedOn": 1796987847,
+      "completedOn": 1796987847,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
