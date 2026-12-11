@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1796955937,
+  "fetchedOn": 1796959359,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -21074,6 +21074,48 @@
       "completedOn": 1796953789,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 847591,
+      "damageType": "Battle",
+      "remainingHp": 882651,
+      "maxHp": 3600000,
+      "startedOn": 1796956794,
+      "completedOn": 1796957030,
+      "heroDetails": [
+        {
+          "unitId": "lostaBile",
+          "power": 188962
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 460797
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 555561
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 604704
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 612371
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 193819
+      }
     }
   ]
 }
