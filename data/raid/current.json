@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797081428,
+  "fetchedOn": 1797085027,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -23731,6 +23731,48 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 295284
+      }
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 34918,
+      "damageType": "Battle",
+      "remainingHp": 37303851,
+      "maxHp": 45000000,
+      "startedOn": 1797082350,
+      "completedOn": 1797082479,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 316024
+        },
+        {
+          "unitId": "blackObliterator",
+          "power": 75370
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 335668
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 89178
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1758
       }
     }
   ]
