@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797067108,
+  "fetchedOn": 1797070596,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -23330,6 +23330,66 @@
       "completedOn": 1797066952,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8403,
+      "damageType": "Bomb",
+      "remainingHp": 38575987,
+      "maxHp": 45000000,
+      "startedOn": 1797067714,
+      "completedOn": 1797067714,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 200314,
+      "damageType": "Battle",
+      "remainingHp": 38375673,
+      "maxHp": 45000000,
+      "startedOn": 1797067749,
+      "completedOn": 1797067977,
+      "heroDetails": [
+        {
+          "unitId": "orksRuntherd",
+          "power": 733127
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 629479
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 394014
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 486544
+        },
+        {
+          "unitId": "thousTzaangor",
+          "power": 410788
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 356611
+      }
     }
   ]
 }
