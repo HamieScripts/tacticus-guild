@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797164642,
+  "fetchedOn": 1797167794,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -25417,6 +25417,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 108758
+      }
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8153,
+      "damageType": "Bomb",
+      "remainingHp": 30195701,
+      "maxHp": 45000000,
+      "startedOn": 1797167491,
+      "completedOn": 1797167491,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 127632,
+      "damageType": "Battle",
+      "remainingHp": 30068069,
+      "maxHp": 45000000,
+      "startedOn": 1797167561,
+      "completedOn": 1797167697,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900992
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 507212
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 935505
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 737805
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 657040
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 713700
       }
     }
   ]
