@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797171431,
+  "fetchedOn": 1797175014,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -25597,6 +25597,108 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 127322
+      }
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 158486,
+      "damageType": "Battle",
+      "remainingHp": 29336346,
+      "maxHp": 45000000,
+      "startedOn": 1797172964,
+      "completedOn": 1797173072,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 538590
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 404621
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 671402
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 292108
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 414879
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 496
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8218,
+      "damageType": "Bomb",
+      "remainingHp": 29328128,
+      "maxHp": 45000000,
+      "startedOn": 1797174317,
+      "completedOn": 1797174317,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 48279,
+      "damageType": "Battle",
+      "remainingHp": 29279849,
+      "maxHp": 45000000,
+      "startedOn": 1797174492,
+      "completedOn": 1797174610,
+      "heroDetails": [
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 276801
+        },
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 16882
       }
     }
   ]
