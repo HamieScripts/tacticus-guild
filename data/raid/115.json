@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797178732,
+  "fetchedOn": 1797182173,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -25843,6 +25843,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 518336
+      }
+    },
+    {
+      "userId": "16e00ef2-0ded-495b-93d2-da40a92f65a3",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 9774,
+      "damageType": "Bomb",
+      "remainingHp": 28727596,
+      "maxHp": 45000000,
+      "startedOn": 1797179222,
+      "completedOn": 1797179222,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "16e00ef2-0ded-495b-93d2-da40a92f65a3",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 44284,
+      "damageType": "Battle",
+      "remainingHp": 28683312,
+      "maxHp": 45000000,
+      "startedOn": 1797179250,
+      "completedOn": 1797179397,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 188947
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 511238
+        },
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 237335
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 68484
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 208319
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tauBroadside",
+        "power": 6472
       }
     }
   ]
