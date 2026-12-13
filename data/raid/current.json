@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797189307,
+  "fetchedOn": 1797196576,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -26089,6 +26089,126 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 76622
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8356,
+      "damageType": "Bomb",
+      "remainingHp": 27089513,
+      "maxHp": 45000000,
+      "startedOn": 1797195270,
+      "completedOn": 1797195270,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 367556,
+      "damageType": "Battle",
+      "remainingHp": 26711762,
+      "maxHp": 45000000,
+      "startedOn": 1797195278,
+      "completedOn": 1797195516,
+      "heroDetails": [
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 10195,
+      "damageType": "Bomb",
+      "remainingHp": 27079318,
+      "maxHp": 45000000,
+      "startedOn": 1797195467,
+      "completedOn": 1797195467,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 134764,
+      "damageType": "Battle",
+      "remainingHp": 26576998,
+      "maxHp": 45000000,
+      "startedOn": 1797195538,
+      "completedOn": 1797195676,
+      "heroDetails": [
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 386721
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 131052
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
       }
     }
   ]
