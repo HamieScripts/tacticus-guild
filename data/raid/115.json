@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797182173,
+  "fetchedOn": 1797186031,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -25903,6 +25903,150 @@
       "machineOfWarDetails": {
         "unitId": "tauBroadside",
         "power": 6472
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 83135,
+      "damageType": "Battle",
+      "remainingHp": 28590403,
+      "maxHp": 45000000,
+      "startedOn": 1797183290,
+      "completedOn": 1797183623,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 772202
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 689773
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 43246
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
+      }
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 9774,
+      "damageType": "Bomb",
+      "remainingHp": 28673538,
+      "maxHp": 45000000,
+      "startedOn": 1797183529,
+      "completedOn": 1797183529,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 228853,
+      "damageType": "Battle",
+      "remainingHp": 28361550,
+      "maxHp": 45000000,
+      "startedOn": 1797183534,
+      "completedOn": 1797183673,
+      "heroDetails": [
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 419215
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 835477
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 458312
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 779582
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 839242
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 99685
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 862418,
+      "damageType": "Battle",
+      "remainingHp": 27499132,
+      "maxHp": 45000000,
+      "startedOn": 1797183915,
+      "completedOn": 1797184135,
+      "heroDetails": [
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 663254
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 545099
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 906661
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 734271
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 548075
       }
     }
   ]
