@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797209111,
+  "fetchedOn": 1797215154,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -26857,6 +26857,108 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 7066
+      }
+    },
+    {
+      "userId": "16e00ef2-0ded-495b-93d2-da40a92f65a3",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 25938,
+      "damageType": "Battle",
+      "remainingHp": 24584702,
+      "maxHp": 45000000,
+      "startedOn": 1797213233,
+      "completedOn": 1797213395,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 188947
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 511238
+        },
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 237335
+        },
+        {
+          "unitId": "templSwordBrother",
+          "power": 93479
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 208319
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tauBroadside",
+        "power": 6472
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8737,
+      "damageType": "Bomb",
+      "remainingHp": 24575965,
+      "maxHp": 45000000,
+      "startedOn": 1797214371,
+      "completedOn": 1797214371,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 67486,
+      "damageType": "Battle",
+      "remainingHp": 24508479,
+      "maxHp": 45000000,
+      "startedOn": 1797214379,
+      "completedOn": 1797214526,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 182320
+        },
+        {
+          "unitId": "astraDreir",
+          "power": 566452
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 789374
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 884233
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 196189
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 73768
       }
     }
   ]
