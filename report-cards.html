@@ -64,14 +64,5 @@
       </main>
     </div>
 
-    <script>
-      const localHosts = new Set(['localhost', '127.0.0.1', '::1', '[::1]', '0.0.0.0']);
-      const host = (window.location.hostname || '').toLowerCase();
-      const isLocal = window.location.protocol === 'file:'
-        || localHosts.has(host)
-        || host.endsWith('.local');
-
-      if (!isLocal) window.location.replace('index.html');
-    </script>
   </body>
 </html>
