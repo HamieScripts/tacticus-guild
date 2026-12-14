@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797279502,
+  "fetchedOn": 1797283030,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -28736,6 +28736,84 @@
       "completedOn": 1797276426,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 9804,
+      "damageType": "Bomb",
+      "remainingHp": 16566165,
+      "maxHp": 45000000,
+      "startedOn": 1797280309,
+      "completedOn": 1797280309,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 8430,
+      "damageType": "Bomb",
+      "remainingHp": 16557735,
+      "maxHp": 45000000,
+      "startedOn": 1797282791,
+      "completedOn": 1797282791,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 72334,
+      "damageType": "Battle",
+      "remainingHp": 16485401,
+      "maxHp": 45000000,
+      "startedOn": 1797282821,
+      "completedOn": 1797282957,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 671352
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 297693
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 702666
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 529510
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 699323
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 156494
+      }
     }
   ]
 }
