@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797215154,
+  "fetchedOn": 1797218687,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -26959,6 +26959,90 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 73768
+      }
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 100804,
+      "damageType": "Battle",
+      "remainingHp": 24407675,
+      "maxHp": 45000000,
+      "startedOn": 1797215422,
+      "completedOn": 1797215522,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 662657
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 982212
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 642718
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 368517
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 866505
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 16415
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 15884,
+      "damageType": "Battle",
+      "remainingHp": 24391791,
+      "maxHp": 45000000,
+      "startedOn": 1797218362,
+      "completedOn": 1797218495,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 39380
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 171699
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 187406
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 164705
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 210193
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 1036
       }
     }
   ]
