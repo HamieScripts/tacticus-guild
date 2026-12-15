@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797316209,
+  "fetchedOn": 1797323037,
   "season": 115,
   "seasonConfigId": "guild_boss_season_config_1",
   "guild": {
@@ -30187,6 +30187,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 548075
+      }
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 128953,
+      "damageType": "Battle",
+      "remainingHp": 10628748,
+      "maxHp": 45000000,
+      "startedOn": 1797320487,
+      "completedOn": 1797320669,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 541507
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 535442
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 558807
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 668503
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 892176
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 157342
+      }
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Mythic",
+      "damageDealt": 226042,
+      "damageType": "Battle",
+      "remainingHp": 10402706,
+      "maxHp": 45000000,
+      "startedOn": 1797320733,
+      "completedOn": 1797320928,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 394014
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 516720
+        },
+        {
+          "unitId": "thousTzaangor",
+          "power": 410788
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 486544
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 629479
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 356611
       }
     }
   ]
