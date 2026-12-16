@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797416139,
+  "fetchedOn": 1797419670,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -117,6 +117,606 @@
       "maxHp": 27000,
       "startedOn": 1797416083,
       "completedOn": 1797416083,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 0,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss3TyranHiveTyrantGorgon",
+      "type": "HiveTyrantGorgon",
+      "rarity": "Common",
+      "damageDealt": 36000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 36000,
+      "startedOn": 1797416176,
+      "completedOn": 1797416236,
+      "heroDetails": [
+        {
+          "unitId": "eldarAutarch",
+          "power": 219584
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 210193
+        },
+        {
+          "unitId": "templAncient",
+          "power": 35390
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772065
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 115
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 0,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Common",
+      "damageDealt": 45000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 45000,
+      "startedOn": 1797416315,
+      "completedOn": 1797416393,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 131052
+        },
+        {
+          "unitId": "admecDominus",
+          "power": 87509
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 11623
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 1,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss2TyranTervigonKronos",
+      "type": "TervigonKronos",
+      "rarity": "Uncommon",
+      "damageDealt": 90000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 90000,
+      "startedOn": 1797416561,
+      "completedOn": 1797416602,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 589955
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 516106
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 9411
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 1,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss1TyranHiveTyrantLeviathan",
+      "type": "HiveTyrantLeviathan",
+      "rarity": "Uncommon",
+      "damageDealt": 120000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 120000,
+      "startedOn": 1797416711,
+      "completedOn": 1797416794,
+      "heroDetails": [
+        {
+          "unitId": "eldarAutarch",
+          "power": 219584
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772065
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 210193
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 171699
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 115
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 1,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss3TyranTervigonGorgon",
+      "type": "TervigonGorgon",
+      "rarity": "Uncommon",
+      "damageDealt": 150000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 150000,
+      "startedOn": 1797416886,
+      "completedOn": 1797416955,
+      "heroDetails": [
+        {
+          "unitId": "eldarAutarch",
+          "power": 219584
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 171699
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772065
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 210193
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 115
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 1,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Uncommon",
+      "damageDealt": 180000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 180000,
+      "startedOn": 1797417053,
+      "completedOn": 1797417262,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 38561
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 59721
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 63734
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 520844
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 11623
+      }
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 1,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Uncommon",
+      "damageDealt": 9273,
+      "damageType": "Bomb",
+      "remainingHp": 170727,
+      "maxHp": 180000,
+      "startedOn": 1797417151,
+      "completedOn": 1797417151,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 2,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Rare",
+      "damageDealt": 360000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 360000,
+      "startedOn": 1797417326,
+      "completedOn": 1797417499,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 730561
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 2,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Rare",
+      "damageDealt": 450000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 450000,
+      "startedOn": 1797417566,
+      "completedOn": 1797417775,
+      "heroDetails": [
+        {
+          "unitId": "necroOverlord",
+          "power": 742524
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772202
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 2,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Rare",
+      "damageDealt": 274342,
+      "damageType": "Battle",
+      "remainingHp": 265658,
+      "maxHp": 540000,
+      "startedOn": 1797417927,
+      "completedOn": 1797418171,
+      "heroDetails": [
+        {
+          "unitId": "eldarFarseer",
+          "power": 59721
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 38561
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 63734
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 520844
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 11623
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 2,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Rare",
+      "damageDealt": 265658,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 540000,
+      "startedOn": 1797418288,
+      "completedOn": 1797418343,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 906661
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 674422
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 889839
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 734271
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 548075
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 2,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss2TyranHiveTyrantKronos",
+      "type": "HiveTyrantKronos",
+      "rarity": "Rare",
+      "damageDealt": 630000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 630000,
+      "startedOn": 1797418475,
+      "completedOn": 1797418574,
+      "heroDetails": [
+        {
+          "unitId": "eldarFarseer",
+          "power": 464477
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 906661
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 889839
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        },
+        {
+          "unitId": "templHelbrecht",
+          "power": 322663
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 87019
+      }
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 3,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Epic",
+      "damageDealt": 9001,
+      "damageType": "Bomb",
+      "remainingHp": 1190999,
+      "maxHp": 1200000,
+      "startedOn": 1797419256,
+      "completedOn": 1797419256,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 3,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Epic",
+      "damageDealt": 125479,
+      "damageType": "Battle",
+      "remainingHp": 1065520,
+      "maxHp": 1200000,
+      "startedOn": 1797419281,
+      "completedOn": 1797419392,
+      "heroDetails": [
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 345533
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 1216
+      }
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 3,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Epic",
+      "damageDealt": 133768,
+      "damageType": "Battle",
+      "remainingHp": 921712,
+      "maxHp": 1200000,
+      "startedOn": 1797419417,
+      "completedOn": 1797419533,
+      "heroDetails": [
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 345533
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 1216
+      }
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 3,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Epic",
+      "damageDealt": 10040,
+      "damageType": "Bomb",
+      "remainingHp": 1055480,
+      "maxHp": 1200000,
+      "startedOn": 1797419468,
+      "completedOn": 1797419468,
       "heroDetails": [],
       "machineOfWarDetails": null
     }
