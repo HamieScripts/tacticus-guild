@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797444937,
+  "fetchedOn": 1797448353,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -1924,6 +1924,48 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 1198
+      }
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 4,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss7Boss1AstraRogaldorn",
+      "type": "RogalDorn",
+      "rarity": "Legendary",
+      "damageDealt": 317945,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 5000000,
+      "startedOn": 1797446263,
+      "completedOn": 1797446440,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 779582
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 892580
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 458312
+        },
+        {
+          "unitId": "admecDominus",
+          "power": 97222
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 839242
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 99685
       }
     }
   ]
