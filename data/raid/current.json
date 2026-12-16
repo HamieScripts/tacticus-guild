@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797329939,
+  "fetchedOn": 1797416139,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -7,8 +7,118 @@
     "guildTag": "XXPQS",
     "level": 36,
     "seasons": [
-      115
+      115,
+      116
     ]
   },
-  "entries": []
+  "entries": [
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 0,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss1TyranTervigonLeviathan",
+      "type": "TervigonLeviathan",
+      "rarity": "Common",
+      "damageDealt": 9479,
+      "damageType": "Bomb",
+      "remainingHp": 8521,
+      "maxHp": 18000,
+      "startedOn": 1797415314,
+      "completedOn": 1797415314,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 0,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss1TyranTervigonLeviathan",
+      "type": "TervigonLeviathan",
+      "rarity": "Common",
+      "damageDealt": 10005,
+      "damageType": "Bomb",
+      "remainingHp": 0,
+      "maxHp": 18000,
+      "startedOn": 1797415353,
+      "completedOn": 1797415353,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 0,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss1TyranHiveTyrantLeviathan",
+      "type": "HiveTyrantLeviathan",
+      "rarity": "Common",
+      "damageDealt": 8528,
+      "damageType": "Bomb",
+      "remainingHp": 18472,
+      "maxHp": 27000,
+      "startedOn": 1797415431,
+      "completedOn": 1797415431,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 0,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss1TyranHiveTyrantLeviathan",
+      "type": "HiveTyrantLeviathan",
+      "rarity": "Common",
+      "damageDealt": 9140,
+      "damageType": "Bomb",
+      "remainingHp": 9332,
+      "maxHp": 27000,
+      "startedOn": 1797415470,
+      "completedOn": 1797415470,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 0,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss1TyranHiveTyrantLeviathan",
+      "type": "HiveTyrantLeviathan",
+      "rarity": "Common",
+      "damageDealt": 8411,
+      "damageType": "Bomb",
+      "remainingHp": 921,
+      "maxHp": 27000,
+      "startedOn": 1797415687,
+      "completedOn": 1797415687,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 0,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss1TyranHiveTyrantLeviathan",
+      "type": "HiveTyrantLeviathan",
+      "rarity": "Common",
+      "damageDealt": 9377,
+      "damageType": "Bomb",
+      "remainingHp": 0,
+      "maxHp": 27000,
+      "startedOn": 1797416083,
+      "completedOn": 1797416083,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    }
+  ]
 }
