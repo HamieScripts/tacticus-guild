@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797481015,
+  "fetchedOn": 1797488557,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -2788,6 +2788,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 152768
+      }
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 397796,
+      "damageType": "Battle",
+      "remainingHp": 1222290,
+      "maxHp": 7500000,
+      "startedOn": 1797485093,
+      "completedOn": 1797485329,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 325680
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 629479
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 394014
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 486544
+        },
+        {
+          "unitId": "thousTzaangor",
+          "power": 410788
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 356611
+      }
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 693166,
+      "damageType": "Battle",
+      "remainingHp": 529124,
+      "maxHp": 7500000,
+      "startedOn": 1797487815,
+      "completedOn": 1797488064,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 791169
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 1025311
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 767753
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 272947
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 801637
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 518336
       }
     }
   ]
