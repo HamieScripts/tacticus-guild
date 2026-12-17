@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797531300,
+  "fetchedOn": 1797538492,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -4246,6 +4246,66 @@
       "machineOfWarDetails": {
         "unitId": "deathCrawler",
         "power": 11623
+      }
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss8MiniBoss1EldarAutarch",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 10363,
+      "damageType": "Bomb",
+      "remainingHp": 155623,
+      "maxHp": 1000000,
+      "startedOn": 1797535185,
+      "completedOn": 1797535185,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 620416,
+      "damageType": "Battle",
+      "remainingHp": 8594379,
+      "maxHp": 10400000,
+      "startedOn": 1797537420,
+      "completedOn": 1797538309,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900992
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 616618
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 576042
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 935505
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 775290
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 713700
       }
     }
   ]
