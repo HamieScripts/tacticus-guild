@@ -1,59 +1,42 @@
 (function initScoreSplitter(globalScope) {
   let tileScores = {};
-  let knownTileBonuses = [10000, 16000, 30000, 40000];
 
   if (globalScope && typeof globalScope === 'object') {
     if (globalScope.TILE_SCORES && typeof globalScope.TILE_SCORES === 'object') {
       tileScores = globalScope.TILE_SCORES;
     }
-
-    if (Array.isArray(globalScope.KNOWN_TILE_BONUSES)) {
-      knownTileBonuses = globalScope.KNOWN_TILE_BONUSES;
-    }
   }
 
   if (typeof module !== 'undefined' && module.exports) {
-    try {
-      const tileScoreConsts = require('./tile-scores');
-      tileScores = tileScoreConsts.TILE_SCORES || tileScores;
-      knownTileBonuses = tileScoreConsts.KNOWN_TILE_BONUSES || knownTileBonuses;
-    } catch (error) {
-      // Keep defaults when module loading is unavailable.
-    }
+    const tileScoreConsts = require('./tile-scores');
+    tileScores = tileScoreConsts.TILE_SCORES;
   }
 
   const MAX_TOKEN_SCORE = 1600;
 
   function getCoreScore(value, zoneType = null) {
-    const numericValue = Number(value) || 0;
+    const numericValue = Number(value);
+    if (!Number.isFinite(numericValue)) return { core: 0, bonus: 0 };
     if (numericValue <= MAX_TOKEN_SCORE) {
       return { core: numericValue, bonus: 0 };
     }
 
     const mappedBonus = Number(tileScores[String(zoneType || '')] || 0);
-    if (mappedBonus > 0) {
-      const mappedCore = numericValue - mappedBonus;
-      if (mappedCore >= 0 && mappedCore <= MAX_TOKEN_SCORE) {
-        return { core: mappedCore, bonus: mappedBonus };
-      }
+    const mappedCore = numericValue - mappedBonus;
+    if (mappedBonus > 0 && mappedCore >= 0 && mappedCore <= MAX_TOKEN_SCORE) {
+      return { core: mappedCore, bonus: mappedBonus };
     }
 
-    for (const bonus of knownTileBonuses) {
-      const core = numericValue - bonus;
-      if (core >= 0 && core <= MAX_TOKEN_SCORE) {
-        return { core, bonus };
-      }
-    }
-
-    const fallbackCore = Math.min(numericValue, MAX_TOKEN_SCORE);
-    return { core: fallbackCore, bonus: Math.max(numericValue - fallbackCore, 0) };
+    return { core: Math.min(numericValue, MAX_TOKEN_SCORE), bonus: 0 };
   }
 
+  const api = { MAX_TOKEN_SCORE, getCoreScore };
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { MAX_TOKEN_SCORE, getCoreScore };
+    module.exports = api;
   }
 
   if (globalScope && typeof globalScope === 'object') {
+    globalScope.TacticusScoreSplitter = api;
     globalScope.MAX_TOKEN_SCORE = MAX_TOKEN_SCORE;
     globalScope.getCoreScore = getCoreScore;
   }

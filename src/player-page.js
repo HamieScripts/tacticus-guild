@@ -1,3 +1,7 @@
+const warBattleScoring = typeof module !== 'undefined' && module.exports
+  ? require('./lib/war-battle-scoring')
+  : globalThis.WarBattleScoring;
+
 const PLAYER_PAGE_STATE = {
   wars: [],
   raidSeasons: [],
@@ -20,24 +24,6 @@ function getKnownPlayerName(playerId) {
 function hasCurrentRaidDamage(playerId) {
   const currentSeason = PLAYER_PAGE_STATE.raidSeasons.at(-1);
   return Number(currentSeason?.totals.get(String(playerId || '')) || 0) > 0;
-}
-
-function getCoreBattleScore(scoreValue, zoneType) {
-  if (typeof globalThis.getCoreScore === 'function') {
-    const split = globalThis.getCoreScore(scoreValue, zoneType);
-    return Number(split?.core || 0);
-  }
-
-  const numericValue = Number(scoreValue) || 0;
-  if (numericValue <= 1600) return numericValue;
-
-  const knownBonuses = [40000, 30000, 16000, 10000];
-  for (const bonus of knownBonuses) {
-    const core = numericValue - bonus;
-    if (core >= 0 && core <= 1600) return core;
-  }
-
-  return Math.min(numericValue, 1600);
 }
 
 function pickPrimaryEventResponseData(data) {
@@ -125,8 +111,7 @@ function buildWarPlayerStats(dataset, eventResponseData) {
   logs.forEach((log) => {
     if (String(log?.type || '') !== 'battleFinished') return;
 
-    const score = getCoreBattleScore(log?.score, log?.zone?.type || null);
-    if (!Number.isFinite(score)) return;
+    const { score } = warBattleScoring.assessWarBattle(log);
 
     const attackerTeamIndex = Number(log?.teamIndex);
     const attackerUserId = String(log?.attacker?.userId || log?.userId || '').trim();
@@ -809,7 +794,7 @@ async function initializePlayerPage() {
   ]);
   const results = await Promise.all(datasets.map(async (dataset) => {
     try {
-      const { data } = await window.supabaseData.loadWarDataset(dataset, { scoresOnly: true });
+      const { data } = await window.supabaseData.loadWarDataset(dataset, { scoringOnly: true });
       const eventResponseData = pickPrimaryEventResponseData(data);
       if (!eventResponseData) return null;
       return buildWarPlayerStats(dataset, eventResponseData);
@@ -883,4 +868,8 @@ async function initializePlayerPage() {
   renderChart();
 }
 
-initializePlayerPage();
+if (typeof document !== 'undefined') initializePlayerPage();
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { buildWarPlayerStats };
+}

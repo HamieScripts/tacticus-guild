@@ -1,24 +1,6 @@
 (function registerReportCardMetrics(globalScope) {
-  const SKILL_BUFF_MULTIPLIERS = {
-    EnvDefenderHealthBuff2: 1.25,
-    EnvArmourSupplies: 1.1,
-    EnvFlakFire: 1.2,
-    EnvArtillerySupport: 1.15,
-    EnvAngelsOfDeath: 1.1,
-    EnvFortified: 1.025
-  };
-
-  function getCoreScore(score, zoneType) {
-    if (typeof globalScope.getCoreScore === 'function') {
-      return globalScope.getCoreScore(score, zoneType).core;
-    }
-
-    if (typeof module !== 'undefined' && module.exports) {
-      return require('../consts/score-splitter').getCoreScore(score, zoneType).core;
-    }
-
-    return Math.min(Number(score) || 0, 1600);
-  }
+  const warBattleScoring = globalScope.WarBattleScoring
+    || (typeof module !== 'undefined' && module.exports ? require('./war-battle-scoring') : null);
 
   function percentileRank(value, population) {
     if (population.length <= 1) return 100;
@@ -182,51 +164,6 @@
     });
   }
 
-  function isCleanup(log) {
-    const units = Array.isArray(log?.defender?.units) ? log.defender.units : [];
-    return units.some((unit) => {
-      if (!Object.prototype.hasOwnProperty.call(unit, 'remainingHPBefore')) return true;
-      return Number(unit.remainingHPBefore ?? 0) < Number(unit.startHPBefore ?? 0);
-    });
-  }
-
-  function isDefended(log) {
-    const units = Array.isArray(log?.defender?.units) ? log.defender.units : [];
-    return units.some((unit) => Object.prototype.hasOwnProperty.call(unit, 'remainingHPAfter'));
-  }
-
-  function isEasyGame(log) {
-    const attacker = Array.isArray(log?.attacker?.units) ? log.attacker.units : [];
-    const defender = Array.isArray(log?.defender?.units) ? log.defender.units : [];
-    const units = [
-      ...attacker,
-      ...defender,
-      log?.attacker?.machineOfWar,
-      log?.defender?.machineOfWar
-    ];
-    return units.some((unit) => unit?.unitId === 'templNpc1Initiate');
-  }
-
-  function calculateSkillRating(log, coreScore, hasScore, abandoned) {
-    if (!hasScore || abandoned || coreScore <= 0) return 0;
-
-    let rating = coreScore;
-    const buffs = Array.isArray(log?.buffs)
-      ? log.buffs
-      : (Array.isArray(log?.attacker?.buffs) ? log.attacker.buffs : []);
-    const uniqueBuffs = new Set(buffs.map((buff) => buff?.abilityId || buff?.name || buff?.id || ''));
-
-    uniqueBuffs.forEach((buff) => {
-      rating *= SKILL_BUFF_MULTIPLIERS[buff] || 1;
-    });
-
-    if (isCleanup(log)) rating *= 0.75;
-    if (isEasyGame(log)) rating *= 0.1;
-    if (!isDefended(log)) rating *= 2;
-
-    return rating / 10;
-  }
-
   function buildWarStats(data, label = 'War') {
     const eventData = getEventResponseData(data);
     const guilds = Array.isArray(eventData?.guildData) ? eventData.guildData : [];
@@ -279,13 +216,11 @@
         }
 
         const player = players.get(userId);
-        const hasScore = Object.prototype.hasOwnProperty.call(log, 'score');
-        const abandoned = Boolean(log.abandoned);
-        const coreScore = hasScore ? getCoreScore(log.score, log.zone?.type) : 0;
+        const assessment = warBattleScoring.assessWarBattle(log);
 
         player.tokens += 1;
-        if (!abandoned) player.totalScore += coreScore;
-        player.skillRating += calculateSkillRating(log, coreScore, hasScore, abandoned);
+        player.totalScore += assessment.score;
+        player.skillRating += assessment.skillRating;
       });
     }
 

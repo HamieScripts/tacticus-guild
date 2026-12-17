@@ -1,3 +1,10 @@
+const warBattleScoring = typeof module !== 'undefined' && module.exports
+  ? require('./lib/war-battle-scoring')
+  : globalThis.WarBattleScoring;
+const scoreSplitter = typeof module !== 'undefined' && module.exports
+  ? require('./consts/score-splitter')
+  : globalThis.TacticusScoreSplitter;
+
 const DEFAULT_DATASETS = {
   current: {
     label: 'Active war',
@@ -266,15 +273,6 @@ const SCORE_TIER_SILVER = 1400;
 const SCORE_TIER_BRONZE = 1200;
 const AVATAR_BASE_URL = 'https://webstore-assets.loki.snowprintstudios.com/live/images';
 
-const SKILL_BUFF_MULTIPLIERS = {
-  EnvDefenderHealthBuff2: 1.25,
-  EnvArmourSupplies: 1.1,
-  EnvFlakFire: 1.2,
-  EnvArtillerySupport: 1.15,
-  EnvAngelsOfDeath: 1.1,
-  EnvFortified: 1.025
-};
-
 function makeLegendBuffKey(name) {
   return String(name || '')
     .toLowerCase()
@@ -305,16 +303,15 @@ function rerenderLeaderboardFromLegendToggle() {
 function getTokenLegendOutcomeKey(token) {
   const isUsed = token && typeof token === 'object' && Object.prototype.hasOwnProperty.call(token, 'hasScore');
   if (!isUsed || token.abandoned) return 'abandoned';
-  if (!token.hasScore || token.defended) return 'defeat';
-  return 'win';
+  if (token.outcome === 'unavailable') return null;
+  return token.outcome === 'win' ? 'win' : 'defeat';
 }
 
 function getTokenScoreTierKey(token) {
   const isUsed = token && typeof token === 'object' && Object.prototype.hasOwnProperty.call(token, 'hasScore');
   if (!isUsed || token.abandoned || !token.hasScore) return null;
 
-  const tokenScore = Number(token.score || 0);
-  const { core: coreTokenScore } = getCoreScore(tokenScore);
+  const coreTokenScore = Number(token.score || 0);
 
   if (coreTokenScore >= SCORE_TIER_GOLD) return 'gold';
   if (coreTokenScore >= SCORE_TIER_SILVER) return 'silver';
@@ -338,33 +335,7 @@ function setupLegendVisibilityToggle() {
 }
 
 function getCoreScore(value, zoneType = null) {
-  const numericValue = Number(value) || 0;
-
-  if (numericValue <= MAX_TOKEN_SCORE) {
-    return { core: numericValue, bonus: 0 };
-  }
-
-  const zoneBonusMap = (typeof globalThis !== 'undefined' && globalThis.TILE_SCORES && typeof globalThis.TILE_SCORES === 'object')
-    ? globalThis.TILE_SCORES
-    : {};
-  const mappedBonus = Number(zoneBonusMap[String(zoneType || '')] || 0);
-  const bonusCandidates = Array.from(new Set([
-    mappedBonus,
-    40000,
-    30000,
-    16000,
-    10000
-  ].filter((bonus) => Number.isFinite(bonus) && bonus > 0)));
-
-  for (const bonus of bonusCandidates) {
-    const core = numericValue - bonus;
-    if (core >= 0 && core <= MAX_TOKEN_SCORE) {
-      return { core, bonus };
-    }
-  }
-
-  const fallbackCore = Math.min(numericValue, MAX_TOKEN_SCORE);
-  return { core: fallbackCore, bonus: Math.max(numericValue - fallbackCore, 0) };
+  return scoreSplitter.getCoreScore(value, zoneType);
 }
 
 function formatValue(value) {
@@ -507,48 +478,6 @@ function renderBuffs(buffs) {
   if (items.length === 0) return '';
 
   return `<div class="mt-1 flex justify-center gap-1.5">${items.join('')}</div>`;
-}
-
-function getBattleFlags(log) {
-  const defenderUnits = Array.isArray(log?.defender?.units) ? log.defender.units : [];
-  const defended = defenderUnits.some((unit) => Object.prototype.hasOwnProperty.call(unit, 'remainingHPAfter'));
-  const cleanup = defenderUnits.some((unit) => {
-    if (!Object.prototype.hasOwnProperty.call(unit, 'remainingHPBefore')) return true;
-    const remaining = Number(unit.remainingHPBefore ?? 0);
-    const start = Number(unit.startHPBefore ?? 0);
-    return remaining < start;
-  });
-
-  return { defended, cleanup };
-}
-
-function calculateSkillRating(token) {
-  if (!token || !token.hasScore || token.abandoned) return 0;
-
-  const baseScore = Number(token.score || 0);
-  if (baseScore <= 0) return 0;
-
-  let rating = baseScore;
-  const uniqueBuffs = new Set((token.buffs || []).map((b) => (b && (b.abilityId || b.name || b.id)) || ''));
-
-  uniqueBuffs.forEach((buffName) => {
-    const multiplier = SKILL_BUFF_MULTIPLIERS[buffName];
-    if (multiplier) rating *= multiplier;
-  });
-
-  if (token.cleanup) {
-    rating *= 0.75;
-  }
-
-  if (token.easyGame) {
-    rating *= 0.1;
-  }
-
-  // Win doubles rating, lose keeps rating as-is.
-  const isWin = !token.defended;
-  rating *= isWin ? 2 : 1;
-
-  return rating / 10;
 }
 
 function buildFallbackSnapshot() {
@@ -701,32 +630,14 @@ function buildSnapshot(data) {
   for (const log of activityLogs) {
     if (log.type !== 'battleFinished') continue;
 
+    const assessment = warBattleScoring.assessWarBattle(log);
     const teamIndex = Number(log.teamIndex ?? 1);
     const bucket = guildBuckets.get(teamIndex);
 
     if (!bucket) continue;
 
     const userId = log.userId;
-    const hasScore = Object.prototype.hasOwnProperty.call(log, 'score');
-    const abandoned = !!log.abandoned;
-    let entryScore = 0;
-    let tileScore = 0;
-    let defended = false;
-    let cleanup = false;
-
-    if (hasScore) {
-      const scored = getCoreScore(Number(log.score || 0));
-      entryScore = scored.core;
-      const { bonus } = scored;
-      // Raw score above 1600 includes a tile-clear component in the thousands.
-      tileScore = bonus;
-    }
-
-    if (!abandoned) {
-      const flags = getBattleFlags(log);
-      defended = flags.defended;
-      cleanup = flags.cleanup;
-    }
+    const { hasScore, abandoned, score: entryScore, tileScore, defended, cleanup } = assessment;
 
     // extract buffs if present on the log (common shapes: log.buffs or log.attacker.buffs)
     let buffs = [];
@@ -740,17 +651,12 @@ function buildSnapshot(data) {
       bucket.set(userId, []);
     }
 
-    const skillRating = calculateSkillRating({
-      score: entryScore,
-      abandoned,
-      defended,
-      cleanup,
-      hasScore,
-      buffs,
-      easyGame: isEasyGameBattle(log)
-    });
+    const skillRating = assessment.skillRating;
 
-    bucket.get(userId).push({ score: entryScore, tileScore, skillRating, abandoned, defended, cleanup, hasScore, buffs, easyGame: isEasyGameBattle(log) });
+    bucket.get(userId).push({
+      score: entryScore, tileScore, skillRating, abandoned, defended, cleanup, hasScore, buffs,
+      easyGame: assessment.easyGame, outcome: assessment.outcome
+    });
 
     const defenderUserId = log?.defender?.userId || null;
     const defenderTeamIndex = getOpposingTeamIndex(teamIndex);
@@ -758,7 +664,7 @@ function buildSnapshot(data) {
     const defenderUnits = Array.isArray(log?.defender?.units) ? log.defender.units : [];
     const attackerMachineOfWar = log?.attacker?.machineOfWar || null;
     const defenderMachineOfWar = log?.defender?.machineOfWar || null;
-    const rawScore = hasScore ? Number(log.score || 0) : 0;
+    const rawScore = assessment.rawScore ?? 0;
     const attackerAvatarUnitId = playerProfiles.get(userId)?.avatarUnitId || null;
     const defenderAvatarUnitId = playerProfiles.get(defenderUserId)?.avatarUnitId || null;
 
@@ -779,8 +685,12 @@ function buildSnapshot(data) {
         abandoned,
         defended,
         cleanup,
-        easyGame: isEasyGameBattle(log),
+        easyGame: assessment.easyGame,
+        outcome: assessment.outcome,
         score: rawScore,
+        coreScore: assessment.score,
+        tileScore: assessment.tileScore,
+        assessment,
         attackerUnits,
         defenderUnits,
         attackerMachineOfWar,
@@ -1947,24 +1857,7 @@ function getBattleUnitId(unit) {
 }
 
 function isEasyGameBattle(battle) {
-  if (!battle || typeof battle !== 'object') return false;
-
-  const attackerUnits = Array.isArray(battle?.attackerUnits)
-    ? battle.attackerUnits
-    : (Array.isArray(battle?.attacker?.units) ? battle.attacker.units : []);
-  const defenderUnits = Array.isArray(battle?.defenderUnits)
-    ? battle.defenderUnits
-    : (Array.isArray(battle?.defender?.units) ? battle.defender.units : []);
-
-  const attackerMachineOfWar = battle?.attackerMachineOfWar || battle?.attacker?.machineOfWar || null;
-  const defenderMachineOfWar = battle?.defenderMachineOfWar || battle?.defender?.machineOfWar || null;
-
-  const sideCandidates = [
-    buildBattleSideUnits(attackerUnits, attackerMachineOfWar),
-    buildBattleSideUnits(defenderUnits, defenderMachineOfWar)
-  ];
-
-  return sideCandidates.some((units) => Array.isArray(units) && units.some((unit) => getBattleUnitId(unit) === 'templNpc1Initiate'));
+  return warBattleScoring.assessWarBattle(battle).easyGame;
 }
 
 function getEasyGameBadgeHtml({ easyGame = false, tileScore = 0, includeBuildingIcon = false } = {}) {
@@ -2675,12 +2568,8 @@ function buildBattleSideUnits(units, machineOfWar) {
 }
 
 function getBattleOutcome(battle) {
-  if (battle.abandoned) return 'other';
-  if (!battle.hasScore) return 'loss';
-  if (Number(battle.score || 0) > 0) {
-    return battle.defended ? 'loss' : 'win';
-  }
-  return 'other';
+  const outcome = battle?.outcome || battle?.assessment?.outcome;
+  return outcome === 'win' || outcome === 'loss' ? outcome : 'other';
 }
 
 function getBattleRawScore(battle) {
@@ -2797,7 +2686,7 @@ function getBattleLineupKey(units, machineOfWar) {
 }
 
 function getDefenseCoreScore(battle) {
-  return getCoreScore(getBattleRawScore(battle)).core;
+  return Number(battle?.coreScore || 0);
 }
 
 function resetBattleLogScroll() {
@@ -3140,9 +3029,7 @@ function getAverageCoreScoreForBattles(battles) {
   const source = Array.isArray(battles) ? battles : [];
   if (source.length === 0) return 0;
 
-  const totalCoreScore = source.reduce((sum, battle) => {
-    return sum + getCoreScore(getBattleRawScore(battle)).core;
-  }, 0);
+  const totalCoreScore = source.reduce((sum, battle) => sum + Number(battle?.coreScore || 0), 0);
 
   return totalCoreScore / source.length;
 }
@@ -3262,7 +3149,7 @@ function renderPlayerTotalsTable(battles, role = 'attack') {
     const userId = String(isDefenseRole ? (battle?.defenderUserId || '') : (battle?.attackerUserId || '')).trim();
     const name = String(isDefenseRole ? (battle?.defenderName || '') : (battle?.attackerName || '')).trim() || 'Unknown player';
     const key = userId || `name:${name.toLowerCase()}`;
-    const coreScore = getCoreScore(getBattleRawScore(battle)).core;
+    const coreScore = Number(battle?.coreScore || 0);
 
     if (!aggregateMap.has(key)) {
       aggregateMap.set(key, {
@@ -4404,10 +4291,10 @@ function renderBattleLog(snapshot) {
   const winBattles = filteredBattles.filter((battle) => getBattleOutcome(battle) === 'win');
   const lossBattles = filteredBattles.filter((battle) => getBattleOutcome(battle) === 'loss');
   const winAverageScore = winBattles.length > 0
-    ? winBattles.reduce((sum, battle) => sum + getCoreScore(getBattleRawScore(battle)).core, 0) / winBattles.length
+    ? winBattles.reduce((sum, battle) => sum + Number(battle?.coreScore || 0), 0) / winBattles.length
     : 0;
   const lossAverageScore = lossBattles.length > 0
-    ? lossBattles.reduce((sum, battle) => sum + getCoreScore(getBattleRawScore(battle)).core, 0) / lossBattles.length
+    ? lossBattles.reduce((sum, battle) => sum + Number(battle?.coreScore || 0), 0) / lossBattles.length
     : 0;
   const winCleanupCount = winBattles.filter((battle) => Boolean(battle.cleanup)).length;
   const lossCleanupCount = lossBattles.filter((battle) => Boolean(battle.cleanup)).length;
@@ -4452,21 +4339,22 @@ function renderBattleLog(snapshot) {
       stateLabel = 'Abandoned';
       scoreDisplay = '🛑';
     } else if (!battle.hasScore) {
-      stateClass = 'rounded-md bg-rose-400/20 px-2 py-1 text-rose-200';
-      stateLabel = 'Defeat';
-      scoreDisplay = `<span class="inline-flex flex-row items-center gap-1"><span class="font-semibold text-slate-200">0</span>${cleanupHtml}</span>`;
-    } else if (Number(battle.score || 0) > 0) {
-      const { core, bonus } = getCoreScore(Number(battle.score || 0));
-      stateClass = battle.defended
+      stateClass = 'rounded-md bg-slate-400/20 px-2 py-1 text-slate-300';
+      stateLabel = 'Unavailable';
+      scoreDisplay = '—';
+    } else if (battle.outcome === 'win' || battle.outcome === 'loss') {
+      const core = Number(battle.coreScore || 0);
+      const bonus = Number(battle.tileScore || 0);
+      stateClass = battle.outcome === 'loss'
         ? 'rounded-md bg-rose-400/20 px-2 py-1 text-rose-200'
         : 'rounded-md bg-emerald-400/20 px-2 py-1 text-lime-100';
-      stateLabel = battle.defended ? 'Defeat' : 'Win';
+      stateLabel = battle.outcome === 'loss' ? 'Defeat' : 'Win';
       scoreDisplay = `<span class="inline-flex flex-row items-center gap-1"><span class="font-semibold text-slate-200">${core.toLocaleString()}</span>${cleanupHtml}</span>`;
       bonusDisplay = bonus > 0 ? `<span class="text-xs font-semibold text-emerald-300">(${bonus.toLocaleString()})</span>` : '';
     }
 
     const zoneLabel = battle.zoneType ? `<span class="rounded-full border border-slate-500/50 bg-slate-900/70 px-2 py-0.5 text-xs text-slate-300">${escapeHtml(battle.zoneType)}</span>` : '';
-    const easyGameBadge = isEasyGameBattle(battle)
+    const easyGameBadge = battle.easyGame
       ? '<span class="inline-flex h-3.5 w-3.5 rounded-full border border-red-500 bg-black" title="Easy game: unregistered slot" aria-label="Easy game"></span>'
       : '';
     const attackerGuildName = String(battle?.attackerGuildName || getGuildNameByTeamIndex(battle?.attackerTeamIndex));
@@ -4598,7 +4486,7 @@ function getTokenVisual(token) {
     : '';
   const cleanupAndEasyGameHtml = `${cleanupHtml}${easyGameBadge}`;
   const outcomeKey = getTokenLegendOutcomeKey(token);
-  const showOutcomeStyle = isLegendEnabled('token', outcomeKey);
+  const showOutcomeStyle = outcomeKey ? isLegendEnabled('token', outcomeKey) : false;
 
   let display = '';
   let stateClass = showOutcomeStyle
@@ -4616,10 +4504,8 @@ function getTokenVisual(token) {
       ? 'rounded-md bg-slate-400/20 px-2 py-1 text-slate-300'
       : 'rounded-md px-2 py-1 text-slate-200';
   } else if (!token.hasScore) {
-    display = `<span class="inline-flex flex-row items-center gap-1"><span class="font-semibold text-slate-200">0</span>${cleanupAndEasyGameHtml}</span>`;
-    stateClass = showOutcomeStyle
-      ? 'rounded-md bg-rose-400/20 px-2 py-1 text-rose-200'
-      : 'rounded-md px-2 py-1 text-slate-200';
+    display = `<span class="inline-flex flex-row items-center gap-1"><span class="font-semibold text-slate-400">—</span>${cleanupAndEasyGameHtml}</span>`;
+    stateClass = 'rounded-md px-2 py-1 text-slate-200';
   } else if (tokenScore > 0) {
     display = showCleanupIcon
       ? `<span class="inline-flex flex-row items-center gap-1"><span class="font-semibold text-slate-200">${tokenScore.toLocaleString()}</span>${cleanupAndEasyGameHtml}</span>`
@@ -4634,7 +4520,7 @@ function getTokenVisual(token) {
   } else {
     display = `<span class="inline-flex flex-row items-center gap-1"><span class="font-semibold text-slate-200">0</span>${cleanupAndEasyGameHtml}</span>`;
     stateClass = showOutcomeStyle
-      ? 'rounded-md bg-slate-400/20 px-2 py-1 text-slate-300'
+      ? 'rounded-md bg-rose-400/20 px-2 py-1 text-rose-200'
       : 'rounded-md px-2 py-1 text-slate-200';
   }
 

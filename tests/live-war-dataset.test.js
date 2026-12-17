@@ -16,6 +16,8 @@ test('opening a token table loads only the selected war even in a multi-war seas
   const params = new URLSearchParams('dataset=selected');
   const context = vm.createContext({
     URLSearchParams,
+    WarBattleScoring: require('../src/lib/war-battle-scoring'),
+    TacticusScoreSplitter: require('../src/consts/score-splitter'),
     window: {
       location: { search: '?dataset=selected' },
       supabaseData: {
@@ -100,8 +102,8 @@ test('hides an empty live-war payload', () => {
 
 test('marks battles with templNpc1Initiate as easy games', () => {
   const battle = {
-    attackerUnits: [{ unitId: 'spaceMarine' }],
-    defenderUnits: [{ unitId: 'templNpc1Initiate' }, { unitId: 'templNpc1Initiate' }]
+    attacker: { units: [{ unitId: 'spaceMarine' }] },
+    defender: { units: [{ unitId: 'templNpc1Initiate' }, { unitId: 'templNpc1Initiate' }] }
   };
 
   assert.equal(isEasyGameBattle(battle), true);
@@ -183,7 +185,7 @@ test('preserves easy-game markers in guild snapshot token rows', () => {
   assert.equal(Boolean(token?.easyGame), true);
 });
 
-test('easy games reduce skill rating by a 0.1 multiplier', () => {
+test('easy games use the shared cleanup rule and reduce skill rating by 0.1', () => {
   const payload = {
     eventResults: [{
       eventResponseData: {
@@ -206,7 +208,33 @@ test('easy games reduce skill rating by a 0.1 multiplier', () => {
   const snapshots = buildSnapshot(payload);
   const token = snapshots[0].players[0].tokens[0];
 
-  assert.equal(token.skillRating, 20);
+  assert.equal(token.skillRating, 15);
+});
+
+test('guild snapshots share unavailable, zero, abandoned, and configured zone scoring', () => {
+  const snapshots = buildSnapshot({
+    eventResults: [{
+      eventResponseData: {
+        guildData: [{ teamIndex: 1, name: 'Our guild' }, { teamIndex: 2, name: 'Opponent' }],
+        playerData: [{ userId: 'p1', displayName: 'Player One' }],
+        activityLogs: [
+          { type: 'battleFinished', userId: 'p1', teamIndex: 1, score: 0 },
+          { type: 'battleFinished', userId: 'p1', teamIndex: 1, score: null },
+          { type: 'battleFinished', userId: 'p1', teamIndex: 1, score: 1000, abandoned: true },
+          { type: 'battleFinished', userId: 'p1', teamIndex: 1, score: 41600, zone: { type: 'HQ' } }
+        ]
+      }
+    }]
+  });
+  const player = snapshots[0].players.find((entry) => entry.userId === 'p1');
+
+  assert.equal(player.usedTokens, 4);
+  assert.equal(player.totalScore, 1600);
+  assert.deepEqual(player.tokens.slice(0, 4).map(({ outcome }) => outcome), [
+    'loss', 'unavailable', 'abandoned', 'win'
+  ]);
+  assert.equal(player.tokens[3].score, 1600);
+  assert.equal(player.tokens[3].tileScore, 40000);
 });
 
 test('splits HQ tile scores as 1600 core plus 40000 HQ bonus', () => {

@@ -100,6 +100,30 @@ test('war stats include only our guild, deduplicate battle IDs, and apply skill 
   assert.equal(report.players.get('player-2').grade, '—');
 });
 
+test('war stats use shared scoring for zero, unavailable, abandoned, and zone scores', () => {
+  const report = buildWarStats({
+    eventResults: [{
+      eventResultType: 'SUCCESS',
+      eventResponseData: {
+        guildData: [{ teamIndex: 1, name: '[TW] Praetorians of Terra', guildTag: 'XXPQS' }],
+        playerData: [],
+        activityLogs: [
+          { id: 'zero', type: 'battleFinished', userId: 'player-1', teamIndex: 1, score: 0 },
+          { id: 'missing', type: 'battleFinished', userId: 'player-1', teamIndex: 1, score: null },
+          { id: 'abandoned', type: 'battleFinished', userId: 'player-1', teamIndex: 1, score: 1000, abandoned: true },
+          { id: 'zone', type: 'battleFinished', userId: 'player-1', teamIndex: 1, score: 41600, zone: { type: 'HQ' } }
+        ]
+      }
+    }]
+  });
+  const player = report.players.get('player-1');
+
+  assert.equal(player.tokens, 4);
+  assert.equal(player.totalScore, 1600);
+  assert.equal(player.averageScore, 400);
+  assert.equal(player.skillRating, 320);
+});
+
 test('selects the top 30 by activity, then orders cards alphabetically with avatar data', () => {
   const entries = Array.from({ length: 31 }, (_, index) => ({
     userId: `player-${index}`,

@@ -258,7 +258,12 @@
     'war_battle_units(attacking,slot,unit_id,progression_index,rank,start_hp_before,remaining_hp_before,start_hp_after,remaining_hp_after)',
     'war_battle_buffs(slot,ability_id,scope)',
   ].join(',');
-  const WAR_SCORE_COLUMNS = 'source_battle_id,source_user_id,attacking_side,fought_at,score,zone_type,attacker_user_id,defender_user_id';
+  const WAR_SCORING_COLUMNS = [
+    'source_battle_id', 'source_user_id', 'attacking_side', 'fought_at', 'score', 'abandoned',
+    'zone_type', 'attacker_user_id', 'defender_user_id',
+    'war_battle_units(attacking,slot,unit_id,start_hp_before,remaining_hp_before,remaining_hp_after)',
+    'war_battle_buffs(slot,ability_id,scope)'
+  ].join(',');
 
   function definedFields(fields) {
     return Object.fromEntries(Object.entries(fields).filter(([, value]) => value != null));
@@ -317,7 +322,7 @@
     }).sort((left, right) => right.end.localeCompare(left.end) || left.key.localeCompare(right.key));
   }
 
-  async function getArchivedWar(archiveKey, scoresOnly) {
+  async function getArchivedWar(archiveKey, scoringOnly) {
     const db = getClient();
     if (!db) return null;
     const { data: archive, error } = await db.from('war_archives')
@@ -326,7 +331,7 @@
     if (error) throw new Error(error.message);
     if (!archive?.wars) return null;
 
-    const battles = await fetchAll(() => db.from('war_battles').select(scoresOnly ? WAR_SCORE_COLUMNS : WAR_BATTLE_COLUMNS)
+    const battles = await fetchAll(() => db.from('war_battles').select(scoringOnly ? WAR_SCORING_COLUMNS : WAR_BATTLE_COLUMNS)
       .eq('war_id', archive.war_id).order('fought_at').order('source_battle_id'));
     const guilds = archive.wars.war_guilds.sort((left, right) => left.side - right.side);
     if (!battles.length || guilds.length !== 2) return null;
@@ -349,11 +354,11 @@
     };
   }
 
-  async function loadWarDataset({ key, archiveKey }, { scoresOnly = false } = {}) {
+  async function loadWarDataset({ key, archiveKey }, { scoringOnly = false } = {}) {
     if (archiveKey) {
-      const cacheKey = scoresOnly ? `${archiveKey}:scores` : archiveKey;
+      const cacheKey = scoringOnly ? `${archiveKey}:scoring` : archiveKey;
       if (!warLoads.has(cacheKey)) {
-        warLoads.set(cacheKey, getArchivedWar(archiveKey, scoresOnly).catch(error => {
+        warLoads.set(cacheKey, getArchivedWar(archiveKey, scoringOnly).catch(error => {
           warLoads.delete(cacheKey);
           throw error;
         }));

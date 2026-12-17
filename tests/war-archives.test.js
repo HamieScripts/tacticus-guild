@@ -72,6 +72,7 @@ test('imports only finished battles and relates them to both guilds and the rost
 
 test('loads archived battles only from Supabase and the live war from JSON', async () => {
   const requests = [];
+  const selectedBattleColumns = [];
   const largeArchiveKey = 'large-war';
   const battle = {
     source_battle_id: 'battle', source_user_id: 'attacker', attacking_side: 1,
@@ -124,11 +125,15 @@ test('loads archived battles only from Supabase and the live war from JSON', asy
       }) };
       let warId;
       const query = {
-        select: () => query, eq: (field, value) => { assert.equal(field, 'war_id'); warId = value; return query; }, order: () => query,
+        select: columns => { selectedBattleColumns.push(columns); return query; },
+        eq: (field, value) => { assert.equal(field, 'war_id'); warId = value; return query; },
+        order: () => query,
         range: async (from, to) => {
           if (from === 0) {
             assert.equal(to, 999);
-            return { data: warId === largeArchiveKey ? Array(1000).fill(battle) : [battle] };
+            const rows = warId === largeArchiveKey ? Array(1000).fill(battle) : [battle];
+            const scoringOnly = !String(selectedBattleColumns.at(-1)).includes('progression_index');
+            return { data: scoringOnly ? rows.map(row => ({ ...row, abandoned: true })) : rows };
           }
           assert.deepEqual([from, to], [1000, 1999]);
           return { data: [{ ...battle, source_battle_id: 'overflow' }] };
@@ -169,4 +174,13 @@ test('loads archived battles only from Supabase and the live war from JSON', asy
   assert.equal(largeWarLogs.length, 1001);
   assert.equal(largeWarLogs.at(-1).id, 'overflow');
   assert.deepEqual(requests.slice(-3), ['war_archives', 'war_battles', 'war_battles']);
+
+  const scoringWar = await loadWarDataset({ archiveKey }, { scoringOnly: true });
+  const [scoringLog] = scoringWar.data.eventResults[0].eventResponseData.activityLogs;
+  assert.equal(scoringLog.abandoned, true);
+  assert.equal(scoringLog.zone.type, 'HQ');
+  assert.equal(scoringLog.defender.units[0].remainingHPBefore, 0);
+  assert.match(selectedBattleColumns.at(-1), /abandoned/);
+  assert.match(selectedBattleColumns.at(-1), /war_battle_units/);
+  assert.match(selectedBattleColumns.at(-1), /war_battle_buffs/);
 });

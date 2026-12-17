@@ -1,3 +1,7 @@
+const warBattleScoring = typeof module !== 'undefined' && module.exports
+  ? require('./lib/war-battle-scoring')
+  : globalThis.WarBattleScoring;
+
 const MISSING_UNIT_AVATAR_URL = './img/missing-unit.svg';
 const TEAM_COLUMNS = ['core', 'flex', 'mow'];
 const TEAMS_DATA_URL = './data/static/guild-teams.json';
@@ -191,27 +195,40 @@ function formatBattleDate(createdOn) {
   }).format(date);
 }
 
-function getCoreScoreValue(score) {
-  if (typeof globalThis.getCoreScore === 'function') {
-    return Number(globalThis.getCoreScore(score)?.core || 0);
-  }
+function buildBattleLogEntry(log, dataset, teamIndexToGuildName, playerNames, allTeamIndexes) {
+  if (String(log?.type || '') !== 'battleFinished') return null;
 
-  const numericScore = Number(score || 0);
-  if (numericScore <= 1600) return numericScore;
-  return Math.min(numericScore, 1600);
-}
+  const attackerTeamIndex = Number(log?.teamIndex);
+  if (!Number.isFinite(attackerTeamIndex)) return null;
 
-function getBattleFlags(log) {
-  const defenderUnits = Array.isArray(log?.defender?.units) ? log.defender.units : [];
-  const defended = defenderUnits.some((unit) => Object.prototype.hasOwnProperty.call(unit, 'remainingHPAfter'));
-  const cleanup = defenderUnits.some((unit) => {
-    if (!Object.prototype.hasOwnProperty.call(unit, 'remainingHPBefore')) return true;
-    const remaining = Number(unit.remainingHPBefore ?? 0);
-    const start = Number(unit.startHPBefore ?? 0);
-    return remaining < start;
-  });
+  const assessment = warBattleScoring.assessWarBattle(log);
+  const defenderTeamIndex = allTeamIndexes.find((index) => index !== attackerTeamIndex) ?? null;
+  const attackerUserId = String(log?.attacker?.userId || log?.userId || '').trim();
+  const defenderUserId = String(log?.defender?.userId || '').trim();
 
-  return { defended, cleanup };
+  return {
+    id: String(log?.id || `${dataset.key}-${Number(log?.createdOn || 0)}-${attackerUserId || 'unknown'}`),
+    datasetLabel: dataset.label,
+    createdOn: Number(log?.createdOn || 0),
+    zoneType: String(log?.zone?.type || ''),
+    hasScore: assessment.hasScore,
+    abandoned: assessment.abandoned,
+    defended: assessment.defended,
+    cleanup: assessment.cleanup,
+    easyGame: assessment.easyGame,
+    outcome: assessment.outcome,
+    score: assessment.score,
+    attackerGuildName: String(teamIndexToGuildName.get(attackerTeamIndex) || `Team ${attackerTeamIndex}`),
+    defenderGuildName: Number.isFinite(defenderTeamIndex)
+      ? String(teamIndexToGuildName.get(defenderTeamIndex) || `Team ${defenderTeamIndex}`)
+      : 'Unknown guild',
+    attackerName: String(playerNames.get(attackerUserId) || attackerUserId || 'Unknown attacker'),
+    defenderName: String(playerNames.get(defenderUserId) || defenderUserId || 'Unknown defender'),
+    attackerUnitIds: buildLineupUnitIdsWithMachineOfWar(log?.attacker),
+    defenderUnitIds: buildLineupUnitIdsWithMachineOfWar(log?.defender),
+    attackerUnitsNormalized: normalizeUnitIdList(log?.attacker?.units),
+    defenderUnitsNormalized: normalizeUnitIdList(log?.defender?.units)
+  };
 }
 
 async function loadBattleLogsData() {
@@ -254,47 +271,8 @@ async function loadBattleLogsData() {
     const allTeamIndexes = Array.from(teamIndexToGuildName.keys());
 
     activityLogs.forEach((log) => {
-      if (String(log?.type || '') !== 'battleFinished') return;
-
-      const attackerTeamIndex = Number(log?.teamIndex);
-      if (!Number.isFinite(attackerTeamIndex)) return;
-
-      const defenderTeamIndex = allTeamIndexes.find((index) => index !== attackerTeamIndex) ?? null;
-
-      const attackerUserId = String(log?.attacker?.userId || log?.userId || '').trim();
-      const defenderUserId = String(log?.defender?.userId || '').trim();
-      const hasScore = Object.prototype.hasOwnProperty.call(log || {}, 'score');
-      const abandoned = !!log?.abandoned;
-      let defended = false;
-      let cleanup = false;
-
-      if (!abandoned) {
-        const flags = getBattleFlags(log);
-        defended = flags.defended;
-        cleanup = flags.cleanup;
-      }
-
-      logs.push({
-        id: String(log?.id || `${dataset.key}-${Number(log?.createdOn || 0)}-${attackerUserId || 'unknown'}`),
-        datasetLabel: dataset.label,
-        createdOn: Number(log?.createdOn || 0),
-        zoneType: String(log?.zone?.type || ''),
-        hasScore,
-        abandoned,
-        defended,
-        cleanup,
-        score: getCoreScoreValue(log?.score),
-        attackerGuildName: String(teamIndexToGuildName.get(attackerTeamIndex) || `Team ${attackerTeamIndex}`),
-        defenderGuildName: Number.isFinite(defenderTeamIndex)
-          ? String(teamIndexToGuildName.get(defenderTeamIndex) || `Team ${defenderTeamIndex}`)
-          : 'Unknown guild',
-        attackerName: String(playerNames.get(attackerUserId) || attackerUserId || 'Unknown attacker'),
-        defenderName: String(playerNames.get(defenderUserId) || defenderUserId || 'Unknown defender'),
-        attackerUnitIds: buildLineupUnitIdsWithMachineOfWar(log?.attacker),
-        defenderUnitIds: buildLineupUnitIdsWithMachineOfWar(log?.defender),
-        attackerUnitsNormalized: normalizeUnitIdList(log?.attacker?.units),
-        defenderUnitsNormalized: normalizeUnitIdList(log?.defender?.units)
-      });
+      const entry = buildBattleLogEntry(log, dataset, teamIndexToGuildName, playerNames, allTeamIndexes);
+      if (entry) logs.push(entry);
     });
   });
 
@@ -348,22 +326,22 @@ function renderTypePill(type) {
 }
 
 function renderMatchResultBadge(log, perspective) {
-  const score = Number(log?.score || 0);
   const cleanupHtml = log?.cleanup ? '<span class="text-emerald-400" title="Cleanup">🧹</span>' : '';
-
-  if (log?.abandoned) {
+  const outcome = getPerspectiveOutcome(log, perspective);
+  if (outcome.outcome === 'abandoned') {
     return '<span class="inline-flex items-center rounded-md bg-slate-400/20 px-2 py-1 text-xs font-semibold text-slate-300">🛑 Abandoned</span>';
   }
+  if (outcome.outcome === 'unavailable') {
+    return '<span class="inline-flex items-center rounded-md bg-slate-400/20 px-2 py-1 text-xs font-semibold text-slate-300">Unavailable</span>';
+  }
 
-  const attackWon = Boolean(log?.hasScore) && !log?.defended && score > 0;
-  const isAttackPerspective = perspective === 'attack';
-  const isWin = isAttackPerspective ? attackWon : !attackWon;
+  const isWin = outcome.outcome === 'win';
 
   const stateClass = isWin
     ? 'rounded-md bg-emerald-400/20 px-2 py-1 text-xs font-semibold text-lime-100'
     : 'rounded-md bg-rose-400/20 px-2 py-1 text-xs font-semibold text-rose-200';
   const label = isWin ? 'Win' : 'Defeat';
-  const scoreLabel = Number.isFinite(score) ? score.toLocaleString() : '0';
+  const scoreLabel = outcome.score.toLocaleString();
 
   return `<span class="inline-flex items-center gap-1 ${stateClass}"><span>${escapeHtml(label)}</span><span class="text-slate-200">${scoreLabel}</span>${cleanupHtml}</span>`;
 }
@@ -404,19 +382,17 @@ function renderMatchUnitAvatarList(unitIds, team) {
 }
 
 function getPerspectiveOutcome(log, perspective) {
-  void perspective;
-
-  if (log?.abandoned) {
-    return null;
+  let outcome = log?.outcome || 'unavailable';
+  if (perspective === 'defense') {
+    if (outcome === 'win') outcome = 'loss';
+    else if (outcome === 'loss') outcome = 'win';
   }
 
-  const score = Number(log?.score || 0);
-  const attackWon = Boolean(log?.hasScore) && !log?.defended && score > 0;
-
   return {
-    isWin: attackWon,
+    outcome,
+    isWin: outcome === 'win',
     isCleanup: !!log?.cleanup,
-    score
+    score: Number(log?.score || 0)
   };
 }
 
@@ -449,12 +425,11 @@ function buildTeamCompAggregate(matches, perspective) {
 
     const aggregate = map.get(normalizedKey);
     const outcome = getPerspectiveOutcome(log, perspective);
-    if (!outcome) return;
-
     aggregate.uses += 1;
     aggregate.totalScore += outcome.score;
     aggregate.lastSeen = Math.max(Number(aggregate.lastSeen || 0), Number(log?.createdOn || 0));
 
+    if (outcome.outcome === 'unavailable' || outcome.outcome === 'abandoned') return;
     if (outcome.isWin) {
       if (outcome.isCleanup) {
         aggregate.winCleanup += 1;
@@ -1297,4 +1272,8 @@ async function initGuildTeamsPage() {
   rerenderAllTeamViews();
 }
 
-initGuildTeamsPage();
+if (typeof document !== 'undefined') initGuildTeamsPage();
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { buildBattleLogEntry, buildTeamCompAggregate, getPerspectiveOutcome };
+}
