@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797520427,
+  "fetchedOn": 1797524155,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -4018,6 +4018,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 548075
+      }
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss8MiniBoss1EldarAutarch",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 292381,
+      "damageType": "Battle",
+      "remainingHp": 165986,
+      "maxHp": 1000000,
+      "startedOn": 1797521825,
+      "completedOn": 1797521948,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 671402
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 305016
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 441522
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 404621
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 538590
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 1108
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss8MiniBoss2EldarFarseer",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 615279,
+      "damageType": "Battle",
+      "remainingHp": 384721,
+      "maxHp": 1000000,
+      "startedOn": 1797522571,
+      "completedOn": 1797522751,
+      "heroDetails": [
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 462409
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 36226
       }
     }
   ]
