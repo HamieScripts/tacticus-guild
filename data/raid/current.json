@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797477344,
+  "fetchedOn": 1797481015,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -2662,6 +2662,132 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 149526
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 692056,
+      "damageType": "Battle",
+      "remainingHp": 2534929,
+      "maxHp": 7500000,
+      "startedOn": 1797477220,
+      "completedOn": 1797477437,
+      "heroDetails": [
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 612371
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 460797
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 555561
+        },
+        {
+          "unitId": "lostaBile",
+          "power": 352324
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 604704
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 295284
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 162705,
+      "damageType": "Battle",
+      "remainingHp": 2372224,
+      "maxHp": 7500000,
+      "startedOn": 1797478275,
+      "completedOn": 1797478452,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 38561
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 59721
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 534504
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 63734
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 11623
+      }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 752138,
+      "damageType": "Battle",
+      "remainingHp": 1620086,
+      "maxHp": 7500000,
+      "startedOn": 1797480349,
+      "completedOn": 1797480525,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 730561
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
       }
     }
   ]
