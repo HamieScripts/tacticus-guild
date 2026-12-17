@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797516871,
+  "fetchedOn": 1797520427,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -3875,6 +3875,150 @@
       "completedOn": 1797514523,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 9174,
+      "damageType": "Bomb",
+      "remainingHp": 242148,
+      "maxHp": 10000000,
+      "startedOn": 1797517586,
+      "completedOn": 1797517586,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 156351,
+      "damageType": "Battle",
+      "remainingHp": 85797,
+      "maxHp": 10000000,
+      "startedOn": 1797517603,
+      "completedOn": 1797517711,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 316024
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 131473
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 335668
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 91646
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 1312
+      }
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 85797,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 10000000,
+      "startedOn": 1797517731,
+      "completedOn": 1797517796,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 131473
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 316024
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 335668
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 91646
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 1312
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss8MiniBoss1EldarAutarch",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 541633,
+      "damageType": "Battle",
+      "remainingHp": 458367,
+      "maxHp": 1000000,
+      "startedOn": 1797518159,
+      "completedOn": 1797518333,
+      "heroDetails": [
+        {
+          "unitId": "tauDarkstrider",
+          "power": 601284
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 532273
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 870510
+        },
+        {
+          "unitId": "admecManipulus",
+          "power": 607459
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 951331
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 548075
+      }
     }
   ]
 }
