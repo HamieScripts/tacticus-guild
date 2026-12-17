@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797498937,
+  "fetchedOn": 1797505998,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -3136,6 +3136,108 @@
       "machineOfWarDetails": {
         "unitId": "necroReanimator",
         "power": 31762
+      }
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 594170,
+      "damageType": "Battle",
+      "remainingHp": 8402710,
+      "maxHp": 10000000,
+      "startedOn": 1797504950,
+      "completedOn": 1797505082,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 480661
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 447528
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 734064
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 814996
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 945568
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 9964
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 9951,
+      "damageType": "Bomb",
+      "remainingHp": 8392759,
+      "maxHp": 10000000,
+      "startedOn": 1797505677,
+      "completedOn": 1797505677,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss6MiniBoss1TyranNeurothrope",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 182905,
+      "damageType": "Battle",
+      "remainingHp": 617095,
+      "maxHp": 800000,
+      "startedOn": 1797505715,
+      "completedOn": 1797505862,
+      "heroDetails": [
+        {
+          "unitId": "admecDominus",
+          "power": 87509
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 59195
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 63710
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 85
       }
     }
   ]
