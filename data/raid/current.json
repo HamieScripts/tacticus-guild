@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797495536,
+  "fetchedOn": 1797498937,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -2993,6 +2993,150 @@
       "completedOn": 1797494378,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 220713,
+      "damageType": "Battle",
+      "remainingHp": 9749404,
+      "maxHp": 10000000,
+      "startedOn": 1797495472,
+      "completedOn": 1797495794,
+      "heroDetails": [
+        {
+          "unitId": "necroOverlord",
+          "power": 742524
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772202
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 9964,
+      "damageType": "Bomb",
+      "remainingHp": 9970117,
+      "maxHp": 10000000,
+      "startedOn": 1797495646,
+      "completedOn": 1797495646,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss6MiniBoss2TyranWingedPrime",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 716918,
+      "damageType": "Battle",
+      "remainingHp": 83082,
+      "maxHp": 800000,
+      "startedOn": 1797495666,
+      "completedOn": 1797495861,
+      "heroDetails": [
+        {
+          "unitId": "eldarLhykhis",
+          "power": 727834
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 870510
+        },
+        {
+          "unitId": "admecManipulus",
+          "power": 607459
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 532273
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 601284
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tauBroadside",
+        "power": 640
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Legendary",
+      "damageDealt": 752524,
+      "damageType": "Battle",
+      "remainingHp": 8996880,
+      "maxHp": 10000000,
+      "startedOn": 1797495847,
+      "completedOn": 1797496135,
+      "heroDetails": [
+        {
+          "unitId": "necroOverlord",
+          "power": 742524
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772202
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
+      }
     }
   ]
 }
