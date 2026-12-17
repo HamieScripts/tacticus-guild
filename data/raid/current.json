@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797542027,
+  "fetchedOn": 1797549197,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -4341,6 +4341,84 @@
       "maxHp": 10400000,
       "startedOn": 1797539886,
       "completedOn": 1797539886,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 9908,
+      "damageType": "Bomb",
+      "remainingHp": 8564926,
+      "maxHp": 10400000,
+      "startedOn": 1797545598,
+      "completedOn": 1797545598,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 294772,
+      "damageType": "Battle",
+      "remainingHp": 8270154,
+      "maxHp": 10400000,
+      "startedOn": 1797548082,
+      "completedOn": 1797548289,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 528675
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 720241
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 500330
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 329564
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 656246
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 803
+      }
+    },
+    {
+      "userId": "9d50010a-82f9-4db9-aa55-e292388ea749",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 9734,
+      "damageType": "Bomb",
+      "remainingHp": 8260420,
+      "maxHp": 10400000,
+      "startedOn": 1797548588,
+      "completedOn": 1797548588,
       "heroDetails": [],
       "machineOfWarDetails": null
     }
