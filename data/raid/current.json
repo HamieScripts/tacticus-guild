@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797599673,
+  "fetchedOn": 1797603268,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -5584,6 +5584,48 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 1682
+      }
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss5MiniBoss1DeathRotbone",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 424970,
+      "damageType": "Battle",
+      "remainingHp": 249031,
+      "maxHp": 1050000,
+      "startedOn": 1797602732,
+      "completedOn": 1797602859,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 935505
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900992
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 764070
+        },
+        {
+          "unitId": "orksRuntherd",
+          "power": 800838
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 737805
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 713700
       }
     }
   ]
