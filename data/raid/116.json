@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797606860,
+  "fetchedOn": 1797610530,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -5771,6 +5771,108 @@
         "unitId": "tyranBiovore",
         "power": 127322
       }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 839295,
+      "damageType": "Battle",
+      "remainingHp": 13886238,
+      "maxHp": 15000000,
+      "startedOn": 1797607427,
+      "completedOn": 1797607738,
+      "heroDetails": [
+        {
+          "unitId": "custoAtlacoya",
+          "power": 309560
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 516106
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
+      }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss5MiniBoss2DeathBlightbringer",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 116993,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 500500,
+      "startedOn": 1797610052,
+      "completedOn": 1797610188,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 794857
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
+      }
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss5MiniBoss2DeathBlightbringer",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 9675,
+      "damageType": "Bomb",
+      "remainingHp": 107318,
+      "maxHp": 500500,
+      "startedOn": 1797610128,
+      "completedOn": 1797610128,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
