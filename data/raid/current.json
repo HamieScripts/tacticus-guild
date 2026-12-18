@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797610530,
+  "fetchedOn": 1797614035,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -5873,6 +5873,150 @@
       "completedOn": 1797610128,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 152762,
+      "damageType": "Battle",
+      "remainingHp": 13733476,
+      "maxHp": 15000000,
+      "startedOn": 1797612055,
+      "completedOn": 1797612119,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 305016
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 538590
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 404621
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 441522
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 671402
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 496
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 9917,
+      "damageType": "Bomb",
+      "remainingHp": 13723559,
+      "maxHp": 15000000,
+      "startedOn": 1797612861,
+      "completedOn": 1797612861,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 540987,
+      "damageType": "Battle",
+      "remainingHp": 13182572,
+      "maxHp": 15000000,
+      "startedOn": 1797612930,
+      "completedOn": 1797613133,
+      "heroDetails": [
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
+      }
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 99128,
+      "damageType": "Battle",
+      "remainingHp": 13083444,
+      "maxHp": 15000000,
+      "startedOn": 1797613887,
+      "completedOn": 1797614019,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 353997
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        },
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 1064
+      }
     }
   ]
 }
