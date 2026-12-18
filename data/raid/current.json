@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797628351,
+  "fetchedOn": 1797631911,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -6359,6 +6359,84 @@
         "unitId": "tyranBiovore",
         "power": 31726
       }
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 9366,
+      "damageType": "Bomb",
+      "remainingHp": 10883276,
+      "maxHp": 15000000,
+      "startedOn": 1797628949,
+      "completedOn": 1797628949,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 197833,
+      "damageType": "Battle",
+      "remainingHp": 10685443,
+      "maxHp": 15000000,
+      "startedOn": 1797631395,
+      "completedOn": 1797631504,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 447528
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 480661
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 814996
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 734064
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 945568
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 127322
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 9805,
+      "damageType": "Bomb",
+      "remainingHp": 10675638,
+      "maxHp": 15000000,
+      "startedOn": 1797631605,
+      "completedOn": 1797631605,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
