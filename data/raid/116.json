@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797596371,
+  "fetchedOn": 1797599673,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -5458,6 +5458,132 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 36226
+      }
+    },
+    {
+      "userId": "293f4b63-28b1-4b5e-88ee-59936eed8ddb",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss5MiniBoss1DeathRotbone",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 375999,
+      "damageType": "Battle",
+      "remainingHp": 674001,
+      "maxHp": 1050000,
+      "startedOn": 1797596338,
+      "completedOn": 1797596498,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 917001
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 890615
+        },
+        {
+          "unitId": "bloodSanguinary",
+          "power": 235408
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 1005971
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 908816
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 36226
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss5MiniBoss2DeathBlightbringer",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 41153,
+      "damageType": "Battle",
+      "remainingHp": 273439,
+      "maxHp": 500500,
+      "startedOn": 1797597036,
+      "completedOn": 1797597225,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 164705
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 210193
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 196583
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 171699
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 1682
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss5MiniBoss2DeathBlightbringer",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 36783,
+      "damageType": "Battle",
+      "remainingHp": 236656,
+      "maxHp": 500500,
+      "startedOn": 1797598543,
+      "completedOn": 1797598692,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 164705
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 210193
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 196583
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 228263
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 171699
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 1682
       }
     }
   ]
