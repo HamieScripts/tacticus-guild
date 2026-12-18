@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797624838,
+  "fetchedOn": 1797628351,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -6275,6 +6275,90 @@
       "completedOn": 1797623289,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 939056,
+      "damageType": "Battle",
+      "remainingHp": 11119410,
+      "maxHp": 15000000,
+      "startedOn": 1797626381,
+      "completedOn": 1797626759,
+      "heroDetails": [
+        {
+          "unitId": "custoAtlacoya",
+          "power": 309560
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 516106
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
+      }
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 226768,
+      "damageType": "Battle",
+      "remainingHp": 10892642,
+      "maxHp": 15000000,
+      "startedOn": 1797626610,
+      "completedOn": 1797626852,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 720241
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 500330
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 372439
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 656246
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 528675
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 31726
+      }
     }
   ]
 }
