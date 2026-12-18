@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797581858,
+  "fetchedOn": 1797585341,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -5149,6 +5149,48 @@
       "machineOfWarDetails": {
         "unitId": "deathCrawler",
         "power": 10517
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 1020100,
+      "damageType": "Battle",
+      "remainingHp": 2310597,
+      "maxHp": 10400000,
+      "startedOn": 1797583188,
+      "completedOn": 1797583366,
+      "heroDetails": [
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
       }
     }
   ]
