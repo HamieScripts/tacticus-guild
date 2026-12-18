@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797563804,
+  "fetchedOn": 1797567384,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -4866,6 +4866,66 @@
       "maxHp": 10400000,
       "startedOn": 1797561198,
       "completedOn": 1797561198,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 168398,
+      "damageType": "Battle",
+      "remainingHp": 5640021,
+      "maxHp": 10400000,
+      "startedOn": 1797564043,
+      "completedOn": 1797564240,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 534504
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 131052
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 63734
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 11623
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 9204,
+      "damageType": "Bomb",
+      "remainingHp": 5630817,
+      "maxHp": 10400000,
+      "startedOn": 1797566964,
+      "completedOn": 1797566964,
       "heroDetails": [],
       "machineOfWarDetails": null
     }
