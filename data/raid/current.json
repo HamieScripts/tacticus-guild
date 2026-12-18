@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797588854,
+  "fetchedOn": 1797592423,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -5252,6 +5252,87 @@
         "unitId": "tyranBiovore",
         "power": 548075
       }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 549385,
+      "damageType": "Battle",
+      "remainingHp": 823464,
+      "maxHp": 10400000,
+      "startedOn": 1797588476,
+      "completedOn": 1797588927,
+      "heroDetails": [
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772202
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 753315
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 230258,
+      "damageType": "Battle",
+      "remainingHp": 593206,
+      "maxHp": 10400000,
+      "startedOn": 1797590885,
+      "completedOn": 1797591029,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 460797
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 555561
+        },
+        {
+          "unitId": "lostaBile",
+          "power": 352324
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 604704
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 625838
+        }
+      ],
+      "machineOfWarDetails": null
     }
   ]
 }
