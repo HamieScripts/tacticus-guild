@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797567384,
+  "fetchedOn": 1797570859,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -4928,6 +4928,108 @@
       "completedOn": 1797566964,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "293f4b63-28b1-4b5e-88ee-59936eed8ddb",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 10511,
+      "damageType": "Bomb",
+      "remainingHp": 5620306,
+      "maxHp": 10400000,
+      "startedOn": 1797567729,
+      "completedOn": 1797567729,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "293f4b63-28b1-4b5e-88ee-59936eed8ddb",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 893359,
+      "damageType": "Battle",
+      "remainingHp": 4726947,
+      "maxHp": 10400000,
+      "startedOn": 1797567738,
+      "completedOn": 1797567909,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 908816
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 890615
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 884953
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 495508
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 917001
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 19936
+      }
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Legendary",
+      "damageDealt": 357265,
+      "damageType": "Battle",
+      "remainingHp": 4369682,
+      "maxHp": 10400000,
+      "startedOn": 1797568445,
+      "completedOn": 1797568746,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 528675
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 720241
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 500330
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 372439
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 656246
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 31726
+      }
     }
   ]
 }
