@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797678690,
+  "fetchedOn": 1797682643,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -7600,6 +7600,48 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 149526
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 347681,
+      "damageType": "Battle",
+      "remainingHp": 4381351,
+      "maxHp": 15000000,
+      "startedOn": 1797681239,
+      "completedOn": 1797681430,
+      "heroDetails": [
+        {
+          "unitId": "lostaBile",
+          "power": 371556
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 460797
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 555561
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 614884
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 636032
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 295284
       }
     }
   ]
