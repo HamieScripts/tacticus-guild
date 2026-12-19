@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797711176,
+  "fetchedOn": 1797714700,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -8333,6 +8333,186 @@
       "completedOn": 1797709684,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 8499,
+      "damageType": "Bomb",
+      "remainingHp": 24982082,
+      "maxHp": 25000000,
+      "startedOn": 1797711455,
+      "completedOn": 1797711455,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss2OrksNob",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 209291,
+      "damageType": "Battle",
+      "remainingHp": 1831392,
+      "maxHp": 2400000,
+      "startedOn": 1797711471,
+      "completedOn": 1797711625,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 131052
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 534504
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
+      }
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 9810,
+      "damageType": "Bomb",
+      "remainingHp": 24972272,
+      "maxHp": 25000000,
+      "startedOn": 1797712430,
+      "completedOn": 1797712430,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss2OrksNob",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 453801,
+      "damageType": "Battle",
+      "remainingHp": 1377591,
+      "maxHp": 2400000,
+      "startedOn": 1797712585,
+      "completedOn": 1797712770,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 113138
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 563850
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
+      }
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss2OrksNob",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 8345,
+      "damageType": "Bomb",
+      "remainingHp": 1369246,
+      "maxHp": 2400000,
+      "startedOn": 1797713533,
+      "completedOn": 1797713533,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss2OrksNob",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 441119,
+      "damageType": "Battle",
+      "remainingHp": 928127,
+      "maxHp": 2400000,
+      "startedOn": 1797714024,
+      "completedOn": 1797714150,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 699323
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 671352
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 702666
+        },
+        {
+          "unitId": "necroDestroyer",
+          "power": 296079
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 234360
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tauBroadside",
+        "power": 29612
+      }
     }
   ]
 }
