@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797675168,
+  "fetchedOn": 1797678690,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -7456,6 +7456,150 @@
       "machineOfWarDetails": {
         "unitId": "necroReanimator",
         "power": 31762
+      }
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 9516,
+      "damageType": "Bomb",
+      "remainingHp": 5556531,
+      "maxHp": 15000000,
+      "startedOn": 1797676040,
+      "completedOn": 1797676040,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 263115,
+      "damageType": "Battle",
+      "remainingHp": 5293416,
+      "maxHp": 15000000,
+      "startedOn": 1797676045,
+      "completedOn": 1797676141,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 447528
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 480661
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 814996
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 734064
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 945568
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 127322
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 190567,
+      "damageType": "Battle",
+      "remainingHp": 5102849,
+      "maxHp": 15000000,
+      "startedOn": 1797677899,
+      "completedOn": 1797678137,
+      "heroDetails": [
+        {
+          "unitId": "necroOverlord",
+          "power": 753315
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 772202
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
+      }
+    },
+    {
+      "userId": "9d50010a-82f9-4db9-aa55-e292388ea749",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 373817,
+      "damageType": "Battle",
+      "remainingHp": 4729032,
+      "maxHp": 15000000,
+      "startedOn": 1797678193,
+      "completedOn": 1797678480,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 522857
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 420856
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 734001
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900631
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 696504
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 149526
       }
     }
   ]
