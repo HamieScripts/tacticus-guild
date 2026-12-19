@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797693150,
+  "fetchedOn": 1797696857,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -7948,6 +7948,66 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 56497
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 8586,
+      "damageType": "Bomb",
+      "remainingHp": 2160740,
+      "maxHp": 15000000,
+      "startedOn": 1797695228,
+      "completedOn": 1797695228,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 550950,
+      "damageType": "Battle",
+      "remainingHp": 1609790,
+      "maxHp": 15000000,
+      "startedOn": 1797695236,
+      "completedOn": 1797695428,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
       }
     }
   ]
