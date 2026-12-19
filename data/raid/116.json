@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797689583,
+  "fetchedOn": 1797693150,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -7864,6 +7864,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 713700
+      }
+    },
+    {
+      "userId": "f8cc81cc-dd21-42b6-977e-8bb008dddcf1",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 212479,
+      "damageType": "Battle",
+      "remainingHp": 2420319,
+      "maxHp": 15000000,
+      "startedOn": 1797689646,
+      "completedOn": 1797689872,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 766783
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 673332
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 406263
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 337434
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 657187
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 56497
+      }
+    },
+    {
+      "userId": "f8cc81cc-dd21-42b6-977e-8bb008dddcf1",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss5Boss1DeathMortarion",
+      "type": "Mortarion",
+      "rarity": "Legendary",
+      "damageDealt": 250993,
+      "damageType": "Battle",
+      "remainingHp": 2169326,
+      "maxHp": 15000000,
+      "startedOn": 1797690304,
+      "completedOn": 1797690476,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 766783
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 673332
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 406263
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 337434
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 657187
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 56497
       }
     }
   ]
