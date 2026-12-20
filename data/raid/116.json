@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797740126,
+  "fetchedOn": 1797743614,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -9458,6 +9458,66 @@
         "unitId": "tyranBiovore",
         "power": 149526
       }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 502567,
+      "damageType": "Battle",
+      "remainingHp": 17924735,
+      "maxHp": 25000000,
+      "startedOn": 1797741405,
+      "completedOn": 1797741657,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 800407
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "admecDominus",
+          "power": 163221
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
+      }
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 8431,
+      "damageType": "Bomb",
+      "remainingHp": 17916304,
+      "maxHp": 25000000,
+      "startedOn": 1797743488,
+      "completedOn": 1797743488,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
