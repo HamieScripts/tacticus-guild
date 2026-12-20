@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797783697,
+  "fetchedOn": 1797790613,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -10621,6 +10621,48 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 998
+      }
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 613092,
+      "damageType": "Battle",
+      "remainingHp": 6145067,
+      "maxHp": 25000000,
+      "startedOn": 1797788362,
+      "completedOn": 1797788733,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 1025311
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 767753
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 801637
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 489523
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 272947
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 518336
       }
     }
   ]
