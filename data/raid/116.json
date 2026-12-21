@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797844779,
+  "fetchedOn": 1797848142,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -11857,6 +11857,48 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 8536
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 74607,
+      "damageType": "Battle",
+      "remainingHp": 2287461,
+      "maxHp": 3000000,
+      "startedOn": 1797844587,
+      "completedOn": 1797844918,
+      "heroDetails": [
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 756318
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 779141
+        },
+        {
+          "unitId": "necroSpyder",
+          "power": 108149
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 367182
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
       }
     }
   ]
