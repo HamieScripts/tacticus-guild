@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797848142,
+  "fetchedOn": 1797851683,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -11899,6 +11899,126 @@
       "machineOfWarDetails": {
         "unitId": "necroReanimator",
         "power": 31762
+      }
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 8304,
+      "damageType": "Bomb",
+      "remainingHp": 2279157,
+      "maxHp": 3000000,
+      "startedOn": 1797849444,
+      "completedOn": 1797849444,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 24638,
+      "damageType": "Battle",
+      "remainingHp": 2254519,
+      "maxHp": 3000000,
+      "startedOn": 1797849451,
+      "completedOn": 1797849509,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 441522
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 305016
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 671402
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 538590
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 404621
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 496
+      }
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 9762,
+      "damageType": "Bomb",
+      "remainingHp": 37452570,
+      "maxHp": 37500000,
+      "startedOn": 1797850705,
+      "completedOn": 1797850705,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 114447,
+      "damageType": "Battle",
+      "remainingHp": 2140072,
+      "maxHp": 3000000,
+      "startedOn": 1797850714,
+      "completedOn": 1797850845,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 779582
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 864970
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 892580
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 485250
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 419215
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 99685
       }
     }
   ]
