@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797855635,
+  "fetchedOn": 1797858940,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -12079,6 +12079,48 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 295284
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 54689,
+      "damageType": "Battle",
+      "remainingHp": 1965107,
+      "maxHp": 3000000,
+      "startedOn": 1797855724,
+      "completedOn": 1797855889,
+      "heroDetails": [
+        {
+          "unitId": "orksRuntherd",
+          "power": 579931
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 563850
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 516106
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
       }
     }
   ]
