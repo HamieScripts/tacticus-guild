@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797813467,
+  "fetchedOn": 1797816092,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -11042,6 +11042,168 @@
       "completedOn": 1797811802,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 9742,
+      "damageType": "Bomb",
+      "remainingHp": 3355678,
+      "maxHp": 25000000,
+      "startedOn": 1797814428,
+      "completedOn": 1797814428,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 145943,
+      "damageType": "Battle",
+      "remainingHp": 3209735,
+      "maxHp": 25000000,
+      "startedOn": 1797814440,
+      "completedOn": 1797814568,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 316024
+        },
+        {
+          "unitId": "blackObliterator",
+          "power": 79674
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 91646
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 340604
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "ultraDreadnought",
+        "power": 1126
+      }
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 8552,
+      "damageType": "Bomb",
+      "remainingHp": 3201183,
+      "maxHp": 25000000,
+      "startedOn": 1797814625,
+      "completedOn": 1797814625,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 163968,
+      "damageType": "Battle",
+      "remainingHp": 3037215,
+      "maxHp": 25000000,
+      "startedOn": 1797814629,
+      "completedOn": 1797814748,
+      "heroDetails": [
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 373454
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 16996
+      }
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 961040,
+      "damageType": "Battle",
+      "remainingHp": 2076175,
+      "maxHp": 25000000,
+      "startedOn": 1797815590,
+      "completedOn": 1797815753,
+      "heroDetails": [
+        {
+          "unitId": "eldarFarseer",
+          "power": 341707
+        },
+        {
+          "unitId": "admecManipulus",
+          "power": 539395
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 345123
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 451095
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 1027707
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 667836
+      }
     }
   ]
 }
