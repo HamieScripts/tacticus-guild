@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797797875,
+  "fetchedOn": 1797813467,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -10964,6 +10964,84 @@
         "unitId": "tyranBiovore",
         "power": 152768
       }
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 9577,
+      "damageType": "Bomb",
+      "remainingHp": 3520531,
+      "maxHp": 25000000,
+      "startedOn": 1797808805,
+      "completedOn": 1797808805,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 146664,
+      "damageType": "Battle",
+      "remainingHp": 3373867,
+      "maxHp": 25000000,
+      "startedOn": 1797808880,
+      "completedOn": 1797809051,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 671352
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 699323
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 702666
+        },
+        {
+          "unitId": "thousTerminator",
+          "power": 986508
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 529510
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 156494
+      }
+    },
+    {
+      "userId": "9d50010a-82f9-4db9-aa55-e292388ea749",
+      "tier": 5,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Mythic",
+      "damageDealt": 8447,
+      "damageType": "Bomb",
+      "remainingHp": 3365420,
+      "maxHp": 25000000,
+      "startedOn": 1797811802,
+      "completedOn": 1797811802,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
