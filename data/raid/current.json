@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797916572,
+  "fetchedOn": 1797920586,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -13397,6 +13397,48 @@
       "completedOn": 1797916393,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 15634,
+      "damageType": "Battle",
+      "remainingHp": 98527,
+      "maxHp": 3000000,
+      "startedOn": 1797916467,
+      "completedOn": 1797916629,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 154373
+        },
+        {
+          "unitId": "deathRotbone",
+          "power": 352627
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 325354
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        },
+        {
+          "unitId": "deathBlightlord",
+          "power": 293336
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 8536
+      }
     }
   ]
 }
