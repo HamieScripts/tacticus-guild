@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797930971,
+  "fetchedOn": 1797934510,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -13804,6 +13804,48 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 602966
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 316363,
+      "damageType": "Battle",
+      "remainingHp": 34685014,
+      "maxHp": 37500000,
+      "startedOn": 1797933259,
+      "completedOn": 1797933409,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 573675
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 906661
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 734271
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 889839
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 548075
       }
     }
   ]
