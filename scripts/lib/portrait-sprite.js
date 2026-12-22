@@ -5,7 +5,7 @@ const sharp = require('sharp');
 
 const tileSize = 80;
 
-async function buildPortraitSprite(root, output) {
+async function createPortraitSprite(root) {
   const portraitMap = JSON.parse(readFileSync(join(root, 'data/static/portrait-map.json'), 'utf8'));
   const manifest = new Set(JSON.parse(readFileSync(join(root, 'data/static/image-manifest.json'), 'utf8')));
   const sprites = new Map();
@@ -36,10 +36,15 @@ async function buildPortraitSprite(root, output) {
   const imagePath = `img/unit-portraits-${hash}.webp`;
   for (const unitId of Object.keys(units)) units[unitId] = cell(units[unitId]);
 
-  writeFileSync(join(output, imagePath), image);
-  writeFileSync(join(output, 'src/portrait-sprite-data.js'),
-    `window.unitPortraitSprite = ${JSON.stringify({ imagePath, columns, rows, units })};`);
-  console.log(`Portrait sprite: ${sprites.size} tiles, ${image.length} bytes`);
+  return { image, atlas: { imagePath, columns, rows, units } };
 }
 
-module.exports = { buildPortraitSprite };
+async function buildPortraitSprite(root, output) {
+  const { image, atlas } = await createPortraitSprite(root);
+  writeFileSync(join(output, atlas.imagePath), image);
+  writeFileSync(join(output, 'src/portrait-sprite-data.js'),
+    `window.unitPortraitSpritePath = ${JSON.stringify(atlas.imagePath)};`);
+  console.log(`Portrait sprite: ${Object.keys(atlas.units).length} mapped units, ${image.length} bytes`);
+}
+
+module.exports = { buildPortraitSprite, createPortraitSprite };

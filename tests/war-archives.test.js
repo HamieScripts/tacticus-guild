@@ -2,10 +2,44 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const { buildArchiveImport } = require('../scripts/import-war-archives');
+const { buildArchiveImport, syncArchive } = require('../scripts/import-war-archives');
 
 const archiveKey = 'effdbc91-0bed-48b6-9300-850c24c4e0d1';
 const rawArchive = require(`../data/war/${archiveKey}.json`);
+
+test('rejects changes to an already published war archive', async () => {
+  const archive = buildArchiveImport(archiveKey, rawArchive);
+  const db = { rpc: async (name, args) => {
+    assert.equal(name, 'import_checked_war_archive');
+    return { error: args.checksum === 'original' ? null : { message: 'has changed; review required' } };
+  } };
+  await syncArchive(db, archive, 'original');
+  await assert.rejects(syncArchive(db, archive, 'changed'), /has changed; review required/);
+});
+
+test('reads site metadata from Supabase and reports missing records', async () => {
+  const requests = [];
+  const context = {
+    window: {},
+    SUPABASE_URL: 'https://example.test',
+    SUPABASE_ANON_KEY: 'test',
+    supabase: { createClient: () => ({ from: table => ({
+      select: () => ({ eq: (field, key) => ({
+        maybeSingle: async () => {
+          requests.push([table, field, key]);
+          return { data: key === 'portrait-map' ? { value: { hero: 'hero.png' } } : null };
+        }
+      }) })
+    }) }) }
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/lib/supabase-data'), 'utf8'), context);
+  const { getSiteData } = context.window.supabaseData;
+  assert.equal((await getSiteData('portrait-map')).hero, 'hero.png');
+  assert.equal((await getSiteData('portrait-map')).hero, 'hero.png');
+  assert.equal(await getSiteData('missing-sprite', { optional: true }), null);
+  await assert.rejects(getSiteData('missing-sprite'), /unavailable/);
+  assert.equal(requests.length, 2);
+});
 
 test('persists Supabase timing preferences and omits query parameters', async () => {
   const messages = [];
@@ -33,7 +67,7 @@ test('persists Supabase timing preferences and omits query parameters', async ()
     } },
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../src/lib/supabase-data'), 'utf8'), context);
-  await context.window.supabaseData.getPlayers();
+  await assert.rejects(context.window.supabaseData.getPlayers(), /Player database is unavailable/);
   const url = 'https://example.test/rest/v1/war_battles?war_id=eq.player-data';
   assert.equal(await request(url), response);
   assert.deepEqual(messages, []);
@@ -70,7 +104,7 @@ test('imports only finished battles and relates them to both guilds and the rost
   assert.throws(() => buildArchiveImport('current', {}), /successful event/);
 });
 
-test('loads archived battles only from Supabase and the live war from JSON', async () => {
+test('loads archived battles only from Supabase and rejects live war requests', async () => {
   const requests = [];
   const selectedBattleColumns = [];
   const largeArchiveKey = 'large-war';
@@ -145,9 +179,8 @@ test('loads archived battles only from Supabase and the live war from JSON', asy
   };
   vm.runInNewContext(fs.readFileSync(require.resolve('../src/lib/supabase-data'), 'utf8'), context);
   const { listArchivedWars, loadWarDataset } = context.window.supabaseData;
-  const liveUrl = './data/war/current.json';
-  assert.equal((await loadWarDataset({ key: 'current' })).data.fromJson, true);
-  assert.deepEqual(requests, [liveUrl]);
+  await assert.rejects(loadWarDataset({ key: 'current' }), /Missing war archive key/);
+  assert.deepEqual(requests, []);
   const [archive] = await listArchivedWars();
   assert.equal(archive.archiveKey, archiveKey);
   assert.equal(archive.label, 'Opponent (2026-09-01)');
@@ -165,10 +198,10 @@ test('loads archived battles only from Supabase and the live war from JSON', asy
     buffs: [{ abilityId: 'buff', scope: 'defender' }],
   }]);
   assert.equal(await loadWarDataset({ archiveKey }).then(result => result.data), loaded.data);
-  assert.deepEqual(requests, [liveUrl, 'war_archives', 'war_archives', 'war_battles']);
+  assert.deepEqual(requests, ['war_archives', 'war_archives', 'war_battles']);
   const missingKey = '00000000-0000-0000-0000-000000000001';
   await assert.rejects(loadWarDataset({ archiveKey: missingKey }), /unavailable/);
-  assert.deepEqual(requests, [liveUrl, 'war_archives', 'war_archives', 'war_battles', 'war_archives']);
+  assert.deepEqual(requests, ['war_archives', 'war_archives', 'war_battles', 'war_archives']);
   const largeWar = await loadWarDataset({ archiveKey: largeArchiveKey });
   const largeWarLogs = largeWar.data.eventResults[0].eventResponseData.activityLogs;
   assert.equal(largeWarLogs.length, 1001);

@@ -44,21 +44,9 @@ function renderWarPage(view) {
 
 const season = renderWarPage('season');
 const log = renderWarPage('log');
-const currentWar = 'data/war/current.json';
-const dataFolders = ['data/static', 'data/raid'];
-const publishedJson = dataFolders.flatMap(folder => readdirSync(join(root, folder))
-  .filter(file => file.endsWith('.json')).map(file => join(folder, file)));
-for (const path of [currentWar, ...publishedJson]) {
-  try {
-    JSON.parse(readFileSync(join(root, path), 'utf8'));
-  } catch (error) {
-    throw new Error(`Invalid published JSON: ${path}`, { cause: error });
-  }
-}
-
 rmSync(output, { recursive: true, force: true });
 mkdirSync(output, { recursive: true });
-for (const path of ['index.html', 'guild-raid.html', 'guild-teams.html', 'player-page.html', 'report-cards.html', 'src', 'img', 'img-temp', ...dataFolders, currentWar]) {
+for (const path of ['index.html', 'guild-raid.html', 'guild-teams.html', 'player-page.html', 'report-cards.html', 'src', 'img', 'img-temp']) {
   cpSync(join(root, path), join(output, path), { recursive: true });
 }
 writeFileSync(join(output, 'guild-wars.html'), season);

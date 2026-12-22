@@ -91,29 +91,6 @@
       ))[0] || null;
   }
 
-  function hasCurrentWarActivity(data) {
-    const results = Array.isArray(data?.eventResults) ? data.eventResults : [];
-    return results.some((result) => {
-      if (result?.eventResultType !== 'SUCCESS') return false;
-      const eventData = result.eventResponseData;
-      const guilds = Array.isArray(eventData?.guildData) ? eventData.guildData : [];
-      const includesOurGuild = guilds.some((guild) => (
-        String(guild?.guildTag || '').toUpperCase() === 'XXPQS'
-        || String(guild?.name || '').toLowerCase().includes('praetorians of terra')
-      ));
-      return includesOurGuild && Array.isArray(eventData?.activityLogs) && eventData.activityLogs.length > 0;
-    });
-  }
-
-  function getWarActivityRange(data) {
-    const eventData = getEventResponseData(data);
-    const timestamps = (Array.isArray(eventData?.activityLogs) ? eventData.activityLogs : [])
-      .map((log) => Number(log?.createdOn))
-      .filter((timestamp) => Number.isFinite(timestamp) && timestamp > 0);
-    if (timestamps.length === 0) return null;
-    return { start: Math.min(...timestamps), end: Math.max(...timestamps) };
-  }
-
   function getManifestWarRange(dataset) {
     const dateMatch = `${dataset?.key || ''} ${dataset?.label || ''}`.match(/\d{4}-\d{2}-\d{2}/);
     const fallback = dateMatch ? Date.parse(`${dateMatch[0]}T00:00:00Z`) : NaN;
@@ -124,12 +101,8 @@
     return Number.isFinite(start) && Number.isFinite(end) ? { start, end } : null;
   }
 
-  function selectWarSeasons(current, archives = [], seasonLimit = 3) {
+  function selectWarSeasons(archives = [], seasonLimit = 3) {
     const entries = [];
-    if (hasCurrentWarActivity(current)) {
-      const range = getWarActivityRange(current) || { start: Date.now(), end: Date.now() };
-      entries.push({ key: 'current', label: 'Active war', data: current, ...range });
-    }
 
     (Array.isArray(archives) ? archives : []).forEach((dataset) => {
       const range = getManifestWarRange(dataset);
@@ -152,15 +125,12 @@
     });
 
     return groups.slice(0, seasonLimit).map((entries, index) => {
-      const isCurrent = entries.some((entry) => entry.key === 'current');
       const start = entries.at(-1)?.start || entries[0]?.start;
       const end = entries[0]?.end;
       const startDate = new Date(start).toISOString().slice(0, 10);
       const endDate = new Date(end).toISOString().slice(0, 10);
-      const seasonName = isCurrent
-        ? 'Current war season'
-        : (index === 0 ? 'Latest completed season' : `Completed war season ${index}`);
-      return { label: `${seasonName} (${startDate} to ${endDate})`, start, end, isCurrent, entries };
+      const seasonName = index === 0 ? 'Latest completed season' : `Completed war season ${index}`;
+      return { label: `${seasonName} (${startDate} to ${endDate})`, start, end, isCurrent: false, entries };
     });
   }
 
@@ -345,7 +315,6 @@
     buildRaidSeasonStats,
     buildWarStats,
     buildReportCards,
-    hasCurrentWarActivity,
     selectWarSeasons
   };
   globalScope.ReportCardMetrics = api;

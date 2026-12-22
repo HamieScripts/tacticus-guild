@@ -5,7 +5,6 @@ const {
   buildRaidSeasonStats,
   buildWarStats,
   buildReportCards,
-  hasCurrentWarActivity,
   selectWarSeasons
 } = require('../src/lib/report-card-metrics');
 
@@ -263,46 +262,15 @@ test('grades partial histories using available seasons and marks them incomplete
   assert.equal(complete.warDataIncomplete, false);
 });
 
-test('only treats a successful snapshot with our guild activity as the active war', () => {
-  assert.equal(hasCurrentWarActivity(null), false);
-  assert.equal(hasCurrentWarActivity({ eventResults: [{ eventResultType: 'SUCCESS', eventResponseData: { activityLogs: [] } }] }), false);
-  assert.equal(hasCurrentWarActivity({
-    eventResults: [{
-      eventResultType: 'SUCCESS',
-      eventResponseData: {
-        guildData: [{ guildTag: 'XXPQS', name: '[TW] Praetorians of Terra' }],
-        activityLogs: [{ type: 'playerClaimedZone' }]
-      }
-    }]
-  }), true);
-});
-
-test('selects the whole current war season, or the latest completed season as fallback', () => {
+test('selects the latest completed war season', () => {
   const archives = [
     { key: 'war-oct30', label: 'Oct 30', start: '2026-10-28T11:06:08.138Z', end: '2026-10-30T19:43:34.702Z' },
     { key: 'war-oct28', label: 'Oct 28', start: '2026-10-25T21:39:05.560Z', end: '2026-10-28T07:31:56.803Z' },
     { key: 'war-oct25', label: 'Oct 25', start: '2026-10-21T09:31:28.422Z', end: '2026-10-25T20:38:39.282Z' },
     { key: 'war-oct03', label: 'Oct 03', start: '2026-09-30T21:55:14.587Z', end: '2026-10-03T08:41:58.045Z' }
   ];
-  const current = {
-    eventResults: [{
-      eventResultType: 'SUCCESS',
-      eventResponseData: {
-        guildData: [{ guildTag: 'XXPQS' }],
-        activityLogs: [
-          { createdOn: Date.parse('2026-10-31T12:00:00Z') },
-          { createdOn: Date.parse('2026-11-01T10:00:00Z') }
-        ]
-      }
-    }]
-  };
-
   assert.deepEqual(
-    selectWarSeasons(current, archives, 1)[0].entries.map((entry) => entry.key),
-    ['current', 'war-oct30', 'war-oct28', 'war-oct25']
-  );
-  assert.deepEqual(
-    selectWarSeasons(null, archives, 1)[0].entries.map((entry) => entry.key),
+    selectWarSeasons(archives, 1)[0].entries.map((entry) => entry.key),
     ['war-oct30', 'war-oct28', 'war-oct25']
   );
 });

@@ -66,8 +66,7 @@ function getLatestActivityTimestamp(eventResponseData) {
 }
 
 async function loadDatasetManifest() {
-  const archives = await window.supabaseData.listArchivedWars().catch(() => []);
-  return [...archives, { key: 'current', label: 'Active war' }];
+  return window.supabaseData.listArchivedWars();
 }
 
 function getGuildTeamIndexes(eventResponseData) {
@@ -285,7 +284,7 @@ function bindRaidTrendFilters() {
 }
 
 async function loadRaidPlayerStats() {
-  return await window.supabaseData?.getRaidPlayerTotals().catch(() => []) || [];
+  return window.supabaseData.getRaidPlayerTotals();
 }
 
 function getDefaultRaidSeasonRange() {
@@ -790,17 +789,13 @@ async function initializePlayerPage() {
   const [datasets, raidSeasons, playerDirectory] = await Promise.all([
     loadDatasetManifest(),
     loadRaidPlayerStats(),
-    window.supabaseData?.getPlayers({ skipPreflight: true }).catch(() => [])
+    window.supabaseData.getPlayers({ skipPreflight: true })
   ]);
   const results = await Promise.all(datasets.map(async (dataset) => {
-    try {
-      const { data } = await window.supabaseData.loadWarDataset(dataset, { scoringOnly: true });
-      const eventResponseData = pickPrimaryEventResponseData(data);
-      if (!eventResponseData) return null;
-      return buildWarPlayerStats(dataset, eventResponseData);
-    } catch (error) {
-      return null;
-    }
+    const { data } = await window.supabaseData.loadWarDataset(dataset, { scoringOnly: true });
+    const eventResponseData = pickPrimaryEventResponseData(data);
+    if (!eventResponseData) throw new Error(`War archive ${dataset.label} has no data`);
+    return buildWarPlayerStats(dataset, eventResponseData);
   }));
 
   PLAYER_PAGE_STATE.wars = results
@@ -868,7 +863,10 @@ async function initializePlayerPage() {
   renderChart();
 }
 
-if (typeof document !== 'undefined') initializePlayerPage();
+if (typeof document !== 'undefined') initializePlayerPage().catch(error => {
+  console.error(error);
+  setSummaryText('Could not load player data from Supabase. Reload to try again.');
+});
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { buildWarPlayerStats };

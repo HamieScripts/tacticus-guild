@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const { shouldDisplayCurrentDataset, isEasyGameBattle, buildSnapshot, getCoreScore, getEasyGameBadgeHtml, filterLeaderboardRowsByName } = require('../src/app.js');
+const { isEasyGameBattle, buildSnapshot, getCoreScore, getEasyGameBadgeHtml, filterLeaderboardRowsByName } = require('../src/app.js');
 
 test('opening a token table loads only the selected war even in a multi-war season', async () => {
   const requests = [];
@@ -22,6 +22,7 @@ test('opening a token table loads only the selected war even in a multi-war seas
       location: { search: '?dataset=selected' },
       supabaseData: {
         listArchivedWars: async () => { requests.push('catalog'); return archives; },
+        getSiteData: async key => key === 'image-manifest' ? [] : {},
         loadWarDataset: async ({ key }) => {
           requests.push(key);
           if (key === 'older') {
@@ -79,25 +80,6 @@ test('opening a token table loads only the selected war even in a multi-war seas
   }
   await historyLoad;
   assert.deepEqual(requests, ['catalog', 'selected', 'other', 'other', 'selected', 'older']);
-});
-
-test('shows a populated live-war payload', () => {
-  const payload = {
-    eventResults: [{
-      eventResultType: 'SUCCESS',
-      eventResponseData: {
-        activityLogs: [{ type: 'playerClaimedZone' }],
-        playerData: [{ userId: '1', displayName: 'Test Player' }],
-        guildData: [{ teamIndex: 1, name: 'Test Guild' }]
-      }
-    }]
-  };
-
-  assert.equal(shouldDisplayCurrentDataset(payload), true);
-});
-
-test('hides an empty live-war payload', () => {
-  assert.equal(shouldDisplayCurrentDataset({}), false);
 });
 
 test('marks battles with templNpc1Initiate as easy games', () => {

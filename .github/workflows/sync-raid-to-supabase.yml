@@ -1,6 +1,17 @@
 name: Sync raid data to Supabase
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - 'data/raid/*.json'
+      - 'data/static/players.json'
+      - 'data/static/guild-teams.json'
+      - 'data/static/portrait-map.json'
+      - 'data/static/image-manifest.json'
+      - 'data/static/unitid-missing-portrait-map.json'
+      - 'img/**'
+      - 'img-temp/**'
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
@@ -26,10 +37,18 @@ jobs:
           node-version: 24
 
       - name: Install dependencies
+        id: install
         run: npm ci
 
-      - name: Sync local data to Supabase
+      - name: Sync committed data to Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run db:import
+
+      - name: Sync site data to Supabase
+        if: always() && steps.install.outcome == 'success'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run db:import:site

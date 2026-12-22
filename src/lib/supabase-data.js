@@ -17,6 +17,7 @@
   let raidSeasonCatalog;
   const RAID_SEASON_METADATA = 'season, guild_id, season_config_id, guild_name, guild_tag, guild_level, fetched_on';
   const warLoads = new Map();
+  const siteDataLoads = new Map();
 
   function isDbTimingEnabled() {
     const search = window.location?.search;
@@ -98,10 +99,28 @@
     }
   }
 
+  async function getSiteData(key, { optional = false } = {}) {
+    const db = getClient();
+    if (!db) throw new Error('Site data database is unavailable');
+    if (!siteDataLoads.has(key)) {
+      siteDataLoads.set(key, db.from('site_data').select('value').eq('key', key).maybeSingle()
+        .then(({ data, error }) => {
+          if (error) throw new Error(error.message);
+          return data?.value ?? null;
+        }).catch(error => {
+          siteDataLoads.delete(key);
+          throw error;
+        }));
+    }
+    const value = await siteDataLoads.get(key);
+    if (value === null && !optional) throw new Error(`Site data ${key} is unavailable`);
+    return value;
+  }
+
   // players -> data/static/players.json shape
   async function getPlayers({ skipPreflight = false } = {}) {
     const db = getClient();
-    if (!db || (!skipPreflight && !(await isAvailable()))) return null;
+    if (!db || (!skipPreflight && !(await isAvailable()))) throw new Error('Player database is unavailable');
 
     const rows = await fetchAll(() => db.from('players').select('id, name, avatar_unit_id, avatar_frame_id'));
     return rows.map((row) => ({
@@ -115,7 +134,7 @@
   // raid_seasons -> data/raid/manifest.json shape
   async function getRaidManifest() {
     const db = getClient();
-    if (!db) return null;
+    if (!db) throw new Error('Raid database is unavailable');
 
     raidSeasonCatalog ??= fetchAll(() => db
       .from('raid_seasons')
@@ -133,7 +152,6 @@
       current: rows[0].season,
       seasons: rows.map((row) => ({
         season: row.season,
-        url: `./data/raid/${row.season}.json`,
         entries: row.entries,
         players: row.players,
         damage: Number(row.damage),
@@ -196,7 +214,7 @@
   // raid_entries + raid_seasons -> data/raid/<season>.json shape
   async function getRaidSeason(season) {
     const db = getClient();
-    if (!db) return null;
+    if (!db) throw new Error('Raid database is unavailable');
 
     const catalog = await raidSeasonCatalog?.catch(() => null);
     let seasonRow = catalog?.find(row => Number(row.season) === Number(season));
@@ -230,7 +248,8 @@
 
   async function getRaidPlayerSummaries(seasons) {
     const db = getClient();
-    if (!db || seasons?.length === 0) return [];
+    if (!db) throw new Error('Raid database is unavailable');
+    if (seasons?.length === 0) return [];
     return fetchAll(() => {
       const query = db.from('raid_player_summaries')
         .select('season,player_id,season_time,total_damage,battle_damage,tokens')
@@ -368,14 +387,11 @@
       warLoads.delete(cacheKey);
       throw new Error(`War archive ${archiveKey} is unavailable`);
     }
-    if (key !== 'current') throw new Error('Missing war archive key');
-    const url = './data/war/current.json';
-    const response = await fetch(url, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`Could not load ${url} (${response.status}).`);
-    return { data: await response.json(), lastModified: response.headers.get('last-modified') };
+    throw new Error('Missing war archive key');
   }
 
   window.supabaseData = {
+    getSiteData,
     getPlayers,
     getRaidManifest,
     getRaidSeason,

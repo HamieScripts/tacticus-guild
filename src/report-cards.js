@@ -12,21 +12,14 @@
       .replace(/'/g, '&#39;');
   }
 
-  async function fetchJson(url) {
-    const response = await fetch(url, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`Could not load ${url} (${response.status}).`);
-    return response.json();
-  }
-
   async function loadRaidSeasons() {
-    const manifest = await window.supabaseData.getRaidManifest().catch(() => null);
+    const manifest = await window.supabaseData.getRaidManifest();
     const seasons = (Array.isArray(manifest?.seasons) ? manifest.seasons : [])
       .slice()
       .sort((left, right) => Number(right.season) - Number(left.season))
       .slice(0, RAID_WINDOW_SIZE + 1);
 
-    const summaries = await window.supabaseData.getRaidPlayerSummaries(seasons.map(season => season.season)).catch(() => null);
-    if (!summaries) return [];
+    const summaries = await window.supabaseData.getRaidPlayerSummaries(seasons.map(season => season.season));
     const bySeason = new Map(seasons.map(({ season, end, start }) => [season, {
       season, fetchedOn: end || start, playerSummaries: []
     }]));
@@ -35,12 +28,8 @@
   }
 
   async function loadWars() {
-    const [current, archives] = await Promise.all([
-      fetchJson('./data/war/current.json').catch(() => null),
-      window.supabaseData.listArchivedWars().catch(() => [])
-    ]);
+    const archives = await window.supabaseData.listArchivedWars();
     const seasonGroups = window.ReportCardMetrics.selectWarSeasons(
-      current,
       archives,
       3
     );
@@ -48,16 +37,12 @@
     return Promise.all(seasonGroups.map(async (season, seasonIndex) => {
       const wars = await Promise.all(season.entries.map(async (entry) => {
         if (entry.data) return { label: entry.label, data: entry.data, seasonIndex };
-        try {
-          const { data } = await window.supabaseData.loadWarDataset(entry);
-          return {
-            label: entry.label || entry.sourceLabel || 'Archived war',
-            data,
-            seasonIndex
-          };
-        } catch (error) {
-          return null;
-        }
+        const { data } = await window.supabaseData.loadWarDataset(entry);
+        return {
+          label: entry.label || entry.sourceLabel || 'Archived war',
+          data,
+          seasonIndex
+        };
       }));
       return { label: season.label, wars: wars.filter(Boolean) };
     }));
@@ -256,7 +241,7 @@
       const [raidData, warSeasons, playerDirectory] = await Promise.all([
         loadRaidSeasons(),
         loadWars(),
-        window.supabaseData.getPlayers({ skipPreflight: true }).catch(() => null)
+        window.supabaseData.getPlayers({ skipPreflight: true })
       ]);
       const raidSeasons = raidData.slice(0, RAID_WINDOW_SIZE);
       const olderRaidSeasonData = raidData[RAID_WINDOW_SIZE];

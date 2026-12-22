@@ -134,6 +134,13 @@ function writeSeason(payload) {
   return writeJson(path.join(RAID_DIR, `${payload.season}.json`), payload);
 }
 
+function shouldWriteToDatabase(args) {
+  if (args.includes('--no-db') && args.includes('--write-db')) {
+    throw new Error('Choose either --no-db or --write-db');
+  }
+  return args.includes('--write-db');
+}
+
 async function main() {
   const apiKey = readApiKey();
   if (!apiKey) {
@@ -143,11 +150,9 @@ async function main() {
   }
 
   const force = process.argv.includes('--force');
-  const noDb = process.argv.includes('--no-db');
-
-  // DB is the source of truth; a missing config only skips the write, it never
-  // blocks the JSON export.
-  const db = noDb ? null : createAdminClient({ optional: true });
+  const writeDb = shouldWriteToDatabase(process.argv);
+  const db = writeDb ? createAdminClient() : null;
+  if (writeDb && !db) throw new Error('Supabase admin credentials are required for --write-db');
   const dbResults = [];
   const syncSeason = async (payload) => {
     if (!db) return;
@@ -238,6 +243,7 @@ module.exports = {
   readApiKey,
   readJson,
   summarizeSeason,
+  shouldWriteToDatabase,
   writeJson,
   writeSeason
 };

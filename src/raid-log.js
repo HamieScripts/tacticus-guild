@@ -1,7 +1,6 @@
 (function initRaidLogModule() {
 // Raid Log: one table row per raid entry across every tracked season.
-// Data comes from Supabase (raid_entries) with the per-season JSON files as fallback,
-// mirroring the loading strategy in guild-raid.js.
+// Data comes from Supabase (raid_entries), as in guild-raid.js.
 const MISSING_UNIT_AVATAR_URL = './img/missing-unit.svg';
 const AVATAR_BASE_URL = 'https://webstore-assets.loki.snowprintstudios.com/live/images';
 
@@ -224,22 +223,11 @@ function renderBossAvatar(entry, name) {
   return `<span class="${shell} text-sm font-black tracking-wide text-slate-400">${escapeHtml(initials || '?')}</span>`;
 }
 
-async function loadJson(url, fallback) {
-  try {
-    const response = await fetch(url, { cache: 'no-store' });
-    if (!response.ok) return fallback;
-    const json = await response.json();
-    return json ?? fallback;
-  } catch (error) {
-    return fallback;
-  }
-}
-
 async function loadStaticData() {
   const [directory, portraitMap, imageManifest] = await Promise.all([
-    window.supabaseData?.getPlayers({ skipPreflight: true }).catch(() => null),
-    loadJson('./data/static/portrait-map.json', {}),
-    loadJson('./data/static/image-manifest.json', [])
+    window.supabaseData.getPlayers({ skipPreflight: true }),
+    window.supabaseData.getSiteData('portrait-map'),
+    window.supabaseData.getSiteData('image-manifest')
   ]);
 
   raidLogState.players = new Map(
@@ -257,19 +245,20 @@ async function loadStaticData() {
 }
 
 async function loadSeasonManifest() {
-  const manifest = await window.supabaseData?.getRaidManifest().catch(() => null);
+  const manifest = await window.supabaseData.getRaidManifest();
   const seasons = Array.isArray(manifest?.seasons) ? manifest.seasons : [];
 
   raidLogState.seasonsMeta = seasons
     .filter((season) => Number.isFinite(Number(season?.season)))
     .map((season) => ({ ...season, season: Number(season.season) }))
     .sort((left, right) => right.season - left.season);
-  raidLogState.currentSeason = Number(manifest?.current);
+  raidLogState.currentSeason = manifest ? Number(manifest.current) : null;
 }
 
 async function loadSeasonEntries(seasonMeta) {
   const season = seasonMeta.season;
-  const raid = await window.supabaseData?.getRaidSeason(season).catch(() => null);
+  const raid = await window.supabaseData.getRaidSeason(season);
+  if (!raid) throw new Error(`Raid season ${season} is unavailable`);
 
   const entries = Array.isArray(raid?.entries) ? raid.entries : [];
   entries.forEach((entry) => {
@@ -365,20 +354,30 @@ async function ensureSeasonsLoaded() {
   missing.forEach((season) => raidLogState.seasonLoadsInFlight.add(season));
   raidLogState.loading = true;
 
+  let loadError;
   await Promise.all(missing.map(async (season) => {
-    const meta = raidLogState.seasonsMeta.find((item) => item.season === season) || { season };
-    const entries = await loadSeasonEntries(meta).catch(() => []);
-    entries.forEach(indexEntryOptions);
-    raidLogState.entries.push(...entries);
-    raidLogState.loadedSeasons.add(season);
-    raidLogState.seasonLoadsInFlight.delete(season);
-    scheduleRender();
+    try {
+      const meta = raidLogState.seasonsMeta.find((item) => item.season === season) || { season };
+      const entries = await loadSeasonEntries(meta);
+      entries.forEach(indexEntryOptions);
+      raidLogState.entries.push(...entries);
+      raidLogState.loadedSeasons.add(season);
+      scheduleRender();
+    } catch (error) {
+      loadError = error;
+    } finally {
+      raidLogState.seasonLoadsInFlight.delete(season);
+    }
   }));
 
   if (raidLogState.seasonLoadsInFlight.size === 0) {
     raidLogState.loading = false;
   }
   renderRaidLog();
+  if (loadError) {
+    console.error(loadError);
+    document.getElementById('raid-filter-summary').textContent = 'Could not load raid data from Supabase. Reload to try again.';
+  }
 }
 
 function scheduleRender() {
@@ -993,11 +992,14 @@ async function initRaidLogPage() {
   }
 }
 
-  window.initRaidLogPage = initRaidLogPage;
+  window.initRaidLogPage = () => initRaidLogPage().catch(error => {
+    console.error(error);
+    document.getElementById('raid-filter-summary').textContent = 'Could not load raid data from Supabase. Reload to try again.';
+  });
 
   if (document.body?.dataset?.page === 'raid-log') {
     document.addEventListener('DOMContentLoaded', () => {
-      initRaidLogPage();
+      window.initRaidLogPage();
     });
   }
 })();

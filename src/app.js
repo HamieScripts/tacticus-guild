@@ -5,29 +5,17 @@ const scoreSplitter = typeof module !== 'undefined' && module.exports
   ? require('./consts/score-splitter')
   : globalThis.TacticusScoreSplitter;
 
-const DEFAULT_DATASETS = {
-  current: {
-    label: 'Active war',
-    sourceLabel: 'Current snapshot',
-    url: './data/war/current.json'
-  }
-};
-
-let DATASETS = { ...DEFAULT_DATASETS };
+let DATASETS = {};
 let datasetManifestLoad;
 let archiveCatalogError;
 
-let activeDatasetKey = 'current';
+let activeDatasetKey = '';
 let seasonGroups = [];
 let guildDataLoadId = 0;
 let selectedWarDatasetKey = '';
 
 function getDefaultDatasetKey() {
-  if (Object.prototype.hasOwnProperty.call(DATASETS, 'current')) {
-    return 'current';
-  }
-
-  return Object.keys(DATASETS)[0] || 'current';
+  return Object.keys(DATASETS)[0] || '';
 }
 
 function getDatasetKeyFromUrl() {
@@ -39,50 +27,18 @@ function getDatasetKeyFromUrl() {
   return getDefaultDatasetKey();
 }
 
-function shouldDisplayCurrentDataset(data) {
-  if (data === null || data === undefined) {
-    return false;
-  }
-
-  if (typeof data !== 'object') {
-    return false;
-  }
-
-  if (Array.isArray(data)) {
-    return data.length > 0;
-  }
-
-  return Object.keys(data).length > 0;
+function loadDatasetManifest() {
+  return datasetManifestLoad ??= fetchDatasetManifest();
 }
 
-function loadDatasetManifest({ inspectCurrent = true } = {}) {
-  return datasetManifestLoad ??= fetchDatasetManifest(inspectCurrent);
-}
-
-async function fetchDatasetManifest(inspectCurrent) {
+async function fetchDatasetManifest() {
   try {
     const archives = await window.supabaseData.listArchivedWars();
-    DATASETS = { ...DEFAULT_DATASETS, ...Object.fromEntries(archives.map(dataset => [dataset.key, dataset])) };
+    DATASETS = Object.fromEntries(archives.map(dataset => [dataset.key, dataset]));
   } catch (error) {
     archiveCatalogError = error;
-    DATASETS = { ...DEFAULT_DATASETS };
+    DATASETS = {};
   }
-
-  if (inspectCurrent && Object.prototype.hasOwnProperty.call(DATASETS, 'current')) {
-    try {
-      const currentResponse = await fetch(DATASETS.current.url, { cache: 'no-store' });
-      if (currentResponse.ok) {
-        const currentData = await currentResponse.json();
-
-        if (!shouldDisplayCurrentDataset(currentData)) {
-          delete DATASETS.current;
-        }
-      }
-    } catch (error) {
-      // Keep current dataset visible if we cannot inspect it.
-    }
-  }
-
 }
 
 function updateDatasetInUrl(datasetKey, { replace = true } = {}) {
@@ -1108,6 +1064,10 @@ async function loadPlayerSummaryData() {
   playerSummaryLoading = true;
 
   await loadDatasetManifest();
+  if (archiveCatalogError) {
+    playerSummaryLoading = false;
+    throw archiveCatalogError;
+  }
 
   const loaded = [];
 
@@ -1135,7 +1095,8 @@ async function loadPlayerSummaryData() {
         opponentBattles
       });
     } catch (error) {
-      console.error(`Failed to load dataset ${key} for player summary`, error);
+      playerSummaryLoading = false;
+      throw new Error(`Failed to load dataset ${key} for player summary`, { cause: error });
     }
   }
 
@@ -1609,7 +1570,14 @@ async function initPlayerSummaryTab() {
   if (attackContainer) attackContainer.innerHTML = loadingMessage;
   if (defenceContainer) defenceContainer.innerHTML = loadingMessage;
 
-  await loadPlayerSummaryData();
+  try {
+    await loadPlayerSummaryData();
+  } catch (error) {
+    console.error(error);
+    if (attackContainer) attackContainer.textContent = 'Could not load war history from Supabase. Reload to try again.';
+    if (defenceContainer) defenceContainer.textContent = 'Could not load war history from Supabase. Reload to try again.';
+    return;
+  }
   renderPlayerSummarySeasonSelect();
   renderPlayerSummaryBody();
 }
@@ -2450,60 +2418,33 @@ function setupPortraitMapperEvents() {
 }
 
 async function loadMissingPortraitMap() {
-  try {
-    const response = await fetch('./data/static/unitid-missing-portrait-map.json', { cache: 'no-store' });
-    if (!response.ok) {
-      missingPortraitMap = {};
-      return;
-    }
-    const json = await response.json();
-    missingPortraitMap = json && typeof json === 'object' ? json : {};
-  } catch (error) {
-    missingPortraitMap = {};
-  }
+  missingPortraitMap = await window.supabaseData.getSiteData('unitid-missing-portrait-map');
 }
 
 async function loadPortraitMap() {
-  try {
-    const response = await fetch('./data/static/portrait-map.json', { cache: 'no-store' });
-    if (!response.ok) {
-      portraitMap = {};
-      return;
-    }
-    const json = await response.json();
-    portraitMap = json && typeof json === 'object' ? json : {};
-  } catch (error) {
-    portraitMap = {};
-  }
+  portraitMap = await window.supabaseData.getSiteData('portrait-map');
 }
 
 async function loadPortraitImageManifest() {
-  try {
-    const response = await fetch('./data/static/image-manifest.json', { cache: 'no-store' });
-    if (!response.ok) {
-      portraitSourceImageManifest = [];
-      portraitSourceImageManifestSet = new Set();
-      return;
-    }
-
-    const json = await response.json();
-    if (!Array.isArray(json)) {
-      portraitSourceImageManifest = [];
-      return;
-    }
-
-    portraitSourceImageManifest = json
-      .map((name) => sanitizeFilename(name))
-      .filter((name) => name && isPortraitImageFileName(name) && name.startsWith('ui_image_portrait'));
-    portraitSourceImageManifestSet = new Set(portraitSourceImageManifest);
-  } catch (error) {
-    portraitSourceImageManifest = [];
-    portraitSourceImageManifestSet = new Set();
-  }
+  const json = await window.supabaseData.getSiteData('image-manifest');
+  if (!Array.isArray(json)) throw new Error('Invalid portrait image manifest');
+  portraitSourceImageManifest = json
+    .map((name) => sanitizeFilename(name))
+    .filter((name) => name && isPortraitImageFileName(name) && name.startsWith('ui_image_portrait'));
+  portraitSourceImageManifestSet = new Set(portraitSourceImageManifest);
 }
 
 function loadPortraitLookups() {
-  portraitLookupPromise ??= Promise.all([loadPortraitMap(), loadMissingPortraitMap(), loadPortraitImageManifest()]);
+  portraitLookupPromise ??= Promise.all([
+    loadPortraitMap(), loadMissingPortraitMap(), loadPortraitImageManifest(),
+    window.unitPortraitSpritePath
+      ? window.supabaseData.getSiteData(`portrait-sprite:${window.unitPortraitSpritePath}`, { optional: true })
+        .then(atlas => { window.unitPortraitSprite = atlas; })
+      : Promise.resolve()
+  ]).catch(error => {
+    portraitLookupPromise = null;
+    throw error;
+  });
   return portraitLookupPromise;
 }
 
@@ -2894,6 +2835,7 @@ function renderWarTeams(role) {
   });
 
   if (summary) summary.textContent = `${players.length.toLocaleString()} players${searchTerm ? ' matching the search' : ''} with current ${isDefense ? 'defense' : 'attack'} teams.`;
+  if (summary && warTeamHistoryErrors.has(role)) summary.textContent = 'Could not load war history from Supabase. Reload to try again.';
   if (empty) {
     empty.textContent = historyLoading && !currentRows.length
       ? 'Loading war teams...'
@@ -2956,7 +2898,7 @@ async function loadWarTeamHistory(role) {
           .map((battle) => ({ ...battle, datasetKey: dataset.key, lineupKey: getBattleLineupKey(battle[unitsField], battle[machineField]) }))
           .filter((row) => row.lineupKey);
       } catch (error) {
-        return [];
+        throw new Error(`Could not load war ${dataset.label}`, { cause: error });
       }
     };
     const selected = datasets.find(dataset => dataset.key === activeDatasetKey);
@@ -2966,12 +2908,15 @@ async function loadWarTeamHistory(role) {
     warTeamHistoryReady.add(role);
     setRows([...selectedRows, ...rowsByWar.flat()]);
   } catch (error) {
+    console.error(error);
+    warTeamHistoryErrors.add(role);
     warTeamHistoryReady.add(role);
     setRows([]);
   }
 }
 
 const warTeamHistoryReady = new Set();
+const warTeamHistoryErrors = new Set();
 
 function initWarTeamHistoryTab(role) {
   if (!warTeamHistoryLoads.has(role)) {
@@ -3412,7 +3357,7 @@ async function loadAllWarsBattleLogData() {
     lastUpdatedEl.textContent = 'Loading...';
   }
   try {
-    await loadDatasetManifest({ inspectCurrent: !standalone });
+    await loadDatasetManifest();
     if (requestId !== battleLogRequestId) return;
     if (standalone) {
       seasonGroups = getWarSeasonGroups(Object.entries(DATASETS));
@@ -3421,14 +3366,14 @@ async function loadAllWarsBattleLogData() {
         const latestWar = seasonGroups[0]?.entries[0]?.[0];
         battleLogFilters.guild = DEFAULT_BATTLE_LOG_GUILD;
         battleLogFilters.season = latestWar || '';
-        battleLogFilters.war = latestWar || 'current';
+        battleLogFilters.war = latestWar || '';
         requestedWar = battleLogRequestedWar = battleLogFilters.war;
         syncBattleLogFiltersToUrl({ replace: true });
       }
       setupBattleLogFilters();
       updateBattleLogScopeFilterOptions({ battles: [] });
     }
-    if (standalone && archiveCatalogError && requestedWar !== 'current') throw archiveCatalogError;
+    if (archiveCatalogError) throw archiveCatalogError;
     if (requestedWar && !Object.hasOwn(DATASETS, requestedWar)) {
       filterSummary.textContent = 'The requested war is unavailable.';
       return;
@@ -3577,7 +3522,7 @@ async function loadAllWarsBattleLogData() {
     renderPlayerTotalsTable([], 'defense');
 
     if (statusMessage) {
-      statusMessage.textContent = 'The all wars battle log could not be loaded. Open the app from a local web server to enable fetch().';
+      statusMessage.textContent = 'Could not load the battle log from Supabase. Reload to try again.';
     }
   } finally {
     if (requestId === battleLogRequestId) battleLogDataLoading = false;
@@ -3770,9 +3715,6 @@ function updateBattleLogScopeFilterOptions(snapshot) {
       if (!battleLogFilters.season || battleLogFilters.season === seasonKey) {
         for (const [key, dataset] of season.entries) wars.set(key, dataset.label);
       }
-    }
-    if (!battleLogFilters.season || battleLogFilters.season === 'current') {
-      wars.set('current', DEFAULT_DATASETS.current.label);
     }
   }
 
@@ -4834,7 +4776,7 @@ async function loadGuildData() {
   activeDatasetKey = Object.prototype.hasOwnProperty.call(DATASETS, activeDatasetKey)
     ? activeDatasetKey
     : getDatasetKeyFromUrl();
-  updateDatasetInUrl(activeDatasetKey);
+  if (activeDatasetKey) updateDatasetInUrl(activeDatasetKey);
 
   legendFilterLoading = true;
 
@@ -4843,7 +4785,10 @@ async function loadGuildData() {
   const dataset = DATASETS[activeDatasetKey];
 
   if (!dataset) {
-    console.error(`Unknown dataset key: ${activeDatasetKey}`);
+    if (statusMessage) statusMessage.textContent = archiveCatalogError
+      ? 'Could not load war archives. Reload to try again.'
+      : 'No completed war archives are available.';
+    if (lastUpdatedEl) lastUpdatedEl.textContent = '';
     return;
   }
 
@@ -4901,8 +4846,6 @@ async function loadGuildData() {
   } catch (error) {
     if (loadId !== guildDataLoadId) return;
     console.error(error);
-    await loadPortraitLookups();
-    if (loadId !== guildDataLoadId) return;
     guildSnapshots = [buildFallbackSnapshot()];
     activeGuildIndex = getDefaultActiveGuildIndex(guildSnapshots);
     guildProjectionLoading = false;
@@ -4914,7 +4857,7 @@ async function loadGuildData() {
     renderDatasetTabs();
 
     if (statusMessage) {
-      statusMessage.textContent = `The ${dataset.label.toLowerCase()} JSON could not be loaded. Open the app from a local web server to enable fetch().`;
+      statusMessage.textContent = `Could not load ${dataset.label.toLowerCase()} from Supabase. Reload to try again.`;
     }
   }
 }
@@ -4945,5 +4888,5 @@ function setupLeaderboardSearch() {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { shouldDisplayCurrentDataset, isEasyGameBattle, buildSnapshot, getCoreScore, isLegendEnabled, getEasyGameBadgeHtml, filterLeaderboardRowsByName };
+  module.exports = { isEasyGameBattle, buildSnapshot, getCoreScore, isLegendEnabled, getEasyGameBadgeHtml, filterLeaderboardRowsByName };
 }
