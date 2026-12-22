@@ -2,17 +2,25 @@ const { test, expect } = require('@playwright/test');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { gzipSync } = require('node:zlib');
+const { createPortraitSprite } = require('../../scripts/lib/portrait-sprite');
 
 const archive = 'history-2026-11-06-08403c50';
 const otherArchive = 'history-2026-11-01-ffe10dce';
 const log = '/guild-wars-battle-log.html';
 const fixture = join(__dirname, '../../data/war/effdbc91-0bed-48b6-9300-850c24c4e0d1.json');
+const sprite = createPortraitSprite(join(__dirname, '../..'));
 
 async function stubWarData(page) {
+  const { atlas } = await sprite;
+  const siteData = Object.fromEntries(['portrait-map', 'image-manifest', 'unitid-missing-portrait-map']
+    .map(key => [key, JSON.parse(readFileSync(join(__dirname, `../../data/static/${key}.json`), 'utf8'))]));
+  siteData[`portrait-sprite:${atlas.imagePath}`] = atlas;
+  await page.addInitScript(data => { window.__testSiteData = data; }, siteData);
   await page.route('https://**', route => route.abort());
   await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
     contentType: 'application/javascript',
     body: `window.supabaseData = {
+      getSiteData: async key => window.__testSiteData[key] || null,
       listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war' }],
       loadWarDataset: async () => ({ data: await fetch('/war-fixture.json').then(response => response.json()) })
     };`,
@@ -71,7 +79,10 @@ test('generated documents load and their local page links resolve', async ({ bro
       }
     }
   }
-  expect((await request.get('/data/war/current.json')).ok()).toBe(true);
+  for (const path of ['/data/war/current.json', '/data/raid/manifest.json',
+    '/data/static/portrait-map.json', '/data/static/guild-teams.json']) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
   await page.close();
 });
 
@@ -166,16 +177,17 @@ test('compiled Tailwind styles HTML and JavaScript utilities without the Play CD
   await expect(page.locator('body')).toHaveCSS('min-height', `${page.viewportSize().height}px`);
 });
 
-test('Battle Log stays within its first-party compressed payload budget', () => {
+test('Battle Log stays within its first-party compressed payload budget', async () => {
   const output = join(__dirname, '../../dist/site');
   const files = [
     log.slice(1), 'src/tailwind.css', 'src/numeric-font.js', 'src/navigation.js',
     'src/consts/tile-scores.js', 'src/consts/score-splitter.js', 'src/lib/supabase-config.js',
-    'src/lib/supabase-data.js', 'src/app.js', 'src/portrait-sprite-data.js', 'data/static/portrait-map.json',
-    'data/static/unitid-missing-portrait-map.json', 'data/static/image-manifest.json',
+    'src/lib/supabase-data.js', 'src/app.js', 'src/portrait-sprite-data.js',
   ];
-  const bytes = [...files.map(file => join(output, file)), fixture]
-    .reduce((total, file) => total + gzipSync(readFileSync(file)).length, 0);
+  const bytes = [...files.map(file => join(output, file)), fixture,
+    ...['portrait-map', 'unitid-missing-portrait-map', 'image-manifest'].map(name => join(__dirname, `../../data/static/${name}.json`))]
+    .reduce((total, file) => total + gzipSync(readFileSync(file)).length, 0)
+    + gzipSync(JSON.stringify((await sprite).atlas)).length;
   expect(bytes, 'first-party HTML, CSS, JS, and representative data (gzip bytes)').toBeLessThanOrEqual(170 * 1024);
   const sdkBytes = gzipSync(readFileSync(join(output, 'src/vendor/supabase.min.js'))).length;
   expect(sdkBytes, 'shared Supabase SDK (gzip bytes)').toBeLessThanOrEqual(56 * 1024);
@@ -189,6 +201,40 @@ test('reports a catalog failure without pretending the archive is missing', asyn
   }));
   await page.goto(`${log}?battleWar=${archive}`);
   await expect(page.getByRole('status')).toHaveText('Could not load the battle log. Reload to try again.');
+});
+
+test('reports unavailable portrait data instead of falling back to JSON', async ({ page }) => {
+  await stubWarData(page);
+  await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.supabaseData = {
+      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war' }],
+      getSiteData: async () => { throw new Error('Database unavailable'); }
+    };`,
+  }));
+  const dataRequests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.startsWith('/data/')) dataRequests.push(request.url());
+  });
+  await page.goto(`${log}?battleWar=${archive}`);
+  await expect(page.getByRole('status')).toHaveText('Could not load the battle log. Reload to try again.');
+  expect(dataRequests).toEqual([]);
+});
+
+test('does not use sprite coordinates from a different image version', async ({ page }) => {
+  await stubWarData(page);
+  await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.supabaseData = {
+      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war' }],
+      getSiteData: async key => key.startsWith('portrait-sprite:') ? null : window.__testSiteData[key],
+      loadWarDataset: async () => ({ data: await fetch('/war-fixture.json').then(response => response.json()) })
+    };`,
+  }));
+  await page.goto(`${log}?battleWar=${archive}`);
+  await expect(page.locator('#battle-filter-summary')).toContainText('Showing');
+  await expect(page.locator('[role="img"][style*="unit-portraits-"]')).toHaveCount(0);
+  await expect(page.locator('img[src^="./img-temp/"]').filter({ visible: true }).first()).toBeVisible();
 });
 
 test('shows an empty result when the archive loads but contains no battles', async ({ page }) => {
@@ -205,6 +251,7 @@ test('only fetches the linked archive until the war selection changes', async ({
   await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
     contentType: 'application/javascript',
     body: `window.supabaseData = {
+      getSiteData: async key => window.__testSiteData[key] || null,
       listArchivedWars: async () => [
         { key: '${archive}', label: 'Selected archive' },
         { key: '${otherArchive}', label: 'Other archive' }
@@ -240,7 +287,7 @@ test('only fetches the linked archive until the war selection changes', async ({
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(page).toHaveURL(/\?battleWar=$/);
   await expect(status).toContainText('Showing');
-  expect(requests.slice(3).sort()).toEqual(['current', otherArchive, archive]);
+  expect(requests.slice(3).sort()).toEqual([otherArchive, archive]);
 
   await page.reload();
   await expect(status).toContainText('Showing');
@@ -254,6 +301,7 @@ test('defaults to the most recent archived season and war and our guild', async 
   await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
     contentType: 'application/javascript',
     body: `window.supabaseData = {
+      getSiteData: async key => window.__testSiteData[key] || null,
       listArchivedWars: async () => [
         { key: '${otherArchive}', label: 'Older war' },
         { key: '${archive}', label: 'Latest war' }
@@ -281,6 +329,7 @@ test('changing seasons selects and fetches only the latest war in that season', 
   await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
     contentType: 'application/javascript',
     body: `window.supabaseData = {
+      getSiteData: async key => window.__testSiteData[key] || null,
       listArchivedWars: async () => ${JSON.stringify([archive, earlierWar, season].map(key => ({ key, label: key })))},
       loadWarDataset: async ({ key }) => ({ data: await fetch('/war-fixture.json?key=' + key).then(response => response.json()) })
     };`,

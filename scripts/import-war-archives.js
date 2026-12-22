@@ -1,5 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const { parseWarArchive } = require('./lib/war-archive');
 
 const warDirectory = path.join(__dirname, '..', 'data', 'war');
@@ -31,36 +32,34 @@ function buildArchiveImport(archiveKey, payload) {
   };
 }
 
+async function syncArchive(db, archive, checksum) {
+  const { error } = await db.rpc('import_checked_war_archive', { ...archive, checksum });
+  if (error) throw new Error(`${archive.source_key}: ${error.message}`);
+}
+
 async function main(args) {
   if (args.some(arg => arg !== '--dry-run')) throw new Error('Usage: npm run db:import:war -- [--dry-run]');
   const dryRun = args.includes('--dry-run');
   const files = fs.readdirSync(warDirectory).filter(file => /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\.json$/i.test(file));
   const archives = files.map(file => {
     try {
-      return buildArchiveImport(path.basename(file, '.json'), JSON.parse(fs.readFileSync(path.join(warDirectory, file), 'utf8')));
+      const source = fs.readFileSync(path.join(warDirectory, file));
+      return {
+        archive: buildArchiveImport(path.basename(file, '.json'), JSON.parse(source)),
+        checksum: createHash('sha256').update(source).digest('hex')
+      };
     } catch (error) {
       throw new Error(`${file}: ${error.message}`);
     }
-  }).sort((left, right) => right.last_battle.localeCompare(left.last_battle));
-  console.log(`${archives.length} archives, ${archives.reduce((count, archive) => count + archive.battle_rows.length, 0)} battles`);
+  }).sort((left, right) => right.archive.last_battle.localeCompare(left.archive.last_battle));
+  console.log(`${archives.length} archives, ${archives.reduce((count, { archive }) => count + archive.battle_rows.length, 0)} battles`);
   if (dryRun || !archives.length) return;
 
   const db = require('./lib/supabase-admin').createAdminClient();
   if (!db) throw new Error('Supabase admin credentials are required');
-  for (let offset = 0; offset < archives.length; offset += 100) {
-    const batch = archives.slice(offset, offset + 100);
-    const { data: existing, error } = await db.from('war_archives').select('event_id,archive_key')
-      .in('event_id', batch.map(archive => archive.archive_event_id));
-    if (error) throw new Error(error.message);
-    const published = new Map(existing.map(archive => [archive.event_id, archive.archive_key]));
-    for (const archive of batch) {
-      const archiveKey = published.get(archive.archive_event_id);
-      if (archiveKey === archive.source_key) continue;
-      if (archiveKey) throw new Error(`Archive ${archive.source_key} already exists as ${archiveKey}`);
-      const { error: importError } = await db.rpc('import_war_archive', archive);
-      if (importError) throw new Error(`${archive.source_key}: ${importError.message}`);
-      console.log(`Imported ${archive.source_key} (${archive.battle_rows.length} battles)`);
-    }
+  for (const { archive, checksum } of archives) {
+    await syncArchive(db, archive, checksum);
+    console.log(`Checked ${archive.source_key}`);
   }
 }
 
@@ -71,4 +70,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { buildArchiveImport };
+module.exports = { buildArchiveImport, syncArchive };

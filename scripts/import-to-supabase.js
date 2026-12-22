@@ -22,7 +22,7 @@ function readJson(filePath) {
   try {
     return JSON.parse(fs.readFileSync(filePath, 'utf8'));
   } catch (error) {
-    return null;
+    throw new Error(`Could not read ${filePath}: ${error.message}`, { cause: error });
   }
 }
 
@@ -75,7 +75,8 @@ async function main() {
   }
 
   // --- Players ------------------------------------------------------------
-  const players = readJson(PLAYERS_FILE) || [];
+  const players = readJson(PLAYERS_FILE);
+  if (!Array.isArray(players)) throw new Error(`Invalid player directory: ${PLAYERS_FILE}`);
   if (players.length === 0) {
     console.warn(`No players found in ${PLAYERS_FILE}`);
   } else if (args.dryRun) {
@@ -100,11 +101,6 @@ async function main() {
   for (const season of seasons) {
     const filePath = path.join(RAID_DIR, `${season}.json`);
     const payload = readJson(filePath);
-
-    if (!payload) {
-      console.warn(`Season ${season}: no readable JSON at ${filePath}, skipped`);
-      continue;
-    }
 
     const expected = expectedCounts(payload);
 

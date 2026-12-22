@@ -4,7 +4,6 @@ const warBattleScoring = typeof module !== 'undefined' && module.exports
 
 const MISSING_UNIT_AVATAR_URL = './img/missing-unit.svg';
 const TEAM_COLUMNS = ['core', 'flex', 'mow'];
-const TEAMS_DATA_URL = './data/static/guild-teams.json';
 const FACTION_PREFIXES = ['adept', 'admec', 'astar', 'astra', 'black', 'blood', 'custo', 'darka', 'death', 'eldar', 'genes', 'necro', 'orks', 'space', 'thous', 'tyran', 'ultra', 'world', 'votann', 'tau'];
 
 const teamsState = {
@@ -47,57 +46,21 @@ function ensureTeamShape(team) {
 }
 
 async function loadPortraitMap() {
-  try {
-    const response = await fetch('./data/static/portrait-map.json', { cache: 'no-store' });
-    if (!response.ok) {
-      teamsState.portraitMap = {};
-      return;
-    }
-    const json = await response.json();
-    teamsState.portraitMap = json && typeof json === 'object' ? json : {};
-  } catch (error) {
-    teamsState.portraitMap = {};
-  }
+  teamsState.portraitMap = await window.supabaseData.getSiteData('portrait-map');
 }
 
 async function loadPortraitManifest() {
-  try {
-    const response = await fetch('./data/static/image-manifest.json', { cache: 'no-store' });
-    if (!response.ok) {
-      teamsState.portraitManifestSet = new Set();
-      return;
-    }
-    const json = await response.json();
-    if (!Array.isArray(json)) {
-      teamsState.portraitManifestSet = new Set();
-      return;
-    }
-    teamsState.portraitManifestSet = new Set(
-      json.map((entry) => String(entry || '').trim()).filter((entry) => entry)
-    );
-  } catch (error) {
-    teamsState.portraitManifestSet = new Set();
-  }
+  const json = await window.supabaseData.getSiteData('image-manifest');
+  if (!Array.isArray(json)) throw new Error('Invalid portrait image manifest');
+  teamsState.portraitManifestSet = new Set(
+    json.map((entry) => String(entry || '').trim()).filter((entry) => entry)
+  );
 }
 
 async function loadTeamsData() {
-  try {
-    const response = await fetch(TEAMS_DATA_URL, { cache: 'no-store' });
-    if (!response.ok) {
-      teamsState.teams = [];
-      return;
-    }
-
-    const json = await response.json();
-    if (!Array.isArray(json)) {
-      teamsState.teams = [];
-      return;
-    }
-
-    teamsState.teams = json;
-  } catch (error) {
-    teamsState.teams = [];
-  }
+  const json = await window.supabaseData.getSiteData('guild-teams');
+  if (!Array.isArray(json)) throw new Error('Invalid guild teams data');
+  teamsState.teams = json;
 }
 
 function pickPrimaryEventResponseData(data) {
@@ -232,21 +195,15 @@ function buildBattleLogEntry(log, dataset, teamIndexToGuildName, playerNames, al
 }
 
 async function loadBattleLogsData() {
-  const archives = await window.supabaseData.listArchivedWars().catch(() => []);
-  const datasets = archives.length ? archives : [{ key: 'current', label: 'Active war' }];
+  const datasets = await window.supabaseData.listArchivedWars();
 
   const logs = [];
 
   const datasetResults = await Promise.all(datasets.map(async (dataset) => {
-    try {
-      const { data } = await window.supabaseData.loadWarDataset(dataset);
-      const eventResponseData = pickPrimaryEventResponseData(data);
-      if (!eventResponseData) return null;
-
-      return { dataset, eventResponseData };
-    } catch (error) {
-      return null;
-    }
+    const { data } = await window.supabaseData.loadWarDataset(dataset);
+    const eventResponseData = pickPrimaryEventResponseData(data);
+    if (!eventResponseData) throw new Error(`War archive ${dataset.label} has no data`);
+    return { dataset, eventResponseData };
   }));
 
   datasetResults.filter(Boolean).forEach(({ dataset, eventResponseData }) => {
@@ -1272,7 +1229,13 @@ async function initGuildTeamsPage() {
   rerenderAllTeamViews();
 }
 
-if (typeof document !== 'undefined') initGuildTeamsPage();
+if (typeof document !== 'undefined') initGuildTeamsPage().catch(error => {
+  console.error(error);
+  const status = document.createElement('p');
+  status.setAttribute('role', 'alert');
+  status.textContent = 'Could not load team data from Supabase. Reload to try again.';
+  document.getElementById('teams-list').replaceChildren(status);
+});
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { buildBattleLogEntry, buildTeamCompAggregate, getPerspectiveOutcome };

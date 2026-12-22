@@ -37,11 +37,11 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
-      - name: Fetch guild raid season data
-        continue-on-error: true
+      - name: Publish site metadata
         env:
-          GUILD_RAID_API_KEY: ${{ secrets.GUILD_RAID_API_KEY }}
-        run: npm run fetch:raid
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run db:import:site
 
       - name: Build static site
         run: npm run build

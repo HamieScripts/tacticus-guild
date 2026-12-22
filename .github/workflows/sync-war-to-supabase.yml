@@ -5,7 +5,6 @@ on:
     branches: [master]
     paths:
       - 'data/war/*.json'
-      - '!data/war/current.json'
   workflow_dispatch:
 
 permissions:

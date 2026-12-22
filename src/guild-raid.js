@@ -205,22 +205,11 @@ function renderBossAvatar(boss, sizeClasses) {
   return `<span class="${shell} text-sm font-black tracking-wide text-slate-400">${escapeHtml(initials || '?')}</span>`;
 }
 
-async function loadJson(url, fallback) {
-  try {
-    const response = await fetch(url, { cache: 'no-store' });
-    if (!response.ok) return fallback;
-    const json = await response.json();
-    return json ?? fallback;
-  } catch (error) {
-    return fallback;
-  }
-}
-
 async function loadStaticData() {
   const [directory, portraitMap, imageManifest] = await Promise.all([
-    window.supabaseData?.getPlayers({ skipPreflight: true }).catch(() => null),
-    loadJson('./data/static/portrait-map.json', {}),
-    loadJson('./data/static/image-manifest.json', [])
+    window.supabaseData.getPlayers({ skipPreflight: true }),
+    window.supabaseData.getSiteData('portrait-map'),
+    window.supabaseData.getSiteData('image-manifest')
   ]);
 
   raidState.players = new Map(
@@ -238,18 +227,18 @@ async function loadStaticData() {
 }
 
 async function loadSeasonManifest() {
-  const manifest = await window.supabaseData?.getRaidManifest().catch(() => null);
+  const manifest = await window.supabaseData.getRaidManifest();
   const seasons = Array.isArray(manifest?.seasons) ? manifest.seasons : [];
 
   raidState.seasons = seasons
     .filter((season) => Number.isFinite(Number(season?.season)))
     .map((season) => ({ ...season, season: Number(season.season) }))
     .sort((left, right) => right.season - left.season);
-  raidState.currentSeason = Number(manifest?.current);
+  raidState.currentSeason = manifest ? Number(manifest.current) : null;
 }
 
 async function loadRaidSeasonData(season) {
-  return window.supabaseData?.getRaidSeason(season).catch(() => null);
+  return window.supabaseData.getRaidSeason(season);
 }
 
 async function loadSeason(season) {
@@ -983,7 +972,7 @@ function renderBreadcrumb() {
   AppNav.renderBreadcrumb(trail, applyUrlState);
 }
 
-async function applyUrlState() {
+async function applyUrlStateUnsafe() {
   const params = AppNav.getParams();
 
   const requested = Number(params.get('season'));
@@ -991,8 +980,14 @@ async function applyUrlState() {
     ? requested
     : (raidState.currentSeason ?? raidState.seasons[0]?.season);
 
-  if (season !== raidState.activeSeason) await loadSeason(season);
-  await initialRaidStaticData;
+  if (season == null) {
+    raidState.error = 'Guild raid data has not been published yet.';
+    raidState.loaded = true;
+  } else if (season !== raidState.activeSeason) {
+    await loadSeason(season);
+  }
+  const staticError = await initialRaidStaticData;
+  if (staticError) throw staticError;
 
   raidState.activeView = params.get('view') === 'players' ? 'players' : 'bosses';
   raidState.selectedBossKey = params.get('boss') || '';
@@ -1001,7 +996,20 @@ async function applyUrlState() {
   render();
 }
 
-const initialRaidManifest = loadSeasonManifest();
+function showRaidLoadError(error) {
+  console.error(error);
+  raidState.error = 'Could not load raid data from Supabase. Reload to try again.';
+  raidState.activeView = 'bosses';
+  raidState.selectedBossKey = '';
+  raidState.loaded = true;
+  render();
+}
+
+function applyUrlState() {
+  return applyUrlStateUnsafe().catch(showRaidLoadError);
+}
+
+const initialRaidManifest = loadSeasonManifest().then(() => null, error => error);
 let initialRaidStaticData;
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -1010,7 +1018,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   bindSeasonSelect();
   AppNav.onChange(applyUrlState);
 
-  initialRaidStaticData = loadStaticData();
-  await initialRaidManifest;
-  await applyUrlState();
+  try {
+    initialRaidStaticData = loadStaticData().then(() => null, error => error);
+    const manifestError = await initialRaidManifest;
+    if (manifestError) throw manifestError;
+    await applyUrlState();
+  } catch (error) {
+    showRaidLoadError(error);
+  }
 });

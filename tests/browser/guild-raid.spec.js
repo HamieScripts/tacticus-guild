@@ -41,3 +41,19 @@ test('Guild Raid requests the selected season entries while the player directory
     releasePlayers();
   }
 });
+
+test('data-driven pages report Supabase failures', async ({ page }) => {
+  await page.route('**/rest/v1/**', route => route.fulfill({
+    status: 403,
+    json: { message: 'Database unavailable' }
+  }));
+  for (const [url, selector] of [
+    ['/guild-raid.html', '#raid-boss-grid'],
+    ['/guild-teams.html', '#teams-list'],
+    ['/player-page.html', '#player-chart-summary'],
+    ['/report-cards.html', '#report-status']
+  ]) {
+    await page.goto(url);
+    await expect(page.locator(selector)).toContainText('Could not load');
+  }
+});

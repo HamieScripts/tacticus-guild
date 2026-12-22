@@ -56,7 +56,6 @@ rating across the selected war datasets.
 data/
 ├── dataset-manifest.json     # Offline portrait tooling only; not published
 ├── war/
-│   ├── current.json           # Active war snapshot
 │   └── <id>.json              # Historical backups for import; not published
 ├── raid/
 │   ├── current.json           # Active guild raid season
@@ -108,8 +107,9 @@ requests running at once.
 
 ## Supabase
 
-Player and guild raid data lives in Supabase (Postgres) — the database is the
-source of truth, and the JSON files under `data/` are kept as exports/backups.
+Committed JSON files under `data/` are the inputs for GitHub Actions imports.
+The web app reads its runtime data from Supabase (Postgres), not from local JSON.
+Images and fixed application rules remain part of the static site.
 The schema (players, raid_seasons, raid_entries) lives in
 `supabase/migrations/` and is public read-only via the anon key + row level
 security; writes go through the service-role key.
@@ -122,10 +122,11 @@ security; writes go through the service-role key.
   plus `mow_unit_id` / `mow_power`. `guild_id` (the guild tag) scopes each
   row so other guilds can be added later.
 
-`guild-raid.html` and `player-page.html` read from Supabase in the browser via
+The data-driven pages read from Supabase in the browser via
 `src/lib/supabase-config.js` (public anon key) and `src/lib/supabase-data.js`,
-which returns the same shapes the JSON files provided. Guild Raid, Raid Log,
-Player Stats, and Report Cards use Supabase only for raid and player data.
+which returns the same shapes the JSON files provided. Team and portrait metadata
+also comes from Supabase. Portrait sprite lookups are keyed by the sprite image
+version so a site never uses coordinates for a different sprite.
 Apply the [raid player summaries migration](supabase/migrations/20261119000003_raid_player_summaries.sql)
 before deploying the Player Stats and Report Cards changes. Raid exports remain
 under `data/` for imports.
@@ -134,11 +135,11 @@ under `data/` for imports.
 # Store Supabase credentials in .env.local (from Project Settings -> API)
 npm run supabase:keys
 
-# Apply the schema: paste supabase/migrations/20260908000000_init.sql
-# into the Supabase SQL editor (or use the Supabase CLI)
+# Apply all migrations in supabase/migrations/ in order.
 
-# Backfill: import players + all raid seasons from data/
+# Exceptional maintenance: import committed data manually
 npm run db:import
+npm run db:import:site
 
 # Useful flags
 npm run db:import -- --dry-run        # count rows, write nothing
@@ -146,10 +147,20 @@ npm run db:import -- --season 108     # a single season
 npm run db:import -- --players-only   # refresh the players directory
 ```
 
-Once credentials are in place, `npm run fetch:raid` also upserts each fetched
-season into Supabase (use `-- --no-db` to skip; a failed DB write warns but
-never blocks the JSON export). After regenerating the player directory with
-`npm run generate:players`, sync it with `npm run db:import -- --players-only`.
+The hourly raid refresh fetches with `--no-db`, commits changes, and dispatches
+the raid and site-data import workflow. Direct pushes to `master` also trigger
+the relevant imports; manual runs provide a retry. The workflow retains a daily
+reconciliation run. Local `npm run fetch:raid` only writes JSON by default;
+`-- --write-db` permits direct database writes for exceptional maintenance.
+Regenerate the
+player directory with `npm run generate:players` and commit it to publish it.
+
+Before deploying this version, apply all migrations, including
+`20261221000000_atomic_raid_import.sql`, `20261221000001_site_data.sql`, and
+`20261221000002_archive_checksums.sql`. The Pages workflow imports site metadata
+before deploying. Run both sync workflows after publishing the updated code.
+Existing war archives receive their initial checksum from the committed files on
+the first sync; review those files before establishing this baseline.
 
 ## Tests
 
@@ -173,12 +184,11 @@ node --test tests/
 - Tailwind CSS 4 (compiled locally)
 - Node.js for build scripts and tests
 
-## Updating live war data
+## Updating completed war data
 
-`current.json` is only for the in-progress war and is never imported into Supabase.
 Once the war ends, manually save the **Recent War** response to a new UUID-named
-JSON file under `data/war/` before the next war ends. This is a separate export,
-not a rename of the live capture. Clear `current.json` and keep the archive unchanged.
+JSON file under `data/war/` before the next war ends. Keep the archive unchanged.
+In-progress wars are not published.
 
 ### Publishing war archives
 
@@ -199,7 +209,8 @@ npm run db:import:war
 The sync workflow publishes new archives pushed to `master` and can also be
 run manually. It uses the same Supabase credentials as the raid sync. An
 archive's `eventId` identifies that submission, not the matchup. Re-imports
-are no-ops; an archive with a different `eventId` that shares battles with an
+are no-ops; edits to checksummed archives fail for review. An archive with a
+different `eventId` that shares battles with an
 already imported war is rejected for review rather than counted twice.
 
 Supabase stores one row per finished battle, both guilds, and each player's
@@ -207,11 +218,11 @@ guild for that war when it can be determined. Lineup units and buffs use
 separate ordered rows. On each side, slot `0` is the Machine of War and hero
 slots start at `1`. There are no JSON archive columns; other activity stays in the archive files.
 The site reads both the historical war list and battles directly from Supabase.
-GitHub Pages publishes only the live war snapshot, not the archive files or
-the offline dataset manifest. A new archive appears on the site after its
+GitHub Pages does not publish the source data JSON. A new archive appears on the site after its
 Supabase import succeeds, without waiting for another Pages deployment.
 
-Instructions to update the data war the currently active war. Snowprint does not offer an API for war data Data has to be scraped from a live instance of tacticus.
+Snowprint does not offer a public API for war data. Capture the completed
+Recent War response from a live instance of Tacticus.
 
 ### Inital setup
 
@@ -235,7 +246,7 @@ Once mitmweb is running and the proxy is active:
 ```bash
 mitmweb
 ```
-### Find live war data
+### Find completed war data
 
 You should now be set up to extract the war data.
 
@@ -246,7 +257,7 @@ You should now be set up to extract the war data.
 
 ![War Status – Activity tab](./img/instructions-activity.png)
 
-**3. In mitmweb you are looking for a path called `https://api-live.loki.snowprintstudios.com/game-event/game3/...` you are looking from a request type called "GET_GUILD_WAR_ACTIVITY_LOGS"**
+**3. In mitmweb, locate the completed Recent War response.**
 
 ![mitmweb – finding the request](./img/instructions-api.png)
 
@@ -254,8 +265,7 @@ You should now be set up to extract the war data.
 
 ![mitmweb – copy the response](./img/instructions-copy.png)
 
-### Save live war data
+### Save the archive
 
-Save the JSON output from the scraped API responce to [current.json](tacticus-guild\data\war\current.json).
-
-Commit and push back to master. A GitHub action will deploy the data to the live site.
+Save the response as a UUID-named file under `data/war/`, then commit and push
+it to `master`. The war sync workflow imports the archive into Supabase.

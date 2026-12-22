@@ -3,7 +3,6 @@
 // scripts/import-to-supabase.js (backfill) and scripts/fetch-guild-raid.js
 // (live fetch). The hero lineup is flattened onto the raid_entries row.
 
-const ENTRY_BATCH_SIZE = 500;
 const HERO_SLOTS = 5;
 
 function toTimestamp(unixSeconds) {
@@ -84,23 +83,21 @@ async function upsertPlayers(client, players) {
   return rows.length;
 }
 
-// Replaces a season's data. Entries are deleted and re-inserted, which keeps
-// the operation idempotent: re-running a season always converges to the
-// payload's state.
 async function upsertSeason(client, payload) {
   const season = Number(payload.season);
-  if (!Number.isFinite(season)) {
+  if (!Number.isInteger(season) || season <= 0) {
     throw new Error('payload has no valid season number');
   }
 
   const guild = payload.guild || {};
   const guildId = guild.guildTag || '';
-  const entries = Array.isArray(payload.entries) ? payload.entries : [];
+  if (!guildId) throw new Error('payload has no guild tag');
+  if (!Array.isArray(payload.entries)) throw new Error('payload has no valid entries');
+  const entries = payload.entries;
   const summary = summarize(entries);
 
-  const { error: seasonError } = await client
-    .from('raid_seasons')
-    .upsert({
+  const { error } = await client.rpc('replace_raid_season', {
+    season_row: {
       season,
       guild_id: guildId,
       season_config_id: payload.seasonConfigId ?? null,
@@ -113,59 +110,11 @@ async function upsertSeason(client, payload) {
       damage: summary.damage,
       start: summary.start,
       end: summary.end
-    }, { onConflict: 'season' });
-
-  if (seasonError) throw new Error(`raid_seasons upsert failed: ${seasonError.message}`);
-
-  const { error: deleteError } = await client
-    .from('raid_entries')
-    .delete()
-    .eq('season', season)
-    .eq('guild_id', guildId);
-
-  if (deleteError) throw new Error(`raid_entries delete failed: ${deleteError.message}`);
-
-  let inserted = 0;
-
-  for (let start = 0; start < entries.length; start += ENTRY_BATCH_SIZE) {
-    const batch = entries.slice(start, start + ENTRY_BATCH_SIZE);
-    const { data, error } = await client
-      .from('raid_entries')
-      .insert(batch.map((entry) => toEntryRow(guildId, season, entry)))
-      .select('id');
-
-    if (error) throw new Error(`raid_entries insert failed: ${error.message}`);
-
-    // Link the FK only for players present in the directory; the raw id is
-    // always kept in user_id_text so nothing is lost.
-    const userIds = [...new Set(batch.map((entry) => entry.userId).filter(Boolean))];
-    if (userIds.length > 0) {
-      const { data: known, error: lookupError } = await client
-        .from('players')
-        .select('id')
-        .in('id', userIds);
-
-      if (lookupError) throw new Error(`players lookup failed: ${lookupError.message}`);
-
-      const knownIds = new Set(known.map((row) => row.id));
-      const updates = data
-        .map((row, index) => ({ id: row.id, userId: batch[index].userId }))
-        .filter(({ userId }) => userId && knownIds.has(userId));
-
-      for (const { id, userId } of updates) {
-        const { error: linkError } = await client
-          .from('raid_entries')
-          .update({ user_id: userId })
-          .eq('id', id);
-
-        if (linkError) throw new Error(`raid_entries link failed: ${linkError.message}`);
-      }
-    }
-
-    inserted += data.length;
-  }
-
-  return { season, entries: inserted };
+    },
+    entry_rows: entries.map(entry => toEntryRow(guildId, season, entry))
+  });
+  if (error) throw new Error(`raid season replacement failed: ${error.message}`);
+  return { season, entries: entries.length };
 }
 
 module.exports = { upsertPlayers, upsertSeason };

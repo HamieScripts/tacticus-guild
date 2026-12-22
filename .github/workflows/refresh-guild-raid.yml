@@ -34,9 +34,7 @@ jobs:
       - name: Fetch live guild raid season
         env:
           GUILD_RAID_API_KEY: ${{ secrets.GUILD_RAID_API_KEY }}
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: node ./scripts/fetch-guild-raid.js
+        run: node ./scripts/fetch-guild-raid.js --no-db
 
       - name: Commit and push
         id: commit
@@ -54,10 +52,10 @@ jobs:
           git push origin HEAD:master
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
-      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy explicitly.
-      - name: Trigger Pages deploy
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows.
+      - name: Trigger raid import
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy-pages.yml --ref master
+        run: gh workflow run sync-raid-to-supabase.yml --ref master
 
