@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797966775,
+  "fetchedOn": 1797970490,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -14704,6 +14704,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 36226
+      }
+    },
+    {
+      "userId": "2eef0a85-103a-4db0-b927-5fd77ca7577e",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 9440,
+      "damageType": "Bomb",
+      "remainingHp": 27995313,
+      "maxHp": 37500000,
+      "startedOn": 1797970119,
+      "completedOn": 1797970119,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2eef0a85-103a-4db0-b927-5fd77ca7577e",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 33097,
+      "damageType": "Battle",
+      "remainingHp": 27962216,
+      "maxHp": 37500000,
+      "startedOn": 1797970126,
+      "completedOn": 1797970210,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 397887
+        },
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 188758
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 165157
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 290882
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 157371
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 145
       }
     }
   ]
