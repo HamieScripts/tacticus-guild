@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798017364,
+  "fetchedOn": 1798028396,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -16294,6 +16294,66 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 602966
+      }
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 8909,
+      "damageType": "Bomb",
+      "remainingHp": 20149480,
+      "maxHp": 37500000,
+      "startedOn": 1798025004,
+      "completedOn": 1798025004,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 88868,
+      "damageType": "Battle",
+      "remainingHp": 20060612,
+      "maxHp": 37500000,
+      "startedOn": 1798025053,
+      "completedOn": 1798025306,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 154373
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 87771
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 238032
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 325354
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 100412
       }
     }
   ]
