@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797999430,
+  "fetchedOn": 1798002918,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -15790,6 +15790,168 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 295284
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 10495,
+      "damageType": "Bomb",
+      "remainingHp": 21987725,
+      "maxHp": 37500000,
+      "startedOn": 1798000090,
+      "completedOn": 1798000090,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 76383,
+      "damageType": "Battle",
+      "remainingHp": 21911342,
+      "maxHp": 37500000,
+      "startedOn": 1798000119,
+      "completedOn": 1798000315,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 119615
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 222527
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 164705
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 182164
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 197963
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 1682
+      }
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 9860,
+      "damageType": "Bomb",
+      "remainingHp": 21901482,
+      "maxHp": 37500000,
+      "startedOn": 1798001024,
+      "completedOn": 1798001024,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 149610,
+      "damageType": "Battle",
+      "remainingHp": 21751872,
+      "maxHp": 37500000,
+      "startedOn": 1798001041,
+      "completedOn": 1798001135,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 663435
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 642718
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 380700
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 982212
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 866505
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 16046
+      }
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 135320,
+      "damageType": "Battle",
+      "remainingHp": 21616552,
+      "maxHp": 37500000,
+      "startedOn": 1798001434,
+      "completedOn": 1798001518,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 663435
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 642718
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 380700
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 982212
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 866505
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 16046
       }
     }
   ]
