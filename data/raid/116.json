@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1797995784,
+  "fetchedOn": 1797999430,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -15748,6 +15748,48 @@
       "machineOfWarDetails": {
         "unitId": "necroReanimator",
         "power": 31762
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 628964,
+      "damageType": "Battle",
+      "remainingHp": 21998220,
+      "maxHp": 37500000,
+      "startedOn": 1797996275,
+      "completedOn": 1797996491,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 460797
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 578580
+        },
+        {
+          "unitId": "lostaBile",
+          "power": 409906
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 674270
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 666683
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 295284
       }
     }
   ]
