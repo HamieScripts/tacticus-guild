@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798121721,
+  "fetchedOn": 1798125300,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -18691,6 +18691,48 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 163793
+      }
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 543584,
+      "damageType": "Battle",
+      "remainingHp": 8233357,
+      "maxHp": 37500000,
+      "startedOn": 1798123902,
+      "completedOn": 1798124125,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 892176
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 558807
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 585901
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 535442
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 668503
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 144154
       }
     }
   ]
