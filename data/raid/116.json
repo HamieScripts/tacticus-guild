@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798150409,
+  "fetchedOn": 1798154015,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -19321,6 +19321,126 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 149526
+      }
+    },
+    {
+      "userId": "f390cbf3-b9c7-4b67-82db-cb39b6284801",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 9122,
+      "damageType": "Bomb",
+      "remainingHp": 4543287,
+      "maxHp": 37500000,
+      "startedOn": 1798151482,
+      "completedOn": 1798151482,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "f390cbf3-b9c7-4b67-82db-cb39b6284801",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 52759,
+      "damageType": "Battle",
+      "remainingHp": 4490528,
+      "maxHp": 37500000,
+      "startedOn": 1798151487,
+      "completedOn": 1798151635,
+      "heroDetails": [
+        {
+          "unitId": "blackPossession",
+          "power": 409301
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 370651
+        },
+        {
+          "unitId": "astraOrdnance",
+          "power": 407719
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 413982
+        },
+        {
+          "unitId": "astraYarrick",
+          "power": 735464
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 6328
+      }
+    },
+    {
+      "userId": "293f4b63-28b1-4b5e-88ee-59936eed8ddb",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 8747,
+      "damageType": "Bomb",
+      "remainingHp": 4481781,
+      "maxHp": 37500000,
+      "startedOn": 1798152410,
+      "completedOn": 1798152410,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "293f4b63-28b1-4b5e-88ee-59936eed8ddb",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 332903,
+      "damageType": "Battle",
+      "remainingHp": 4148878,
+      "maxHp": 37500000,
+      "startedOn": 1798152437,
+      "completedOn": 1798152594,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 884953
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 495508
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 908816
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 917001
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 890615
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 36226
       }
     }
   ]
