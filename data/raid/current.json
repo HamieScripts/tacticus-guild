@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798172254,
+  "fetchedOn": 1798175716,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -20114,6 +20114,66 @@
       "completedOn": 1798170625,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 9103,
+      "damageType": "Bomb",
+      "remainingHp": 1796256,
+      "maxHp": 37500000,
+      "startedOn": 1798174342,
+      "completedOn": 1798174342,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 614408,
+      "damageType": "Battle",
+      "remainingHp": 1181848,
+      "maxHp": 37500000,
+      "startedOn": 1798174558,
+      "completedOn": 1798174756,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 460797
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 634110
+        },
+        {
+          "unitId": "lostaBile",
+          "power": 409906
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 674270
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 666683
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 448630
+      }
     }
   ]
 }
