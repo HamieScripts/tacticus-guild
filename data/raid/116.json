@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798215343,
+  "fetchedOn": 1798218810,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -21014,6 +21014,168 @@
         "unitId": "tyranBiovore",
         "power": 36226
       }
+    },
+    {
+      "userId": "20bcfb52-ae6f-47b5-bea1-b2b5652b4837",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9372,
+      "damageType": "Bomb",
+      "remainingHp": 43021405,
+      "maxHp": 45000000,
+      "startedOn": 1798216382,
+      "completedOn": 1798216382,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "20bcfb52-ae6f-47b5-bea1-b2b5652b4837",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 99774,
+      "damageType": "Battle",
+      "remainingHp": 42921631,
+      "maxHp": 45000000,
+      "startedOn": 1798216388,
+      "completedOn": 1798216471,
+      "heroDetails": [
+        {
+          "unitId": "ultraTitus",
+          "power": 200355
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 304206
+        },
+        {
+          "unitId": "genesPrimus",
+          "power": 362470
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 565934
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 499613
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "adeptExorcist",
+        "power": 100
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 231314,
+      "damageType": "Battle",
+      "remainingHp": 42385930,
+      "maxHp": 45000000,
+      "startedOn": 1798217123,
+      "completedOn": 1798217411,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 563850
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "custoAtlacoya",
+          "power": 309560
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
+      }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 304387,
+      "damageType": "Battle",
+      "remainingHp": 42617244,
+      "maxHp": 45000000,
+      "startedOn": 1798217140,
+      "completedOn": 1798217403,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 820554
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
+      }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 8756,
+      "damageType": "Bomb",
+      "remainingHp": 42377174,
+      "maxHp": 45000000,
+      "startedOn": 1798217419,
+      "completedOn": 1798217419,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
