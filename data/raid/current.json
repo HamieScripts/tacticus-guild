@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798218810,
+  "fetchedOn": 1798222644,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -21176,6 +21176,84 @@
       "completedOn": 1798217419,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "9d50010a-82f9-4db9-aa55-e292388ea749",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 10459,
+      "damageType": "Bomb",
+      "remainingHp": 42366715,
+      "maxHp": 45000000,
+      "startedOn": 1798219256,
+      "completedOn": 1798219256,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "75a5377a-655d-4e3d-8088-1e5f57143a0c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9355,
+      "damageType": "Bomb",
+      "remainingHp": 42357360,
+      "maxHp": 45000000,
+      "startedOn": 1798220963,
+      "completedOn": 1798220963,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "75a5377a-655d-4e3d-8088-1e5f57143a0c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 91302,
+      "damageType": "Battle",
+      "remainingHp": 42266058,
+      "maxHp": 45000000,
+      "startedOn": 1798220981,
+      "completedOn": 1798221115,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 244861
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 344378
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 304812
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 584429
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 303672
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 676
+      }
     }
   ]
 }
