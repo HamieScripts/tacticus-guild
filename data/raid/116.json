@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798186696,
+  "fetchedOn": 1798190125,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -20335,6 +20335,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 127322
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 10647,
+      "damageType": "Bomb",
+      "remainingHp": 44979221,
+      "maxHp": 45000000,
+      "startedOn": 1798187287,
+      "completedOn": 1798187287,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss9MiniBoss1ThousSorcerer",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 1260000,
+      "damageType": "Battle",
+      "remainingHp": 1412261,
+      "maxHp": 2700000,
+      "startedOn": 1798187446,
+      "completedOn": 1798187529,
+      "heroDetails": [
+        {
+          "unitId": "votanMemnyr",
+          "power": 104
+        },
+        {
+          "unitId": "worldJakhal",
+          "power": 112
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 111
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 449176
+        },
+        {
+          "unitId": "worldEightbound",
+          "power": 117
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "darkaStormSpeeder",
+        "power": 8305
       }
     }
   ]
