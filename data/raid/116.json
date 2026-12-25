@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798165149,
+  "fetchedOn": 1798168621,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -19873,6 +19873,126 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 11623
+      }
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 10087,
+      "damageType": "Bomb",
+      "remainingHp": 2464063,
+      "maxHp": 37500000,
+      "startedOn": 1798165299,
+      "completedOn": 1798165299,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 165647,
+      "damageType": "Battle",
+      "remainingHp": 2298416,
+      "maxHp": 37500000,
+      "startedOn": 1798165314,
+      "completedOn": 1798165451,
+      "heroDetails": [
+        {
+          "unitId": "thousTerminator",
+          "power": 986508
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 301451
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 529510
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 671352
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 699323
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 156494
+      }
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 10174,
+      "damageType": "Bomb",
+      "remainingHp": 2288242,
+      "maxHp": 37500000,
+      "startedOn": 1798166941,
+      "completedOn": 1798166941,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 48690,
+      "damageType": "Battle",
+      "remainingHp": 2239552,
+      "maxHp": 37500000,
+      "startedOn": 1798166944,
+      "completedOn": 1798167823,
+      "heroDetails": [
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        },
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 462999
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 16996
       }
     }
   ]
