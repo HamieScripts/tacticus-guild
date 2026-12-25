@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798197191,
+  "fetchedOn": 1798201133,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -20455,6 +20455,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 548075
+      }
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss9MiniBoss1ThousSorcerer",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 29565,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 2700000,
+      "startedOn": 1798198257,
+      "completedOn": 1798198344,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 366547
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 154373
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 325354
+        },
+        {
+          "unitId": "orksRuntherd",
+          "power": 514026
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 100412
+      }
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss9MiniBoss2ThousInfernalMaster",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 1421166,
+      "damageType": "Battle",
+      "remainingHp": 2178834,
+      "maxHp": 3600000,
+      "startedOn": 1798198467,
+      "completedOn": 1798198809,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        },
+        {
+          "unitId": "orksRuntherd",
+          "power": 514026
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 366547
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 199983
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 325354
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 100412
       }
     }
   ]
