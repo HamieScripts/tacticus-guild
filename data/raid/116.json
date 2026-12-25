@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798175716,
+  "fetchedOn": 1798179784,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -20173,6 +20173,90 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 448630
+      }
+    },
+    {
+      "userId": "9d50010a-82f9-4db9-aa55-e292388ea749",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 498595,
+      "damageType": "Battle",
+      "remainingHp": 683253,
+      "maxHp": 37500000,
+      "startedOn": 1798177870,
+      "completedOn": 1798178115,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 421797
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 525312
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 598562
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 734001
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900631
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 149526
+      }
+    },
+    {
+      "userId": "9d50010a-82f9-4db9-aa55-e292388ea749",
+      "tier": 5,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Mythic",
+      "damageDealt": 683253,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 37500000,
+      "startedOn": 1798178262,
+      "completedOn": 1798178533,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 421797
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 525312
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 598562
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 734001
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900631
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 149526
       }
     }
   ]
