@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798182933,
+  "fetchedOn": 1798186696,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -20276,6 +20276,66 @@
       "completedOn": 1798182281,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss9MiniBoss1ThousSorcerer",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9961,
+      "damageType": "Bomb",
+      "remainingHp": 2690039,
+      "maxHp": 2700000,
+      "startedOn": 1798185480,
+      "completedOn": 1798185480,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss9MiniBoss1ThousSorcerer",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 17778,
+      "damageType": "Battle",
+      "remainingHp": 2672261,
+      "maxHp": 2700000,
+      "startedOn": 1798185496,
+      "completedOn": 1798185591,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 480661
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 447528
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 734064
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 849218
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 945568
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 127322
+      }
     }
   ]
 }
