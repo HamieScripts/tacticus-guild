@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798229675,
+  "fetchedOn": 1798236862,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -21355,6 +21355,108 @@
       "machineOfWarDetails": {
         "unitId": "necroReanimator",
         "power": 31762
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 11512,
+      "damageType": "Battle",
+      "remainingHp": 41988648,
+      "maxHp": 45000000,
+      "startedOn": 1798234900,
+      "completedOn": 1798235037,
+      "heroDetails": [
+        {
+          "unitId": "tauCrisis",
+          "power": 354350
+        },
+        {
+          "unitId": "admecManipulus",
+          "power": 123945
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 121781
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 112050
+        },
+        {
+          "unitId": "eldarLhykhis",
+          "power": 88482
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 50310
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9055,
+      "damageType": "Bomb",
+      "remainingHp": 42000160,
+      "maxHp": 45000000,
+      "startedOn": 1798234937,
+      "completedOn": 1798234937,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 152871,
+      "damageType": "Battle",
+      "remainingHp": 41835777,
+      "maxHp": 45000000,
+      "startedOn": 1798235042,
+      "completedOn": 1798235225,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 480661
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 447528
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 734064
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 849218
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 945568
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 127322
       }
     }
   ]
