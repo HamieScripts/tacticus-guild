@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798201133,
+  "fetchedOn": 1798204461,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -20539,6 +20539,150 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 100412
+      }
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 8580,
+      "damageType": "Bomb",
+      "remainingHp": 44970641,
+      "maxHp": 45000000,
+      "startedOn": 1798203175,
+      "completedOn": 1798203175,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss9MiniBoss2ThousInfernalMaster",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 1551204,
+      "damageType": "Battle",
+      "remainingHp": 627630,
+      "maxHp": 3600000,
+      "startedOn": 1798203184,
+      "completedOn": 1798203356,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900992
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 628159
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 775290
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 935505
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 743141
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 713700
+      }
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss9MiniBoss2ThousInfernalMaster",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 627630,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 3600000,
+      "startedOn": 1798203489,
+      "completedOn": 1798203534,
+      "heroDetails": [
+        {
+          "unitId": "blackPossession",
+          "power": 92898
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 214936
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 322264
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 72310
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 340604
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 1126
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 338489,
+      "damageType": "Battle",
+      "remainingHp": 44632152,
+      "maxHp": 45000000,
+      "startedOn": 1798203554,
+      "completedOn": 1798203793,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 563850
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "custoAtlacoya",
+          "power": 309560
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
       }
     }
   ]
