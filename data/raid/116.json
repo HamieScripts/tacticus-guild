@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798305152,
+  "fetchedOn": 1798308922,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -23567,6 +23567,90 @@
       "completedOn": 1798304658,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 117760,
+      "damageType": "Battle",
+      "remainingHp": 34417373,
+      "maxHp": 45000000,
+      "startedOn": 1798305751,
+      "completedOn": 1798305854,
+      "heroDetails": [
+        {
+          "unitId": "tauCrisis",
+          "power": 457365
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 866505
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 982212
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 663435
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 642718
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 16046
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 83618,
+      "damageType": "Battle",
+      "remainingHp": 34333755,
+      "maxHp": 45000000,
+      "startedOn": 1798306356,
+      "completedOn": 1798306719,
+      "heroDetails": [
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 770590
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 779141
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 31762
+      }
     }
   ]
 }
