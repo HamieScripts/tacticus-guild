@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798316013,
+  "fetchedOn": 1798319544,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -23711,6 +23711,48 @@
       "completedOn": 1798313143,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "171e7d15-8cda-4251-aa07-d2c4cb12e6a0",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 40599,
+      "damageType": "Battle",
+      "remainingHp": 33845310,
+      "maxHp": 45000000,
+      "startedOn": 1798318908,
+      "completedOn": 1798318970,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 188050
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 205586
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 219801
+        },
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 369523
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 600465
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 2080
+      }
     }
   ]
 }
