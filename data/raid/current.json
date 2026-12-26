@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798279972,
+  "fetchedOn": 1798283543,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -22450,6 +22450,48 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 42829
+      }
+    },
+    {
+      "userId": "3439d3d6-4e11-44a0-8c3e-6dc9039cc393",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 109689,
+      "damageType": "Battle",
+      "remainingHp": 38696078,
+      "maxHp": 45000000,
+      "startedOn": 1798283162,
+      "completedOn": 1798283291,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 199034
+        },
+        {
+          "unitId": "necroPlasmancer",
+          "power": 595564
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 887721
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 703899
+        },
+        {
+          "unitId": "astraYarrick",
+          "power": 610528
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 505
       }
     }
   ]
