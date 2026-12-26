@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798266089,
+  "fetchedOn": 1798269293,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -22172,6 +22172,66 @@
         "unitId": "tyranBiovore",
         "power": 1198
       }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 111955,
+      "damageType": "Battle",
+      "remainingHp": 39394779,
+      "maxHp": 45000000,
+      "startedOn": 1798266139,
+      "completedOn": 1798266286,
+      "heroDetails": [
+        {
+          "unitId": "bloodDante",
+          "power": 231580
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 789374
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 263370
+        },
+        {
+          "unitId": "deathBlightlord",
+          "power": 614622
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 884233
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1126
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 10752,
+      "damageType": "Bomb",
+      "remainingHp": 39384027,
+      "maxHp": 45000000,
+      "startedOn": 1798266804,
+      "completedOn": 1798266804,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
