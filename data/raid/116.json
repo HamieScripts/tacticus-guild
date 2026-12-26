@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798258563,
+  "fetchedOn": 1798262031,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -22027,6 +22027,108 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 518336
+      }
+    },
+    {
+      "userId": "3a7261c5-ee93-4722-8d41-a064473fd87c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9490,
+      "damageType": "Bomb",
+      "remainingHp": 39713512,
+      "maxHp": 45000000,
+      "startedOn": 1798261283,
+      "completedOn": 1798261283,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "3a7261c5-ee93-4722-8d41-a064473fd87c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 57332,
+      "damageType": "Battle",
+      "remainingHp": 39656180,
+      "maxHp": 45000000,
+      "startedOn": 1798261304,
+      "completedOn": 1798261768,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 393323
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 475278
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 462108
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 528919
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 660895
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1198
+      }
+    },
+    {
+      "userId": "3a7261c5-ee93-4722-8d41-a064473fd87c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 86984,
+      "damageType": "Battle",
+      "remainingHp": 39569196,
+      "maxHp": 45000000,
+      "startedOn": 1798261804,
+      "completedOn": 1798261905,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 393323
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 475278
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 462108
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 528919
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 660895
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1198
       }
     }
   ]
