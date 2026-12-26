@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798276455,
+  "fetchedOn": 1798279972,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -22349,6 +22349,108 @@
       "completedOn": 1798276306,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 293013,
+      "damageType": "Battle",
+      "remainingHp": 38880979,
+      "maxHp": 45000000,
+      "startedOn": 1798276313,
+      "completedOn": 1798276497,
+      "heroDetails": [
+        {
+          "unitId": "admecManipulus",
+          "power": 607459
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 601284
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 870510
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 532273
+        },
+        {
+          "unitId": "eldarLhykhis",
+          "power": 776769
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 173368
+      }
+    },
+    {
+      "userId": "72159243-e0dc-4041-8d7d-56303760a704",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 8641,
+      "damageType": "Bomb",
+      "remainingHp": 38872338,
+      "maxHp": 45000000,
+      "startedOn": 1798277812,
+      "completedOn": 1798277812,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "72159243-e0dc-4041-8d7d-56303760a704",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 66571,
+      "damageType": "Battle",
+      "remainingHp": 38805767,
+      "maxHp": 45000000,
+      "startedOn": 1798277816,
+      "completedOn": 1798277975,
+      "heroDetails": [
+        {
+          "unitId": "darkaHellblaster",
+          "power": 88008
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 317917
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 663933
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 520773
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 523609
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 42829
+      }
     }
   ]
 }
