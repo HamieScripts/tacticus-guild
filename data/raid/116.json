@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798326750,
+  "fetchedOn": 1798334108,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -23957,6 +23957,66 @@
       "completedOn": 1798326603,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9743,
+      "damageType": "Bomb",
+      "remainingHp": 33519649,
+      "maxHp": 45000000,
+      "startedOn": 1798333631,
+      "completedOn": 1798333631,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 31488,
+      "damageType": "Battle",
+      "remainingHp": 33488161,
+      "maxHp": 45000000,
+      "startedOn": 1798333639,
+      "completedOn": 1798333751,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 494844
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        },
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 1064
+      }
     }
   ]
 }
