@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798409580,
+  "fetchedOn": 1798413188,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -26158,6 +26158,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 1324
+      }
+    },
+    {
+      "userId": "469a4966-cf49-4b34-a614-debc7564e8b6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 8262,
+      "damageType": "Bomb",
+      "remainingHp": 25618411,
+      "maxHp": 45000000,
+      "startedOn": 1798410604,
+      "completedOn": 1798410604,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "469a4966-cf49-4b34-a614-debc7564e8b6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 28894,
+      "damageType": "Battle",
+      "remainingHp": 25589517,
+      "maxHp": 45000000,
+      "startedOn": 1798410609,
+      "completedOn": 1798410668,
+      "heroDetails": [
+        {
+          "unitId": "blackTerminator",
+          "power": 542530
+        },
+        {
+          "unitId": "adeptHospitaller",
+          "power": 561099
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 130802
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 140095
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 792678
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 36226
       }
     }
   ]
