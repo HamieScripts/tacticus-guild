@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798391538,
+  "fetchedOn": 1798395330,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -25630,6 +25630,108 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 36226
+      }
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9414,
+      "damageType": "Bomb",
+      "remainingHp": 27345025,
+      "maxHp": 45000000,
+      "startedOn": 1798391885,
+      "completedOn": 1798391885,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "553c48cc-fcd5-4d34-94cd-691ecad888cc",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 231718,
+      "damageType": "Battle",
+      "remainingHp": 27113307,
+      "maxHp": 45000000,
+      "startedOn": 1798391891,
+      "completedOn": 1798392062,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 992667
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 730423
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 850369
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 727676
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 994976
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 667836
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 151373,
+      "damageType": "Battle",
+      "remainingHp": 26961934,
+      "maxHp": 45000000,
+      "startedOn": 1798393160,
+      "completedOn": 1798393470,
+      "heroDetails": [
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 770590
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 779141
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 36403
       }
     }
   ]
