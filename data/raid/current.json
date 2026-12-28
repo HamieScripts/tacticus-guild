@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798435030,
+  "fetchedOn": 1798439467,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -27344,6 +27344,66 @@
         "unitId": "tauBroadside",
         "power": 29612
       }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 36674,
+      "damageType": "Battle",
+      "remainingHp": 21661823,
+      "maxHp": 45000000,
+      "startedOn": 1798435569,
+      "completedOn": 1798435677,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 182320
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 789374
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 263370
+        },
+        {
+          "unitId": "templHelbrecht",
+          "power": 149304
+        },
+        {
+          "unitId": "astraDreir",
+          "power": 571525
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1126
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 8573,
+      "damageType": "Bomb",
+      "remainingHp": 21653250,
+      "maxHp": 45000000,
+      "startedOn": 1798436272,
+      "completedOn": 1798436272,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
