@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798485189,
+  "fetchedOn": 1798488848,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -28489,6 +28489,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 152768
+      }
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 8354,
+      "damageType": "Bomb",
+      "remainingHp": 17896668,
+      "maxHp": 45000000,
+      "startedOn": 1798485535,
+      "completedOn": 1798485535,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 142644,
+      "damageType": "Battle",
+      "remainingHp": 17754024,
+      "maxHp": 45000000,
+      "startedOn": 1798485587,
+      "completedOn": 1798485728,
+      "heroDetails": [
+        {
+          "unitId": "tauCrisis",
+          "power": 457365
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 866505
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 982212
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 663435
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 642718
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 16046
       }
     }
   ]
