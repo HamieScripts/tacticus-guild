@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798488848,
+  "fetchedOn": 1798496051,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -28549,6 +28549,48 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 16046
+      }
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 232309,
+      "damageType": "Battle",
+      "remainingHp": 17521715,
+      "maxHp": 45000000,
+      "startedOn": 1798494798,
+      "completedOn": 1798495077,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 500330
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 734523
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 426312
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 528675
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 656246
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 31726
       }
     }
   ]
