@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798474578,
+  "fetchedOn": 1798478038,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -28286,6 +28286,132 @@
       "completedOn": 1798474126,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 43923,
+      "damageType": "Battle",
+      "remainingHp": 18592143,
+      "maxHp": 45000000,
+      "startedOn": 1798474841,
+      "completedOn": 1798474943,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 503074
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        },
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 1064
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 90055,
+      "damageType": "Battle",
+      "remainingHp": 18502088,
+      "maxHp": 45000000,
+      "startedOn": 1798476976,
+      "completedOn": 1798477149,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 780290
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 105607
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 307892
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 270398
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 224398
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1036
+      }
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 269355,
+      "damageType": "Battle",
+      "remainingHp": 18232733,
+      "maxHp": 45000000,
+      "startedOn": 1798477122,
+      "completedOn": 1798477396,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 1025311
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 801637
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 272947
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 767753
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 796987
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 518336
+      }
     }
   ]
 }
