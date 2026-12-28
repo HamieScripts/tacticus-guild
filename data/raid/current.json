@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798481852,
+  "fetchedOn": 1798485189,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -28430,6 +28430,66 @@
       "completedOn": 1798479206,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9980,
+      "damageType": "Bomb",
+      "remainingHp": 18214385,
+      "maxHp": 45000000,
+      "startedOn": 1798484226,
+      "completedOn": 1798484226,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 309363,
+      "damageType": "Battle",
+      "remainingHp": 17905022,
+      "maxHp": 45000000,
+      "startedOn": 1798484231,
+      "completedOn": 1798484501,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 820554
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
+      }
     }
   ]
 }
