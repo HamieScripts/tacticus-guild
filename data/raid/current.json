@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798424433,
+  "fetchedOn": 1798427932,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -26785,6 +26785,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 1036
+      }
+    },
+    {
+      "userId": "9d50010a-82f9-4db9-aa55-e292388ea749",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 380645,
+      "damageType": "Battle",
+      "remainingHp": 23678206,
+      "maxHp": 45000000,
+      "startedOn": 1798424978,
+      "completedOn": 1798425219,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900631
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 605875
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 525312
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 734001
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 420856
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 149526
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 48549,
+      "damageType": "Battle",
+      "remainingHp": 23629657,
+      "maxHp": 45000000,
+      "startedOn": 1798425817,
+      "completedOn": 1798426003,
+      "heroDetails": [
+        {
+          "unitId": "admecDominus",
+          "power": 87509
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "eldarAutarch",
+          "power": 112675
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 71073
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
       }
     }
   ]
