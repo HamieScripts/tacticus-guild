@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798442350,
+  "fetchedOn": 1798449589,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -27487,6 +27487,126 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 36226
+      }
+    },
+    {
+      "userId": "171e7d15-8cda-4251-aa07-d2c4cb12e6a0",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9775,
+      "damageType": "Bomb",
+      "remainingHp": 21505408,
+      "maxHp": 45000000,
+      "startedOn": 1798447969,
+      "completedOn": 1798447969,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "171e7d15-8cda-4251-aa07-d2c4cb12e6a0",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 47012,
+      "damageType": "Battle",
+      "remainingHp": 21458396,
+      "maxHp": 45000000,
+      "startedOn": 1798447975,
+      "completedOn": 1798448029,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 188050
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 205586
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 219801
+        },
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 369523
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 601020
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 2080
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9365,
+      "damageType": "Bomb",
+      "remainingHp": 21449031,
+      "maxHp": 45000000,
+      "startedOn": 1798448919,
+      "completedOn": 1798448919,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 646951,
+      "damageType": "Battle",
+      "remainingHp": 20802080,
+      "maxHp": 45000000,
+      "startedOn": 1798448923,
+      "completedOn": 1798449131,
+      "heroDetails": [
+        {
+          "unitId": "admecManipulus",
+          "power": 607459
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 683687
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 870510
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 532273
+        },
+        {
+          "unitId": "eldarLhykhis",
+          "power": 776769
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 173368
       }
     }
   ]
