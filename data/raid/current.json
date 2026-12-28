@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798439467,
+  "fetchedOn": 1798442350,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -27404,6 +27404,90 @@
       "completedOn": 1798436272,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 96365,
+      "damageType": "Battle",
+      "remainingHp": 21556885,
+      "maxHp": 45000000,
+      "startedOn": 1798441834,
+      "completedOn": 1798441969,
+      "heroDetails": [
+        {
+          "unitId": "tauCrisis",
+          "power": 395616
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 462409
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 449176
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 36226
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 41702,
+      "damageType": "Battle",
+      "remainingHp": 21515183,
+      "maxHp": 45000000,
+      "startedOn": 1798442049,
+      "completedOn": 1798442180,
+      "heroDetails": [
+        {
+          "unitId": "tauCrisis",
+          "power": 395616
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 462409
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 449176
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 36226
+      }
     }
   ]
 }
