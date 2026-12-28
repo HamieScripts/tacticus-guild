@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798496051,
+  "fetchedOn": 1798499708,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -28591,6 +28591,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 31726
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9013,
+      "damageType": "Bomb",
+      "remainingHp": 17512702,
+      "maxHp": 45000000,
+      "startedOn": 1798497059,
+      "completedOn": 1798497059,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 41392,
+      "damageType": "Battle",
+      "remainingHp": 17471310,
+      "maxHp": 45000000,
+      "startedOn": 1798497495,
+      "completedOn": 1798497613,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 671352
+        },
+        {
+          "unitId": "templAggressor",
+          "power": 555993
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 699323
+        },
+        {
+          "unitId": "adeptRetributor",
+          "power": 410287
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 439030
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tauBroadside",
+        "power": 29612
       }
     }
   ]
