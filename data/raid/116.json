@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798470899,
+  "fetchedOn": 1798474578,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -28226,6 +28226,66 @@
         "unitId": "deathCrawler",
         "power": 173368
       }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 205663,
+      "damageType": "Battle",
+      "remainingHp": 18646064,
+      "maxHp": 45000000,
+      "startedOn": 1798471806,
+      "completedOn": 1798472087,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 563850
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "custoAtlacoya",
+          "power": 309560
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
+      }
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 9998,
+      "damageType": "Bomb",
+      "remainingHp": 18636066,
+      "maxHp": 45000000,
+      "startedOn": 1798474126,
+      "completedOn": 1798474126,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
