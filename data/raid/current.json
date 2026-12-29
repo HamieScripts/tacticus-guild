@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798532383,
+  "fetchedOn": 1798535807,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -29996,6 +29996,84 @@
         "unitId": "tyranBiovore",
         "power": 157342
       }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 8653,
+      "damageType": "Bomb",
+      "remainingHp": 12808824,
+      "maxHp": 45000000,
+      "startedOn": 1798532622,
+      "completedOn": 1798532622,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 372830,
+      "damageType": "Battle",
+      "remainingHp": 12435994,
+      "maxHp": 45000000,
+      "startedOn": 1798532630,
+      "completedOn": 1798532853,
+      "heroDetails": [
+        {
+          "unitId": "admecManipulus",
+          "power": 607459
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 683687
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 870510
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 532273
+        },
+        {
+          "unitId": "eldarLhykhis",
+          "power": 776769
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 173368
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 8416,
+      "damageType": "Bomb",
+      "remainingHp": 12427578,
+      "maxHp": 45000000,
+      "startedOn": 1798535654,
+      "completedOn": 1798535654,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
