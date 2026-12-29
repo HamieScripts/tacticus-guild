@@ -1,6 +1,9 @@
 const warBattleScoring = typeof module !== 'undefined' && module.exports
   ? require('./lib/war-battle-scoring')
   : globalThis.WarBattleScoring;
+const warResponseSelection = typeof module !== 'undefined' && module.exports
+  ? require('./lib/war-response-selection')
+  : globalThis.WarResponseSelection;
 const scoreSplitter = typeof module !== 'undefined' && module.exports
   ? require('./consts/score-splitter')
   : globalThis.TacticusScoreSplitter;
@@ -333,33 +336,8 @@ function formatDateTime(dateValue) {
   }).format(date);
 }
 
-function getPrimaryEventResponseData(data) {
-  const eventResults = Array.isArray(data?.eventResults) ? data.eventResults : [];
-  if (eventResults.length === 0) return null;
-
-  let selected = null;
-  let selectedScore = -1;
-
-  eventResults.forEach((eventResult) => {
-    const eventResponseData = eventResult?.eventResponseData;
-    if (!eventResponseData || typeof eventResponseData !== 'object') return;
-
-    const activityLogsLength = Array.isArray(eventResponseData.activityLogs) ? eventResponseData.activityLogs.length : 0;
-    const playerDataLength = Array.isArray(eventResponseData.playerData) ? eventResponseData.playerData.length : 0;
-    const guildDataLength = Array.isArray(eventResponseData.guildData) ? eventResponseData.guildData.length : 0;
-    const score = activityLogsLength * 1000000 + playerDataLength * 1000 + guildDataLength;
-
-    if (score > selectedScore) {
-      selected = eventResponseData;
-      selectedScore = score;
-    }
-  });
-
-  return selected || eventResults[0]?.eventResponseData || null;
-}
-
 function getLatestActivityTimestamp(data) {
-  const logs = getPrimaryEventResponseData(data)?.activityLogs;
+  const logs = warResponseSelection.selectPrimaryEventResponseData(data)?.activityLogs;
   if (!Array.isArray(logs) || logs.length === 0) return null;
 
   let maxTimestamp = 0;
@@ -451,7 +429,7 @@ function buildFallbackSnapshot() {
 }
 
 function buildSnapshot(data) {
-  const eventResponseData = getPrimaryEventResponseData(data);
+  const eventResponseData = warResponseSelection.selectPrimaryEventResponseData(data);
   const playerData = eventResponseData?.playerData || [];
   const activityLogs = eventResponseData?.activityLogs || [];
   const guildData = eventResponseData?.guildData || [];
@@ -1039,7 +1017,7 @@ function renderDatasetTabs() {
 }
 
 function getActivityTimestampRange(data) {
-  const logs = getPrimaryEventResponseData(data)?.activityLogs;
+  const logs = warResponseSelection.selectPrimaryEventResponseData(data)?.activityLogs;
   if (!Array.isArray(logs) || logs.length === 0) return { start: null, end: null };
 
   let min = Infinity;
@@ -2927,7 +2905,8 @@ function initWarTeamHistoryTab(role) {
 }
 
 function getPrimaryGuildTeamIndexFromData(data) {
-  const guildData = Array.isArray(getPrimaryEventResponseData(data)?.guildData) ? getPrimaryEventResponseData(data).guildData : [];
+  const eventResponseData = warResponseSelection.selectPrimaryEventResponseData(data);
+  const guildData = Array.isArray(eventResponseData?.guildData) ? eventResponseData.guildData : [];
   const guildMatch = guildData.find((guild) => String(guild?.name || '').includes('Praetorians of Terra'));
   const fallbackGuild = guildMatch || guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex)));
   const teamIndex = Number(fallbackGuild?.teamIndex);
@@ -2935,7 +2914,8 @@ function getPrimaryGuildTeamIndexFromData(data) {
 }
 
 function getPrimaryGuildNameFromData(data) {
-  const guildData = Array.isArray(getPrimaryEventResponseData(data)?.guildData) ? getPrimaryEventResponseData(data).guildData : [];
+  const eventResponseData = warResponseSelection.selectPrimaryEventResponseData(data);
+  const guildData = Array.isArray(eventResponseData?.guildData) ? eventResponseData.guildData : [];
   const guildMatch = guildData.find((guild) => String(guild?.name || '').includes('Praetorians of Terra'));
   if (guildMatch?.name) {
     return String(guildMatch.name);

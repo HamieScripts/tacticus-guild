@@ -17,6 +17,7 @@ test('opening a token table loads only the selected war even in a multi-war seas
   const context = vm.createContext({
     URLSearchParams,
     WarBattleScoring: require('../src/lib/war-battle-scoring'),
+    WarResponseSelection: require('../src/lib/war-response-selection'),
     TacticusScoreSplitter: require('../src/consts/score-splitter'),
     window: {
       location: { search: '?dataset=selected' },
