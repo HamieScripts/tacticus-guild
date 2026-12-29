@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798525393,
+  "fetchedOn": 1798532383,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -29953,6 +29953,48 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 1198
+      }
+    },
+    {
+      "userId": "bb692d43-0c30-4d9d-8472-5eab7706487e",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 450021,
+      "damageType": "Battle",
+      "remainingHp": 12817477,
+      "maxHp": 45000000,
+      "startedOn": 1798532162,
+      "completedOn": 1798532372,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 535442
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 668503
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 892176
+        },
+        {
+          "unitId": "adeptCanoness",
+          "power": 501900
+        },
+        {
+          "unitId": "custoAtlacoya",
+          "power": 418578
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 157342
       }
     }
   ]
