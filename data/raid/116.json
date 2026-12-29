@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798535807,
+  "fetchedOn": 1798539301,
   "season": 116,
   "seasonConfigId": "guild_boss_season_config_2",
   "guild": {
@@ -7,7 +7,6 @@
     "guildTag": "XXPQS",
     "level": 36,
     "seasons": [
-      115,
       116
     ]
   },
@@ -30074,6 +30073,174 @@
       "completedOn": 1798535654,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 121926,
+      "damageType": "Battle",
+      "remainingHp": 12305652,
+      "maxHp": 45000000,
+      "startedOn": 1798535675,
+      "completedOn": 1798535828,
+      "heroDetails": [
+        {
+          "unitId": "tauCrisis",
+          "power": 416643
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 462409
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 449176
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 36226
+      }
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 41829,
+      "damageType": "Battle",
+      "remainingHp": 12263823,
+      "maxHp": 45000000,
+      "startedOn": 1798535870,
+      "completedOn": 1798536132,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 406611
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 154373
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 325354
+        },
+        {
+          "unitId": "orksRuntherd",
+          "power": 545519
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 100412
+      }
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 116317,
+      "damageType": "Battle",
+      "remainingHp": 12147506,
+      "maxHp": 45000000,
+      "startedOn": 1798537168,
+      "completedOn": 1798537442,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 406611
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 154373
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 247187
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 206578
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 100412
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 5,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss9Boss1ThousMagnus",
+      "type": "Magnus",
+      "rarity": "Mythic",
+      "damageDealt": 73635,
+      "damageType": "Battle",
+      "remainingHp": 12073871,
+      "maxHp": 45000000,
+      "startedOn": 1798537185,
+      "completedOn": 1798537513,
+      "heroDetails": [
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 770590
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 779141
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 39869
+      }
     }
   ]
 }
