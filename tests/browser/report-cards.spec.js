@@ -16,6 +16,7 @@ test('report cards are directly reachable in production but hidden from menus', 
     await route.fulfill({
       path: join(sitePath, decodeURIComponent(url.pathname.slice(sitePrefix.length)))
     });
+
   });
 
   await page.goto(`${productionOrigin}/tacticus-guild/index.html`);
@@ -24,4 +25,20 @@ test('report cards are directly reachable in production but hidden from menus', 
   await page.goto(reportCardsUrl);
   await expect(page).toHaveURL(reportCardsUrl);
   await expect(page.getByRole('heading', { name: 'Player Report Cards' })).toBeVisible();
+});
+
+test('unfinished data pages are directly reachable with a viewed guild in production', async ({ page }) => {
+  const guild = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname === '/rest/v1/guilds') return route.fulfill({ json: [{ id: guild, name: 'Other Guild' }] });
+    const sitePrefix = '/tacticus-guild/';
+    if (url.origin !== productionOrigin || !url.pathname.startsWith(sitePrefix)) return route.abort();
+    return route.fulfill({ path: join(sitePath, decodeURIComponent(url.pathname.slice(sitePrefix.length))) });
+  });
+  for (const path of ['guild-teams.html', 'player-page.html']) {
+    await page.goto(`${productionOrigin}/tacticus-guild/${path}?guild=${guild}`);
+    await expect(page).toHaveURL(new RegExp(`${path}\\?guild=${guild}$`));
+    await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
+  }
 });

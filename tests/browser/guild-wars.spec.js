@@ -181,6 +181,7 @@ test('Battle Log stays within its first-party compressed payload budget', async 
   const output = join(__dirname, '../../dist/site');
   const files = [
     log.slice(1), 'src/tailwind.css', 'src/numeric-font.js', 'src/navigation.js',
+    'src/viewed-guild.js', 'src/lib/viewed-guild-state.js',
     'src/consts/tile-scores.js', 'src/consts/score-splitter.js', 'src/lib/supabase-config.js',
     'src/lib/supabase-data.js', 'src/app.js', 'src/portrait-sprite-data.js',
   ];
