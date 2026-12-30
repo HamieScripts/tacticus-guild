@@ -32,6 +32,7 @@ test('unfinished data pages are directly reachable with a viewed guild in produc
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.pathname === '/rest/v1/guilds') return route.fulfill({ json: [{ id: guild, name: 'Other Guild' }] });
+    if (url.pathname.startsWith('/rest/v1/')) return route.fulfill({ json: [] });
     const sitePrefix = '/tacticus-guild/';
     if (url.origin !== productionOrigin || !url.pathname.startsWith(sitePrefix)) return route.abort();
     return route.fulfill({ path: join(sitePath, decodeURIComponent(url.pathname.slice(sitePrefix.length))) });

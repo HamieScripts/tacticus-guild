@@ -41,7 +41,7 @@ async function fetchDatasetManifest() {
   try {
     const archives = await window.supabaseData.listArchivedWars();
     const datasets = document.body?.dataset.page === 'battle-log'
-      ? archives.filter(dataset => dataset.guilds?.some(guild => guild.guildId === viewedGuild.getViewedGuild().id))
+      ? viewedGuild.filterGuildWars(archives)
       : archives;
     DATASETS = Object.fromEntries(datasets.map(dataset => [dataset.key, dataset]));
   } catch (error) {

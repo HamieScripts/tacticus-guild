@@ -25,7 +25,11 @@
     return String(tag || '').toUpperCase() === guild.raidTag ? guild.id : null;
   }
 
-  const api = { getViewedGuild, setViewedGuild, homeGuild: guild, guildIdForRaidTag };
+  function filterGuildWars(wars, guildId = getViewedGuild().id) {
+    return wars.filter(war => war.guilds?.some(entry => entry.guildId === guildId));
+  }
+
+  const api = { getViewedGuild, setViewedGuild, homeGuild: guild, guildIdForRaidTag, filterGuildWars };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else globalScope.ViewedGuild = api;
 })(globalThis);

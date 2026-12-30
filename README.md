@@ -78,7 +78,7 @@ defaults to its latest recorded season and war, with that Guild selected.
 Attacks and defences follow its point of view. Battle Log filters are captured
 in the URL for sharing, reload, and browser history; changing the viewed Guild
 clears the previous filters. A Guild without recorded battles sees "No data yet".
-Other data pages currently show "No data yet" for other Guilds.
+Pages without records for the viewed Guild show "No data yet".
 The shared viewed Guild state is in `src/lib/viewed-guild.js`. War archives use
 game IDs; Praetorians raid records use the linked guild tag `XXPQS`.
 
