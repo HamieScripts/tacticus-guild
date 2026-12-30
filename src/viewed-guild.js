@@ -1,6 +1,7 @@
 (function () {
   const requested = new URLSearchParams(location.search).get('guild');
   const isHomePage = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
+  const supportsWarData = /(?:^|\/)(?:player-page|report-cards)\.html$/.test(location.pathname);
   if (requested && !isHomePage) document.documentElement.dataset.guildPending = '';
 
   async function listGuilds() {
@@ -77,9 +78,9 @@
         if (label) label.textContent = name;
       }
       document.title = originalTitle.replace(HOME.name, name);
-      const noData = unavailable || (guild.id !== HOME.id && !isHomePage);
+      const noData = unavailable || (guild.id !== HOME.id && !isHomePage && !supportsWarData);
       notice.hidden = !noData;
-      notice.textContent = unavailable ? 'The requested Guild is unavailable.' : 'No data yet';
+      notice.textContent = unavailable ? 'The requested Guild is unavailable.' : (noData ? 'No data yet' : '');
       document.documentElement.toggleAttribute('data-guild-empty', noData && !isHomePage);
       delete document.documentElement.dataset.guildPending;
     }

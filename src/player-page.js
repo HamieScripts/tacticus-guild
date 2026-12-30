@@ -47,13 +47,17 @@ function getLatestActivityTimestamp(eventResponseData) {
 }
 
 async function loadDatasetManifest() {
-  return window.supabaseData.listArchivedWars();
+  return viewedGuild.filterGuildWars(await window.supabaseData.listArchivedWars());
 }
 
 function getGuildTeamIndexes(eventResponseData) {
   const guildData = Array.isArray(eventResponseData?.guildData) ? eventResponseData.guildData : [];
-  const selectedGuild = guildData.find((guild) => guild?.guildId === viewedGuild.getViewedGuild().id);
-  const fallbackGuild = guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex)));
+  const selectedGuild = guildData.find((guild) => (
+    (guild?.guildId || viewedGuild.guildIdForRaidTag(guild?.guildTag)) === viewedGuild.getViewedGuild().id
+  ));
+  const fallbackGuild = viewedGuild.getViewedGuild().id === viewedGuild.homeGuild.id
+    && guildData.every(guild => !guild?.guildId && !guild?.guildTag)
+    ? guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex))) : null;
 
   const ourTeamIndex = Number(selectedGuild?.teamIndex ?? fallbackGuild?.teamIndex);
   const opponentTeamIndex = Number(
@@ -417,7 +421,8 @@ function renderRaidChart() {
   if (!selectedPlayerId || seasons.length === 0) {
     svg.innerHTML = '';
     renderPlayerChartLegend([]);
-    setSummaryText('No guild raid history is available.');
+    setSummaryText(viewedGuild.getViewedGuild().id === viewedGuild.homeGuild.id
+      ? 'No guild raid history is available.' : 'No data yet');
     return;
   }
 
@@ -539,7 +544,8 @@ function renderChart() {
   if (!selectedPlayerId) {
     svg.innerHTML = '';
     renderPlayerChartLegend([]);
-    setSummaryText('No player data available.');
+    setSummaryText(viewedGuild.getViewedGuild().id === viewedGuild.homeGuild.id
+      ? 'No player data available.' : 'No data yet');
     return;
   }
 
@@ -769,7 +775,7 @@ async function initializePlayerPage() {
 
   const [datasets, raidSeasons, playerDirectory] = await Promise.all([
     loadDatasetManifest(),
-    loadRaidPlayerStats(),
+    viewedGuild.getViewedGuild().id === viewedGuild.homeGuild.id ? loadRaidPlayerStats() : [],
     window.supabaseData.getPlayers({ skipPreflight: true })
   ]);
   const results = await Promise.all(datasets.map(async (dataset) => {
