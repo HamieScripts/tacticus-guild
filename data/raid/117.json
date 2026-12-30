@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798665208,
+  "fetchedOn": 1798668830,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -2209,6 +2209,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 152768
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 361410,
+      "damageType": "Battle",
+      "remainingHp": 7110641,
+      "maxHp": 7500000,
+      "startedOn": 1798666135,
+      "completedOn": 1798666356,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 888800
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 563850
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 603784
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 777239,
+      "damageType": "Battle",
+      "remainingHp": 6333402,
+      "maxHp": 7500000,
+      "startedOn": 1798666692,
+      "completedOn": 1798666929,
+      "heroDetails": [
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
       }
     }
   ]
