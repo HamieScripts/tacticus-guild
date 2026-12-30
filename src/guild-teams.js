@@ -61,6 +61,10 @@ async function loadPortraitManifest() {
 }
 
 async function loadTeamsData() {
+  if (ViewedGuild.getViewedGuild().id !== ViewedGuild.homeGuild.id) {
+    teamsState.teams = [];
+    return;
+  }
   const json = await window.supabaseData.getSiteData('guild-teams');
   if (!Array.isArray(json)) throw new Error('Invalid guild teams data');
   teamsState.teams = json;
@@ -173,7 +177,9 @@ function buildBattleLogEntry(log, dataset, teamIndexToGuildName, playerNames, al
 }
 
 async function loadBattleLogsData() {
-  const datasets = await window.supabaseData.listArchivedWars();
+  const guildId = ViewedGuild.getViewedGuild().id;
+  const datasets = (await window.supabaseData.listArchivedWars())
+    .filter((dataset) => dataset.guilds?.some((guild) => guild.guildId === guildId));
 
   const logs = [];
 
@@ -605,7 +611,9 @@ function renderTeams() {
 
   const sortedTeams = getFilteredAndSortedTeams();
   if (!Array.isArray(sortedTeams) || sortedTeams.length === 0) {
-    container.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-500/70 bg-slate-950/60 p-6 text-sm text-slate-400">No builds published yet.</div>';
+    const message = ViewedGuild.getViewedGuild().id === ViewedGuild.homeGuild.id
+      ? 'No builds published yet.' : 'No data yet';
+    container.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-500/70 bg-slate-950/60 p-6 text-sm text-slate-400">${message}</div>`;
     return;
   }
 
@@ -1190,6 +1198,7 @@ function setupBuilderEvents() {
 }
 
 async function initGuildTeamsPage() {
+  if (ViewedGuild.getViewedGuild().id !== ViewedGuild.homeGuild.id) renderTeams();
   await Promise.all([loadPortraitMap(), loadPortraitManifest(), loadTeamsData(), loadBattleLogsData()]);
   teamsState.teams = teamsState.teams.map((team) => ensureTeamShape(team));
   teamsState.experimentTeam = ensureTeamShape(createExperimentTeam());
@@ -1212,7 +1221,9 @@ if (typeof document !== 'undefined') initGuildTeamsPage().catch(error => {
   const status = document.createElement('p');
   status.setAttribute('role', 'alert');
   status.textContent = 'Could not load team data from Supabase. Reload to try again.';
-  document.getElementById('teams-list').replaceChildren(status);
+  const container = document.getElementById('teams-list');
+  if (ViewedGuild.getViewedGuild().id === ViewedGuild.homeGuild.id) container.replaceChildren(status);
+  else container.append(status);
 });
 
 if (typeof module !== 'undefined' && module.exports) {

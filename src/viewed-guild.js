@@ -2,6 +2,7 @@
   const requested = new URLSearchParams(location.search).get('guild');
   const isHomePage = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
   const isWarSeasonsPage = /(?:^|\/)guild-wars\.html$/.test(location.pathname);
+  const supportsWarData = /(?:^|\/)(?:guild-teams|player-page|report-cards)\.html$/.test(location.pathname);
   let resolveGuildReady;
   window.viewedGuildReady = new Promise(resolve => { resolveGuildReady = resolve; });
   if (requested && !isHomePage) document.documentElement.dataset.guildPending = '';
@@ -81,9 +82,9 @@
       }
       document.title = originalTitle.replace(HOME.name, name);
       const awaitingWars = isWarSeasonsPage && !unavailable && guild.id !== HOME.id;
-      const noData = unavailable || (guild.id !== HOME.id && !isHomePage && !awaitingWars);
+      const noData = unavailable || (guild.id !== HOME.id && !isHomePage && !awaitingWars && !supportsWarData);
       notice.hidden = !noData;
-      notice.textContent = unavailable ? 'The requested Guild is unavailable.' : 'No data yet';
+      notice.textContent = unavailable ? 'The requested Guild is unavailable.' : (noData ? 'No data yet' : '');
       document.documentElement.toggleAttribute('data-guild-empty', noData && !isHomePage);
       if (!awaitingWars) delete document.documentElement.dataset.guildPending;
       resolveGuildReady(!unavailable);
