@@ -1,6 +1,7 @@
 // One-off verification of the imported data against the new schema.
 const { createClient } = require('@supabase/supabase-js');
 const { readEnvValue, createAdminClient } = require('./lib/supabase-admin');
+const { verifyAccountDeletion } = require('./lib/verify-account-deletion');
 
 async function main() {
   const admin = createAdminClient();
@@ -47,6 +48,7 @@ async function main() {
     .from('raid_entries')
     .insert({ season: 999, guild_id: 'TEST' });
   console.log('anon write:', anonWriteError ? 'correctly denied (' + anonWriteError.code + ')' : 'NOT DENIED — PROBLEM');
+  await verifyAccountDeletion(admin);
 }
 
 main().catch((error) => { console.error(error.message); process.exitCode = 1; });

@@ -12,6 +12,73 @@ async function stubPublicData(page) {
   });
 }
 
+test('cancelling account deletion keeps the user signed in', async ({ page }) => {
+  let deletes = 0;
+  await stubPublicData(page);
+  await page.route('**/rest/v1/rpc/delete_my_account', route => {
+    deletes++;
+    return route.fulfill({ status: 204 });
+  });
+  await page.addInitScript(({ key }) => {
+    localStorage.setItem(key, JSON.stringify({
+      access_token: 'test-access-token', refresh_token: 'test-refresh-token', token_type: 'bearer',
+      expires_at: Math.floor(Date.now() / 1000) + 3600, expires_in: 3600,
+      user: { id: 'test-user', email: 'member@example.com', user_metadata: {} }
+    }));
+  }, { key: storageKey });
+  await page.goto(`/index.html?guild=${guild}`);
+  await page.getByRole('button', { name: 'Account' }).click();
+  page.once('dialog', dialog => dialog.dismiss());
+  await page.getByRole('button', { name: 'Delete account' }).click();
+  await expect(page.getByRole('button', { name: 'Account', exact: true })).toBeVisible();
+  expect(deletes).toBe(0);
+  expect(await page.evaluate(key => localStorage.getItem(key), storageKey)).not.toBeNull();
+});
+
+test('confirming account deletion calls the server and signs the user out', async ({ page }) => {
+  await stubPublicData(page);
+  await page.route('**/auth/v1/logout**', route => route.fulfill({ status: 404, json: { msg: 'User not found' } }));
+  let authorization;
+  await page.route('**/rest/v1/rpc/delete_my_account', route => {
+    authorization = route.request().headers().authorization;
+    return route.fulfill({ status: 204 });
+  });
+  await page.addInitScript(({ key }) => {
+    localStorage.setItem(key, JSON.stringify({
+      access_token: 'test-access-token', refresh_token: 'test-refresh-token', token_type: 'bearer',
+      expires_at: Math.floor(Date.now() / 1000) + 3600, expires_in: 3600,
+      user: { id: 'test-user', email: 'member@example.com', user_metadata: {} }
+    }));
+  }, { key: storageKey });
+  await page.goto(`/index.html?guild=${guild}`);
+  await page.getByRole('button', { name: 'Account', exact: true }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: 'Delete account' }).click();
+  await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+  expect(authorization).toBe('Bearer test-access-token');
+  await expect.poll(() => page.evaluate(key => localStorage.getItem(key), storageKey)).toBeNull();
+  await expect(page).toHaveURL(new RegExp(`guild=${guild}`));
+});
+
+test('a failed account deletion leaves the user signed in and reports the error', async ({ page }) => {
+  await stubPublicData(page);
+  await page.route('**/rest/v1/rpc/delete_my_account', route => route.fulfill({ status: 500, json: { message: 'Unavailable' } }));
+  await page.addInitScript(({ key }) => {
+    localStorage.setItem(key, JSON.stringify({
+      access_token: 'test-access-token', refresh_token: 'test-refresh-token', token_type: 'bearer',
+      expires_at: Math.floor(Date.now() / 1000) + 3600, expires_in: 3600,
+      user: { id: 'test-user', email: 'member@example.com', user_metadata: {} }
+    }));
+  }, { key: storageKey });
+  await page.goto(`/index.html?guild=${guild}`);
+  await page.getByRole('button', { name: 'Account', exact: true }).click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name: 'Delete account' }).click();
+  await expect(page.getByText('Could not delete your account. Please try again.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Account', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Delete account' })).toBeEnabled();
+});
+
 test('a saved session appears in the account menu and can sign out', async ({ page }) => {
   await stubPublicData(page);
   await page.route('**/auth/v1/logout**', route => route.fulfill({ status: 204 }));
