@@ -7,6 +7,21 @@
   display: none !important;
 }
 
+[data-home-guild-pending] .site-header h1,
+[data-home-guild-pending] .site-scroll {
+  visibility: hidden;
+}
+
+.home-guild {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.home-guild [hidden] {
+  display: none;
+}
+
 .guild-picker {
   position: relative;
   margin-top: 0.75rem;
@@ -15,6 +30,7 @@
 
 .guild-picker-toggle,
 .guild-picker-results button,
+.home-guild button,
 .guild-picker input {
   width: 100%;
   border: 1px solid #475569;
@@ -52,6 +68,7 @@
 .guild-picker-results button:hover,
 .guild-picker-results button:focus-visible,
 .guild-picker-toggle:focus-visible,
+.home-guild button:focus-visible,
 .guild-picker input:focus-visible {
   outline: 2px solid #22d3ee;
 }

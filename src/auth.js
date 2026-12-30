@@ -50,6 +50,85 @@
       showMessage('Sign-in is unavailable. Please try again later.');
     }
 
+    const home = document.createElement('div');
+    home.className = 'home-guild';
+    home.innerHTML = '<p class="home-guild-indicator" role="status" hidden></p><button type="button" hidden></button>';
+    const indicator = home.querySelector('p');
+    const save = home.querySelector('button');
+    // undefined until a saved session is confirmed, null when signed out.
+    let userId = document.documentElement.hasAttribute('data-home-guild-pending') ? undefined : null;
+    let homeGuild = null;
+    let homeStatus = 'loading';
+    let viewedId = null;
+
+    function renderHome() {
+      const picker = document.querySelector('.guild-picker');
+      if (!picker) return;
+      if (!home.isConnected) picker.append(home);
+      const failed = Boolean(userId) && homeStatus === 'failed';
+      const known = userId === null || (Boolean(userId) && homeStatus === 'ready');
+      indicator.hidden = !failed && !(userId && homeGuild);
+      indicator.textContent = failed ? 'Home Guild could not be loaded.'
+        : userId && homeGuild ? `Home Guild: ${homeGuild.name}` : '';
+      save.hidden = !known || !viewedId || Boolean(userId && homeGuild?.id === viewedId);
+      save.textContent = userId && homeGuild ? 'Change Home Guild' : 'Set as Home Guild';
+    }
+
+    async function loadHomeGuild(id) {
+      if (id && id === userId) return;
+      userId = id;
+      homeGuild = null;
+      homeStatus = 'loading';
+      renderHome();
+      if (id) {
+        try {
+          const { data, error } = await client.from('home_guild').select('guild_id,guilds(name)').maybeSingle();
+          if (error) throw error;
+          if (userId !== id) return;
+          if (data) {
+            const isDefault = data.guild_id === ViewedGuild.defaultGuild.id;
+            homeGuild = { id: data.guild_id, name: isDefault ? ViewedGuild.defaultGuild.displayName : data.guilds.name };
+          }
+          homeStatus = 'ready';
+        } catch {
+          if (userId !== id) return;
+          homeStatus = 'failed';
+        }
+      }
+      window.settleHomeGuild(homeGuild?.id);
+      renderHome();
+    }
+
+    save.addEventListener('click', async () => {
+      if (!userId) {
+        panel.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+        showMessage('Sign in to set your Home Guild.');
+        panel.querySelector('button')?.focus();
+        return;
+      }
+      const id = userId;
+      const guild = ViewedGuild.getViewedGuild();
+      save.disabled = true;
+      showMessage('');
+      try {
+        const { error } = await client.from('home_guild')
+          .upsert({ user_id: id, guild_id: guild.id }, { onConflict: 'user_id' });
+        if (error) throw error;
+        if (userId === id) homeGuild = { id: guild.id, name: guild.displayName };
+      } catch {
+        showMessage('Could not save your Home Guild. Please try again.');
+      } finally {
+        save.disabled = false;
+        renderHome();
+      }
+    });
+
+    window.viewedGuildReady.then(available => {
+      if (available) viewedId = ViewedGuild.getViewedGuild().id;
+      renderHome();
+    });
+
     function closePanel() {
       panel.hidden = true;
       toggle.setAttribute('aria-expanded', 'false');
@@ -87,6 +166,8 @@
               if (!client) throw new Error('Auth unavailable');
               const redirect = new URL(location.href);
               redirect.hash = '';
+              // Keeps the viewed Guild from giving way to the Home Guild on return.
+              if (!redirect.searchParams.has('guild')) redirect.searchParams.set('guild', ViewedGuild.getViewedGuild().id);
               const { error } = await client.auth.signInWithOAuth({
                 provider,
                 options: { redirectTo: redirect.href }
@@ -102,8 +183,15 @@
     }
 
     render(null);
-    if (!client) return;
-    client.auth.onAuthStateChange((_event, session) => render(session));
+    if (!client) {
+      loadHomeGuild(null);
+      return;
+    }
+    client.auth.onAuthStateChange((_event, session) => {
+      render(session);
+      // Supabase calls made inside this callback can deadlock, so defer them.
+      setTimeout(() => loadHomeGuild(session?.user?.id || null));
+    });
     client.auth.initialize().then(({ error }) => {
       if (error) {
         const callback = new URL(location.href);
@@ -117,7 +205,10 @@
         }
         showMessage('Sign-in was cancelled or failed. Please try again.');
       }
-    }).catch(() => showMessage('Sign-in is unavailable. Please try again.'));
+    }).catch(() => {
+      showMessage('Sign-in is unavailable. Please try again.');
+      loadHomeGuild(null);
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);

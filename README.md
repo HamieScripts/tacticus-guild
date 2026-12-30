@@ -72,7 +72,7 @@ Switch between datasets via the `?dataset=<key>` URL parameter.
 
 Use the navigation's Viewed Guild picker to search recorded Guilds. The selection
 is shared in `?guild=<game-id>` and follows links between pages. Without it,
-the site defaults to Praetorians of Terra. Other Guilds are labelled as having
+the site opens on the User's Home Guild, or Praetorians of Terra. Other Guilds are labelled as having
 partial data. The Battle Log offers only wars involving the viewed Guild and
 defaults to its latest recorded season and war, with that Guild selected.
 Attacks and defences follow its point of view. Battle Log filters are captured
@@ -143,8 +143,20 @@ version so a site never uses coordinates for a different sprite.
 
 The shared navigation offers optional Google and Discord sign-in. Sessions
 persist in the browser, and signing out does not affect public guild data.
-OAuth returns to the current page and query string. Provider configuration and
-the live redirect checks are tracked in #17.
+OAuth returns to the current page and query string, adding `?guild=` for the
+viewed Guild. Provider configuration and the live redirect checks are tracked
+in #17.
+
+A signed-in User can set or change one Home Guild below the Viewed Guild picker.
+The viewed Guild comes from `?guild=`, then the Home Guild, then Praetorians of
+Terra, and viewing never changes the Home Guild. A document opened without
+`?guild=` reloads with the Home Guild in its URL; if the lookup fails or takes
+more than three seconds, Praetorians of Terra is shown.
+
+Apply the [Home Guild migration](supabase/migrations/20261230000000_home_guild.sql)
+to the Supabase project, then run `node scripts/db-verify.js` (it needs the
+service-role key, and creates and deletes two temporary users) to check that
+Home Guilds are private and guild data is still public.
 
 Apply the [raid player summaries migration](supabase/migrations/20261119000003_raid_player_summaries.sql)
 before deploying the Player Stats and Report Cards changes. Raid exports remain

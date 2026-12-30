@@ -7,6 +7,35 @@
   window.viewedGuildReady = new Promise(resolve => { resolveGuildReady = resolve; });
   if (requested && !isHomePage) document.documentElement.dataset.guildPending = '';
 
+  // Without ?guild= a signed-in User's Home Guild applies, so hold back the default until auth.js reports it.
+  let mayOpenHomeGuild = !requested;
+  const arrivalSearch = location.search;
+  let homeGuildTimeout;
+  window.settleHomeGuild = homeGuildId => {
+    clearTimeout(homeGuildTimeout);
+    const open = mayOpenHomeGuild && homeGuildId && homeGuildId !== ViewedGuild.defaultGuild.id;
+    mayOpenHomeGuild = false;
+    if (!open) {
+      delete document.documentElement.dataset.homeGuildPending;
+      return;
+    }
+    const url = new URL(location.href);
+    // The default view may have added its own filters since arrival.
+    url.search = arrivalSearch;
+    url.searchParams.set('guild', homeGuildId);
+    location.replace(url.href);
+  };
+  if (mayOpenHomeGuild) {
+    try {
+      if (Object.keys(localStorage).some(key => /^sb-.+-auth-token$/.test(key))) {
+        document.documentElement.dataset.homeGuildPending = '';
+      }
+    } catch {
+      // Without storage there is no saved session to wait for.
+    }
+    homeGuildTimeout = setTimeout(() => window.settleHomeGuild(null), 3000);
+  }
+
   async function listGuilds() {
     const guilds = [];
     for (let from = 0; ; from += 1000) {
