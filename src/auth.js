@@ -155,6 +155,25 @@
           }
         });
         panel.append(button);
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.textContent = 'Delete account';
+        deleteButton.addEventListener('click', async () => {
+          if (!window.confirm('Delete your account and Home Guild? This cannot be undone.')) return;
+          deleteButton.disabled = true;
+          showMessage('');
+          try {
+            const { error } = await client.rpc('delete_my_account');
+            if (error) throw error;
+            await client.auth.signOut({ scope: 'local' });
+            closePanel();
+            showMessage('Your account has been deleted.');
+          } catch {
+            deleteButton.disabled = false;
+            showMessage('Could not delete your account. Please try again.');
+          }
+        });
+        panel.append(deleteButton);
       } else {
         for (const provider of ['google', 'discord']) {
           const button = document.createElement('button');

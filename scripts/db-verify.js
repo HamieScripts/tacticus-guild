@@ -2,6 +2,7 @@
 const { randomUUID } = require('node:crypto');
 const { createClient } = require('@supabase/supabase-js');
 const { readEnvValue, createAdminClient } = require('./lib/supabase-admin');
+const { verifyAccountDeletion } = require('./lib/verify-account-deletion');
 
 function anonClient() {
   return createClient(readEnvValue('SUPABASE_URL'), readEnvValue('SUPABASE_ANON_KEY'), {
@@ -146,6 +147,7 @@ async function main() {
   // 6. Guild data stays public; Home Guilds are private to their owner
   await verifyPublicGuildData();
   await verifyHomeGuild(admin);
+  await verifyAccountDeletion(admin);
 }
 
 main().catch((error) => { console.error(error.message); process.exitCode = 1; });

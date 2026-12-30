@@ -158,6 +158,15 @@ to the Supabase project, then run `node scripts/db-verify.js` (it needs the
 service-role key, and creates and deletes two temporary users) to check that
 Home Guilds are private and guild data is still public.
 
+Signed-in users can delete their account and Home Guild from the account menu
+after confirmation. Before deploying, the project owner must apply the Home Guild
+migration and `20261230000001_delete_my_account.sql` in order to the Supabase
+project. The deletion RPC runs in the database with elevated privileges, accepts
+no user ID, and is executable only by authenticated callers. No service-role
+key is sent to the browser. Run `node scripts/db-verify.js` with the project URL,
+anon key and service-role key configured to verify isolation on the real project;
+it creates and removes two temporary test accounts.
+
 Apply the [raid player summaries migration](supabase/migrations/20261119000003_raid_player_summaries.sql)
 before deploying the Player Stats and Report Cards changes. Raid exports remain
 under `data/` for imports.
