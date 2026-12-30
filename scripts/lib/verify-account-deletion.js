@@ -36,20 +36,20 @@ async function verifyAccountDeletion(admin) {
     if (deletion.error) throw deletion.error;
 
     const deleted = await admin.auth.admin.getUserById(ids[0]);
-    if (!deleted.error || deleted.error.status !== 404) throw new Error('Caller account still exists or could not be verified');
+    if (!deleted.error || deleted.error.status !== 404) throw new Error('Caller User still exists or could not be verified');
     const survivor = await admin.auth.admin.getUserById(ids[1]);
-    if (survivor.error || !survivor.data.user) throw new Error('Other account did not survive deletion');
+    if (survivor.error || !survivor.data.user) throw new Error('Other User did not survive deletion');
     const homes = await admin.from('home_guild').select('user_id, guild_id').in('user_id', ids);
     if (homes.error) throw homes.error;
     if (homes.data.length !== 1 || homes.data[0].user_id !== ids[1] || homes.data[0].guild_id !== guildResult.data.id) {
       throw new Error('Deletion did not remove only the caller Home Guild');
     }
-    console.log('account deletion: anonymous denied; only caller and caller Home Guild removed');
+    console.log('User deletion: anonymous denied; only caller and caller Home Guild removed');
   } finally {
     for (const id of ids) {
       const result = await admin.auth.admin.deleteUser(id);
       if (result.error && result.error.status !== 404) {
-        console.error(`Failed to clean up verification account ${id}: ${result.error.message}`);
+        console.error(`Failed to clean up test User ${id}: ${result.error.message}`);
         process.exitCode = 1;
       }
     }
