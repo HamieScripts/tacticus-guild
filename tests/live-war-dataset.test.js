@@ -12,7 +12,9 @@ test('opening a token table loads only the selected war even in a multi-war seas
   let historyRequested;
   const historyGate = new Promise(resolve => { releaseHistory = resolve; });
   const historyStarted = new Promise(resolve => { historyRequested = resolve; });
-  const archives = ['selected', 'other', 'older'].map(key => ({ key, label: key, archiveKey: key }));
+  const archives = ['selected', 'other', 'older'].map(key => ({
+    key, label: key, archiveKey: key, guilds: [{ guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5' }]
+  }));
   const params = new URLSearchParams('dataset=selected');
   const context = vm.createContext({
     URLSearchParams,

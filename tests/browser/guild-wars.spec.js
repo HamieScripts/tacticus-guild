@@ -10,6 +10,102 @@ const log = '/guild-wars-battle-log.html';
 const fixture = join(__dirname, '../../data/war/effdbc91-0bed-48b6-9300-850c24c4e0d1.json');
 const sprite = createPortraitSprite(join(__dirname, '../..'));
 
+test('season views show only the viewed opponent guild wars from its side', async ({ page }) => {
+  await stubWarData(page);
+  const home = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
+  const opponent = '573e5403-99af-4a84-b8a7-10effa687a2b';
+  await page.route('**/rest/v1/guilds?**', async route => {
+    await new Promise(resolve => setTimeout(resolve, 300));
+    await route.fulfill({ json: [{ id: opponent, name: 'German Funsport' }] });
+  });
+  await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `window.supabaseData = {
+      getSiteData: async key => window.__testSiteData[key] || null,
+      listArchivedWars: async () => [
+        { key: '${archive}', label: '[TW] Praetorians of Terra (2026-11-06)', guilds: [{ guildId: '${home}' }, { guildId: '${opponent}' }] },
+        { key: '${otherArchive}', label: 'Unrelated war', guilds: [{ guildId: '${home}' }, { guildId: 'unrelated' }] }
+      ],
+      loadWarDataset: async ({ key }) => {
+        if (key !== '${archive}') throw new Error('Unrelated war requested');
+        return { data: await fetch('/war-fixture.json').then(response => response.json()) };
+      }
+    };`,
+  }));
+  await page.goto(`/guild-wars.html?guild=${opponent}&dataset=${otherArchive}`);
+  await expect(page.getByRole('heading', { name: 'German Funsport' })).toBeVisible();
+  await expect(page.getByText('No data yet', { exact: true })).toBeHidden();
+  await expect(page.locator('#war-opponent-select option')).toHaveCount(1);
+  await expect(page.locator('#war-opponent-select')).toContainText('Praetorians of Terra');
+  await expect(page.locator('#guild-token-projection-body tr').first()).toContainText('German Funsport');
+  await expect(page.locator('#leaderboard-body tr').first()).toContainText('Kleask');
+  await page.getByRole('button', { name: 'Defence', exact: true }).click();
+  await expect(page.locator('#leaderboard-body tr').first()).toContainText('Sovereign');
+  await page.getByRole('button', { name: 'Player summary', exact: true }).click();
+  const player = page.locator('#player-summary-attack-body tr').filter({ hasText: 'Kleask' });
+  await expect(player).toBeVisible();
+  await expect(player.locator('td').nth(1)).toHaveText('10');
+  await expect(page.locator('#player-summary-attack-body')).not.toContainText('Sovereign');
+});
+
+test('season views distinguish an empty guild from an archive catalog failure', async ({ page }) => {
+  const guild = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  let failArchives = false;
+  let releaseCatalog;
+  const catalogGate = new Promise(resolve => { releaseCatalog = resolve; });
+  await page.route('**/rest/v1/**', async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith('/guilds')) return route.fulfill({ json: [{ id: guild, name: 'Other Guild' }] });
+    if (url.pathname.endsWith('/war_archives')) await catalogGate;
+    if (url.pathname.endsWith('/war_archives') && failArchives) {
+      return route.fulfill({ status: 403, json: { message: 'Unavailable' } });
+    }
+    return route.fulfill({ json: [] });
+  });
+  try {
+    await page.goto(`/guild-wars.html?guild=${guild}`);
+    await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+    await expect(page.getByText('No data yet', { exact: true })).toBeHidden();
+    await expect(page.locator('.site-scroll')).toBeHidden();
+  } finally {
+    releaseCatalog();
+  }
+  await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
+  await expect(page.locator('.site-scroll')).toBeHidden();
+
+  failArchives = true;
+  await page.reload();
+  await expect(page.getByText('Could not load war archives. Reload to try again.')).toBeVisible();
+  await expect(page.getByText('No data yet', { exact: true })).toBeHidden();
+  await expect(page.locator('.site-scroll')).toBeHidden();
+});
+
+test('season opponent labels come from the Supabase catalog relative to the viewed guild', async ({ page }) => {
+  const guild = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  const home = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
+  await page.route('**/rest/v1/**', route => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith('/guilds')) return route.fulfill({ json: [{ id: guild, name: 'Other Guild' }] });
+    if (url.pathname.endsWith('/war_archives') && !url.searchParams.has('archive_key')) {
+      return route.fulfill({ json: [
+        { archive_key: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', wars: {
+          started_at: '2026-11-05T00:00:00Z', ended_at: '2026-11-06T00:00:00Z',
+          war_guilds: [{ side: 1, guild_id: guild, name: 'Other Guild' }, { side: 2, guild_id: home, name: 'Renamed Praetorians' }],
+        } },
+        { archive_key: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', wars: {
+          started_at: '2026-11-01T00:00:00Z', ended_at: '2026-11-02T00:00:00Z',
+          war_guilds: [{ side: 1, guild_id: home, name: 'Renamed Praetorians' }, { side: 2, guild_id: 'third', name: 'Unrelated' }],
+        } },
+      ] });
+    }
+    return route.fulfill({ json: [] });
+  });
+  await page.goto(`/guild-wars.html?guild=${guild}`);
+  await expect(page.locator('#war-opponent-select option')).toHaveCount(1);
+  await expect(page.locator('#war-opponent-select')).toHaveText('Renamed Praetorians (2026-11-06)');
+  await expect(page.getByText('No data yet', { exact: true })).toBeHidden();
+});
+
 async function stubWarData(page) {
   const { atlas } = await sprite;
   const siteData = Object.fromEntries(['portrait-map', 'image-manifest', 'unitid-missing-portrait-map']
@@ -21,7 +117,7 @@ async function stubWarData(page) {
     contentType: 'application/javascript',
     body: `window.supabaseData = {
       getSiteData: async key => window.__testSiteData[key] || null,
-      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war' }],
+      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war', guilds: [{ guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5' }] }],
       loadWarDataset: async () => ({ data: await fetch('/war-fixture.json').then(response => response.json()) })
     };`,
   }));
