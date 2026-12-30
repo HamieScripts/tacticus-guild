@@ -60,6 +60,12 @@
     if (client) return client;
     if (typeof supabase === 'undefined' || typeof SUPABASE_URL === 'undefined') return null;
     client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+        storageKey: 'public-guild-data'
+      },
       global: { fetch: fetchSupabase }
     });
     return client;

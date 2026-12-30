@@ -167,7 +167,7 @@ test('generated documents load and their local page links resolve', async ({ bro
     await expect(page.locator('link[href="src/mobile-responsive.css"]')).toHaveCount(0);
     await expect(page.locator('script[src*="tailwindcss"]')).toHaveCount(0);
     await expect(page.locator('script[src*="cdn.jsdelivr.net/npm/@supabase"]')).toHaveCount(0);
-    await expect(page.locator('script[src="src/vendor/supabase.min.js"]')).toHaveCount(url === '/index.html' ? 0 : 1);
+    await expect(page.locator('script[src="src/vendor/supabase.min.js"]')).toHaveCount(1);
     const links = await page.locator('a[href]').evaluateAll(anchors => anchors.map(anchor => anchor.href));
     for (const link of links) {
       const target = new URL(link);
