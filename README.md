@@ -10,6 +10,7 @@ A Guild Wars analytics and team composition dashboard for the game *Praetorians 
 |------|-------------|
 | `index.html` | Home overview with dataset selection |
 | `guild-wars.html` | Guild Wars overview — token usage, battle performance, score projections |
+| `guild-wars-battle-log.html` | Viewed Guild's recorded battles, with shareable filters |
 | `guild-raid.html` | Guild Raid season — boss encounters by tier, attacks, and per-player damage |
 | `guild-teams.html` | Team composition library and builder *(hidden from production menus)* |
 | `player-page.html` | Per-player average attack/defense scores with scatter plots *(hidden from production menus)* |
@@ -72,7 +73,12 @@ Switch between datasets via the `?dataset=<key>` URL parameter.
 Use the navigation's Viewed Guild picker to search recorded Guilds. The selection
 is shared in `?guild=<game-id>` and follows links between pages. Without it,
 the site defaults to Praetorians of Terra. Other Guilds are labelled as having
-partial data and their data pages currently show "No data yet".
+partial data. The Battle Log offers only wars involving the viewed Guild and
+defaults to its latest recorded season and war, with that Guild selected.
+Attacks and defences follow its point of view. Battle Log filters are captured
+in the URL for sharing, reload, and browser history; changing the viewed Guild
+clears the previous filters. A Guild without recorded battles sees "No data yet".
+Pages without records for the viewed Guild show "No data yet".
 The shared viewed Guild state is in `src/lib/viewed-guild.js`. War archives use
 game IDs; Praetorians raid records use the linked guild tag `XXPQS`.
 

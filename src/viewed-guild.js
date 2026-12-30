@@ -2,7 +2,7 @@
   const requested = new URLSearchParams(location.search).get('guild');
   const isHomePage = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
   const isWarSeasonsPage = /(?:^|\/)guild-wars\.html$/.test(location.pathname);
-  const supportsWarData = /(?:^|\/)(?:guild-teams|player-page|report-cards)\.html$/.test(location.pathname);
+  const supportsWarData = /(?:^|\/)(?:guild-wars-battle-log|guild-teams|player-page|report-cards)\.html$/.test(location.pathname);
   let resolveGuildReady;
   window.viewedGuildReady = new Promise(resolve => { resolveGuildReady = resolve; });
   if (requested && !isHomePage) document.documentElement.dataset.guildPending = '';

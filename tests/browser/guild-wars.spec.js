@@ -9,6 +9,7 @@ const otherArchive = 'history-2026-11-01-ffe10dce';
 const log = '/guild-wars-battle-log.html';
 const fixture = join(__dirname, '../../data/war/effdbc91-0bed-48b6-9300-850c24c4e0d1.json');
 const sprite = createPortraitSprite(join(__dirname, '../..'));
+const homeGuilds = [{ guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5', name: '[TW] Praetorians of Terra' }];
 
 test('season views show only the viewed opponent guild wars from its side', async ({ page }) => {
   await stubWarData(page);
@@ -112,12 +113,12 @@ async function stubWarData(page) {
     .map(key => [key, JSON.parse(readFileSync(join(__dirname, `../../data/static/${key}.json`), 'utf8'))]));
   siteData[`portrait-sprite:${atlas.imagePath}`] = atlas;
   await page.addInitScript(data => { window.__testSiteData = data; }, siteData);
-  await page.route('https://**', route => route.abort());
+  await page.route('https://**/*', route => route.abort());
   await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
     contentType: 'application/javascript',
     body: `window.supabaseData = {
       getSiteData: async key => window.__testSiteData[key] || null,
-      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war', guilds: [{ guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5' }] }],
+      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war', guilds: ${JSON.stringify(homeGuilds)} }],
       loadWarDataset: async () => ({ data: await fetch('/war-fixture.json').then(response => response.json()) })
     };`,
   }));
@@ -322,7 +323,7 @@ test('reports unavailable portrait data instead of falling back to JSON', async 
   await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
     contentType: 'application/javascript',
     body: `window.supabaseData = {
-      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war' }],
+      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war', guilds: ${JSON.stringify(homeGuilds)} }],
       getSiteData: async () => { throw new Error('Database unavailable'); }
     };`,
   }));
@@ -340,7 +341,7 @@ test('does not use sprite coordinates from a different image version', async ({ 
   await page.route('**/src/lib/supabase-data.js', route => route.fulfill({
     contentType: 'application/javascript',
     body: `window.supabaseData = {
-      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war' }],
+      listArchivedWars: async () => [{ key: '${archive}', label: 'Archived war', guilds: ${JSON.stringify(homeGuilds)} }],
       getSiteData: async key => key.startsWith('portrait-sprite:') ? null : window.__testSiteData[key],
       loadWarDataset: async () => ({ data: await fetch('/war-fixture.json').then(response => response.json()) })
     };`,
@@ -367,8 +368,8 @@ test('only fetches the linked archive until the war selection changes', async ({
     body: `window.supabaseData = {
       getSiteData: async key => window.__testSiteData[key] || null,
       listArchivedWars: async () => [
-        { key: '${archive}', label: 'Selected archive' },
-        { key: '${otherArchive}', label: 'Other archive' }
+        { key: '${archive}', label: 'Selected archive', guilds: ${JSON.stringify(homeGuilds)} },
+        { key: '${otherArchive}', label: 'Other archive', guilds: ${JSON.stringify(homeGuilds)} }
       ],
       loadWarDataset: async ({ key }) => ({ data: await fetch('/war-fixture/' + key).then(response => response.json()) })
     };`,
@@ -417,8 +418,8 @@ test('defaults to the most recent archived season and war and our guild', async 
     body: `window.supabaseData = {
       getSiteData: async key => window.__testSiteData[key] || null,
       listArchivedWars: async () => [
-        { key: '${otherArchive}', label: 'Older war' },
-        { key: '${archive}', label: 'Latest war' }
+        { key: '${otherArchive}', label: 'Older war', guilds: ${JSON.stringify(homeGuilds)} },
+        { key: '${archive}', label: 'Latest war', guilds: ${JSON.stringify(homeGuilds)} }
       ],
       loadWarDataset: async ({ key }) => ({ data: await fetch('/war-fixture.json?key=' + key).then(response => response.json()) })
     };`,
@@ -444,7 +445,7 @@ test('changing seasons selects and fetches only the latest war in that season', 
     contentType: 'application/javascript',
     body: `window.supabaseData = {
       getSiteData: async key => window.__testSiteData[key] || null,
-      listArchivedWars: async () => ${JSON.stringify([archive, earlierWar, season].map(key => ({ key, label: key })))},
+      listArchivedWars: async () => ${JSON.stringify([archive, earlierWar, season].map(key => ({ key, label: key, guilds: homeGuilds })))},
       loadWarDataset: async ({ key }) => ({ data: await fetch('/war-fixture.json?key=' + key).then(response => response.json()) })
     };`,
   }));
