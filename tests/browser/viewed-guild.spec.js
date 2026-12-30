@@ -13,6 +13,11 @@ async function stubGuilds(page) {
   });
 }
 
+async function openGuildPicker(page) {
+  await page.getByRole('button', { name: 'Open user menu' }).click();
+  await page.getByRole('button', { name: 'Switch guild' }).click();
+}
+
 test('production navigation exposes Guild Teams, Player Stats and Report Cards', async ({ page, baseURL }) => {
   await page.route('http://guild.example/**', route =>
     route.fetch({ url: `${baseURL}${new URL(route.request().url()).pathname}` })
@@ -34,12 +39,23 @@ test('production navigation exposes Guild Teams, Player Stats and Report Cards',
 test('searches and selects a recorded guild from navigation', async ({ page }) => {
   await stubGuilds(page);
   await page.goto('/index.html');
-  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await openGuildPicker(page);
   await page.getByRole('searchbox', { name: /search guilds/i }).fill('other');
   await page.getByRole('button', { name: /Other Guild.*partial/i }).click();
   await expect(page).toHaveURL(new RegExp(`guild=${other}`));
   await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
   await expect.poll(() => page.evaluate(() => ViewedGuild.getViewedGuild().id)).toBe(other);
+});
+
+test('selecting the current guild closes the picker without reloading', async ({ page }) => {
+  await stubGuilds(page);
+  await page.goto('/index.html');
+  await expect(page).toHaveURL(new RegExp(`guild=${praetorians}$`));
+  await page.evaluate(() => { window.guildPickerTestMarker = true; });
+  await openGuildPicker(page);
+  await page.getByRole('button', { name: /Praetorians of Terra.*Current guild/ }).click();
+  await expect(page.getByRole('dialog', { name: 'Switch guild' })).toBeHidden();
+  expect(await page.evaluate(() => window.guildPickerTestMarker)).toBe(true);
 });
 
 test('a default viewed Guild is included in shareable URLs without adding a history entry', async ({ page }) => {
@@ -57,7 +73,7 @@ test('a default viewed Guild is included in shareable URLs without adding a hist
 test('switching guilds preserves unrelated query parameters and clears guild-dependent filters', async ({ page }) => {
   await stubGuilds(page);
   await page.goto('/index.html?tab=time&campaign=season15&battleGuild=old&battleSeason=3');
-  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await openGuildPicker(page);
   await page.getByRole('button', { name: /Other Guild.*partial/i }).click();
 
   await expect(page).toHaveURL(/guild=aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/);
@@ -71,7 +87,7 @@ test('switching guilds preserves unrelated query parameters and clears guild-dep
 test('preserves the viewed guild in links and browser history with unrelated query parameters', async ({ page }) => {
   await stubGuilds(page);
   await page.goto('/guild-wars.html?tab=time');
-  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await openGuildPicker(page);
   await page.getByRole('button', { name: /Other Guild.*partial/i }).click();
   await expect(page).toHaveURL(new RegExp(`guild=${other}$`));
   await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
@@ -113,16 +129,15 @@ test('picker supports keyboard search and mobile navigation', async ({ page }) =
   await page.setViewportSize({ width: 375, height: 812 });
   await stubGuilds(page);
   await page.goto('/index.html');
-  await page.getByRole('button', { name: 'Toggle navigation' }).click();
-  await page.getByRole('button', { name: /viewed guild/i }).focus();
+  await page.getByRole('button', { name: 'Open user menu' }).focus();
   await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: 'Switch guild' }).click();
   const search = page.getByRole('searchbox', { name: /search guilds/i });
   await expect(search).toBeFocused();
   await search.fill('not recorded');
   await expect(page.getByText('No Guilds match your search.')).toBeVisible();
   await search.fill('other');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Enter');
+  await page.getByRole('button', { name: /Other Guild.*partial/i }).click();
   await expect(page).toHaveURL(new RegExp(`guild=${other}`));
 });
 
@@ -136,9 +151,25 @@ test('search includes guilds beyond the first database page', async ({ page }) =
     return route.fulfill({ json: rows });
   });
   await page.goto('/index.html');
-  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await openGuildPicker(page);
   await page.getByRole('searchbox', { name: /search guilds/i }).fill('zeta');
   await expect(page.getByRole('button', { name: /Zeta Guild.*partial/i })).toBeVisible();
+});
+
+test('picker reports a failed catalog and retries without leaving the dialog', async ({ page }) => {
+  let attempts = 0;
+  await page.route('**/rest/v1/**', route => {
+    if (!new URL(route.request().url()).pathname.endsWith('/guilds')) return route.fulfill({ json: [] });
+    attempts++;
+    return attempts === 1
+      ? route.fulfill({ status: 503, json: { message: 'Unavailable' } })
+      : route.fulfill({ json: [{ id: other, name: 'Other Guild' }] });
+  });
+  await page.goto('/index.html');
+  await openGuildPicker(page);
+  await expect(page.getByText('Guilds are unavailable. Please try again.')).toBeVisible();
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await expect(page.getByRole('button', { name: /Other Guild.*partial/i })).toBeVisible();
 });
 
 test('hides data until the requested guild is resolved and reports catalog errors', async ({ page }) => {

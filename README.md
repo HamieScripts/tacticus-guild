@@ -70,7 +70,7 @@ data/
 
 Switch between datasets via the `?dataset=<key>` URL parameter.
 
-Use the navigation's Viewed Guild picker to search recorded Guilds. The selection
+Use the avatar menu's Switch guild action to search recorded Guilds. The selection
 is shared in `?guild=<game-id>` and follows links between pages. Without it,
 the site opens on the User's Home Guild, or Praetorians of Terra. Other Guilds are labelled as having
 partial data. The Battle Log offers only wars involving the viewed Guild and
@@ -141,13 +141,14 @@ which returns the same shapes the JSON files provided. Team and portrait metadat
 also comes from Supabase. Portrait sprite lookups are keyed by the sprite image
 version so a site never uses coordinates for a different sprite.
 
-The shared navigation offers optional Google and Discord sign-in. Sessions
+The avatar menu offers optional Google and Discord sign-in. Sessions
 persist in the browser, and signing out does not affect public guild data.
 OAuth returns to the current page and query string, adding `?guild=` for the
 viewed Guild. Provider configuration and the live redirect checks are tracked
 in #17.
 
-A signed-in User can set or change one Home Guild below the Viewed Guild picker.
+A User can set or change one Home Guild from the avatar menu; guests are asked
+to sign in first, and the requested Home Guild is saved after sign-in succeeds.
 The viewed Guild comes from `?guild=`, then the Home Guild, then Praetorians of
 Terra, and viewing never changes the Home Guild. A document opened without
 `?guild=` reloads with the Home Guild in its URL; if the lookup fails or takes
@@ -158,8 +159,8 @@ to the Supabase project, then run `node scripts/db-verify.js` (it needs the
 service-role key, and creates and deletes two temporary Users) to check that
 Home Guilds are private and guild data is still public.
 
-A signed-in User can delete their User record and Home Guild from the User menu
-after confirmation. Before deploying, the project owner must apply the Home Guild
+A signed-in User can delete their User record and Home Guild from account
+settings after confirmation. Before deploying, the project owner must apply the Home Guild
 migration and `20261230000001_delete_my_account.sql` in order to the Supabase
 project. The deletion RPC runs in the database with elevated privileges, accepts
 no user ID, and is executable only by authenticated callers. No service-role

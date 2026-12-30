@@ -36,16 +36,19 @@ async function signIn(page) {
 }
 
 const indicator = page => page.locator('.home-guild-indicator');
-const viewedGuild = page => page.getByRole('button', { name: /^Viewed Guild:/ });
+const menu = page => page.getByRole('button', { name: 'Open user menu' });
+const save = page => page.getByRole('button', { name: 'Set current guild as Home Guild' });
 
 test('a User sets and changes their Home Guild, and the site opens on it', async ({ page }) => {
   await signIn(page);
   const saved = await stubSupabase(page);
 
   await page.goto(`/index.html?guild=${other}`);
-  await page.getByRole('button', { name: 'Set as Home Guild' }).click();
+  await menu(page).click();
+  await save(page).click();
+  await menu(page).click();
   await expect(indicator(page)).toHaveText('Home Guild: Other Guild');
-  await expect(page.getByRole('button', { name: /(Set as|Change) Home Guild/ })).toBeHidden();
+  await expect(save(page)).toHaveCount(0);
   expect(saved.guildId).toBe(other);
 
   await page.goto('/index.html?tab=time');
@@ -53,7 +56,9 @@ test('a User sets and changes their Home Guild, and the site opens on it', async
   await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
 
   await page.goto(`/index.html?guild=${third}`);
-  await page.getByRole('button', { name: 'Change Home Guild' }).click();
+  await menu(page).click();
+  await save(page).click();
+  await menu(page).click();
   await expect(indicator(page)).toHaveText('Home Guild: Third Guild');
   expect(saved.guildId).toBe(third);
 });
@@ -64,11 +69,28 @@ test('?guild= wins over the Home Guild, and viewing never changes it', async ({ 
 
   for (const id of [third, praetorians]) {
     await page.goto(`/index.html?guild=${id}`);
+    await menu(page).click();
     await expect(indicator(page)).toHaveText('Home Guild: Other Guild');
-    await expect(viewedGuild(page)).not.toContainText('Other Guild');
+    await expect(page.getByRole('heading', { name: names[id] === '[TW] Praetorians of Terra' ? 'Praetorians of Terra' : names[id] })).toBeVisible();
     expect(new URL(page.url()).searchParams.get('guild')).toBe(id);
   }
   expect(saved.guildId).toBe(other);
+});
+
+test('menu returns to the Home Guild and the picker identifies both guilds', async ({ page }) => {
+  await signIn(page);
+  await stubSupabase(page, { guildId: other });
+  await page.goto(`/index.html?guild=${third}`);
+  await menu(page).click();
+  await expect(page.getByRole('button', { name: 'Go to Home Guild' })).toBeVisible();
+  await page.getByRole('button', { name: 'Switch guild' }).click();
+  await expect(page.getByRole('button', { name: /Other Guild.*Home Guild/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Third Guild.*Current guild/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu(page)).toBeFocused();
+  await menu(page).click();
+  await page.getByRole('button', { name: 'Go to Home Guild' }).click();
+  await expect(page).toHaveURL(new RegExp(`guild=${other}$`));
 });
 
 test('every document opens on the Home Guild', async ({ page }) => {
@@ -86,7 +108,8 @@ test('a User without a Home Guild sees Praetorians of Terra', async ({ page }) =
   await signIn(page);
   await stubSupabase(page);
   await page.goto('/index.html');
-  await expect(page.getByRole('button', { name: 'Set as Home Guild' })).toBeVisible();
+  await menu(page).click();
+  await expect(save(page)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();
   expect(new URL(page.url()).searchParams.get('guild')).toBe(praetorians);
 });
@@ -95,12 +118,61 @@ test('a signed-out visitor is asked to sign in and returns to the same Guild', a
   await stubSupabase(page);
   await page.route('**/auth/v1/authorize**', route => route.fulfill({ body: 'Provider' }));
   await page.goto('/index.html');
-  await page.getByRole('button', { name: 'Set as Home Guild' }).click();
-  await expect(page.getByText('Sign in to set your Home Guild.')).toBeVisible();
+  await menu(page).click();
+  await save(page).click();
+  await expect(page.getByText('Sign in to save this guild as your Home Guild.')).toBeVisible();
   const request = page.waitForRequest('**/auth/v1/authorize**');
   await page.getByRole('button', { name: 'Continue with Google' }).click();
   const redirect = new URL(new URL((await request).url()).searchParams.get('redirect_to'));
   expect(redirect.searchParams.get('guild')).toBe(praetorians);
+});
+
+test('signing in to save a Home Guild completes the requested save once', async ({ page }) => {
+  const saved = await stubSupabase(page);
+  let saves = 0;
+  await page.route('**/rest/v1/home_guild**', route => {
+    if (route.request().method() === 'POST') {
+      saves++;
+      saved.guildId = route.request().postDataJSON().guild_id;
+      return route.fulfill({ status: 201, body: '' });
+    }
+    return route.fulfill({ json: saved.guildId
+      ? [{ guild_id: saved.guildId, guilds: { name: names[saved.guildId] } }] : [] });
+  });
+  await page.route('**/auth/v1/authorize**', route => route.fulfill({ body: 'Provider' }));
+  await page.route('**/auth/v1/user', route => route.fulfill({
+    json: { id: 'test-user', email: 'member@example.com', user_metadata: {}, app_metadata: {} }
+  }));
+  await page.goto(`/index.html?guild=${other}`);
+  await menu(page).click();
+  await save(page).click();
+  const request = page.waitForRequest('**/auth/v1/authorize**');
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  const redirect = new URL(new URL((await request).url()).searchParams.get('redirect_to'));
+  redirect.hash = 'access_token=callback-token&refresh_token=callback-refresh&expires_in=3600&token_type=bearer';
+  await page.goto(redirect.href);
+  await expect(page.getByText('Home Guild set to Other Guild.')).toBeVisible();
+  expect(saved.guildId).toBe(other);
+  expect(saves).toBe(1);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+  expect(saves).toBe(1);
+});
+
+test('cancelled sign-in does not save a Home Guild on a later sign-in', async ({ page }) => {
+  const saved = await stubSupabase(page);
+  await page.route('**/auth/v1/user', route => route.fulfill({
+    json: { id: 'test-user', email: 'member@example.com', user_metadata: {}, app_metadata: {} }
+  }));
+  await page.goto(`/index.html?guild=${other}`);
+  await page.evaluate(id => sessionStorage.setItem('tacticus-pending-home-guild', id), other);
+  await page.goto(`/index.html?guild=${other}&tab=time#error=access_denied`);
+  await expect(page.getByText('Sign-in was cancelled or failed. Please try again.')).toBeVisible();
+  await page.goto(`/index.html?guild=${other}#access_token=callback-token&refresh_token=callback-refresh&expires_in=3600&token_type=bearer`);
+  await menu(page).click();
+  await expect(page.getByText('member@example.com')).toBeVisible();
+  await expect(page.getByText('No Home Guild set')).toBeVisible();
+  expect(saved.guildId).toBeNull();
 });
 
 test('a stalled then failing Home Guild lookup leaves public pages usable', async ({ page }) => {
@@ -119,6 +191,7 @@ test('a stalled then failing Home Guild lookup leaves public pages usable', asyn
   } finally {
     release();
   }
+  await menu(page).click();
   await expect(indicator(page)).toHaveText('Home Guild could not be loaded.');
   await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();
   expect(new URL(page.url()).searchParams.get('guild')).toBe(praetorians);
@@ -154,7 +227,9 @@ test('a failed save is reported and keeps the previous Home Guild', async ({ pag
     ? route.fulfill({ status: 400, json: { message: 'Unavailable' } })
     : route.fallback());
   await page.goto(`/index.html?guild=${third}`);
-  await page.getByRole('button', { name: 'Change Home Guild' }).click();
+  await menu(page).click();
+  await save(page).click();
   await expect(page.getByText('Could not save your Home Guild. Please try again.')).toBeVisible();
+  await menu(page).click();
   await expect(indicator(page)).toHaveText('Home Guild: Other Guild');
 });

@@ -12,6 +12,16 @@ async function stubPublicData(page) {
   });
 }
 
+async function openMenu(page) {
+  await page.getByRole('button', { name: 'Open user menu' }).click();
+}
+
+async function openDeletion(page) {
+  await openMenu(page);
+  await page.getByRole('button', { name: 'Account settings' }).click();
+  await page.getByRole('button', { name: 'Delete User', exact: true }).click();
+}
+
 test('cancelling User deletion keeps the User signed in', async ({ page }) => {
   let deletes = 0;
   await stubPublicData(page);
@@ -27,10 +37,9 @@ test('cancelling User deletion keeps the User signed in', async ({ page }) => {
     }));
   }, { key: storageKey });
   await page.goto(`/index.html?guild=${guild}`);
-  await page.getByRole('button', { name: 'User' }).click();
-  page.once('dialog', dialog => dialog.dismiss());
-  await page.getByRole('button', { name: 'Delete User' }).click();
-  await expect(page.getByRole('button', { name: 'User', exact: true })).toBeVisible();
+  await openDeletion(page);
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(page.getByRole('button', { name: 'Open user menu' })).toBeVisible();
   expect(deletes).toBe(0);
   expect(await page.evaluate(key => localStorage.getItem(key), storageKey)).not.toBeNull();
 });
@@ -51,12 +60,10 @@ test('confirming User deletion calls the server and signs out', async ({ page })
     }));
   }, { key: storageKey });
   await page.goto(`/index.html?guild=${guild}`);
-  await page.getByRole('button', { name: 'User', exact: true }).click();
-  page.once('dialog', dialog => {
-    expect(dialog.message()).toBe('Delete this User and Home Guild? This cannot be undone.');
-    dialog.accept();
-  });
-  await page.getByRole('button', { name: 'Delete User' }).click();
+  await openDeletion(page);
+  await expect(page.getByText(/This cannot be undone/)).toBeVisible();
+  await page.getByRole('button', { name: 'Delete User permanently' }).click();
+  await openMenu(page);
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
   await expect(page.getByText('User and Home Guild deleted.')).toBeVisible();
   expect(authorization).toBe('Bearer test-access-token');
@@ -75,12 +82,10 @@ test('a failed User deletion leaves the User signed in and reports the error', a
     }));
   }, { key: storageKey });
   await page.goto(`/index.html?guild=${guild}`);
-  await page.getByRole('button', { name: 'User', exact: true }).click();
-  page.once('dialog', dialog => dialog.accept());
-  await page.getByRole('button', { name: 'Delete User' }).click();
+  await openDeletion(page);
+  await page.getByRole('button', { name: 'Delete User permanently' }).click();
   await expect(page.getByText('Could not delete the User. Please try again.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'User', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Delete User' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Delete User permanently' })).toBeEnabled();
 });
 
 test('a saved session appears in the User menu and can sign out', async ({ page }) => {
@@ -98,10 +103,11 @@ test('a saved session appears in the User menu and can sign out', async ({ page 
     }));
   }, { key: storageKey });
   await page.reload();
-  await page.getByRole('button', { name: 'User', exact: true }).click();
+  await openMenu(page);
   await expect(page.getByText('Guild Member')).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await expect(page.getByRole('button', { name: /sign in/i })).toBeVisible();
+  await openMenu(page);
+  await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
   await expect(page).toHaveURL(new RegExp(`guild=${guild}`));
   await expect.poll(() => page.evaluate(key => localStorage.getItem(key), storageKey)).toBeNull();
 });
@@ -113,7 +119,8 @@ test('a failed OAuth callback leaves public guild search usable and reports the 
   await expect(page.getByText(/sign-in.*failed/i)).toBeVisible();
   await expect(page).not.toHaveURL(/access_token=/);
   await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
-  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await openMenu(page);
+  await page.getByRole('button', { name: 'Switch guild' }).click();
   await page.getByRole('searchbox', { name: /search guilds/i }).fill('other');
   await expect(page.getByRole('button', { name: /Other Guild.*partial/i })).toBeVisible();
 });
@@ -124,12 +131,12 @@ test('a successful OAuth callback persists the session on the same Guild', async
     json: { id: 'test-user', email: 'member@example.com', user_metadata: { full_name: 'Guild Member' }, app_metadata: {} }
   }));
   await page.goto(`/index.html?guild=${guild}#access_token=callback-token&refresh_token=callback-refresh&expires_in=3600&token_type=bearer`);
-  await page.getByRole('button', { name: 'User' }).click();
+  await openMenu(page);
   await expect(page.getByText('Guild Member')).toBeVisible();
   expect(new URL(page.url()).searchParams.get('guild')).toBe(guild);
   expect(new URL(page.url()).hash).toBe('');
   await page.reload();
-  await page.getByRole('button', { name: 'User' }).click();
+  await openMenu(page);
   await expect(page.getByText('Guild Member')).toBeVisible();
 });
 
@@ -164,6 +171,7 @@ for (const provider of ['google', 'discord']) {
     await stubPublicData(page);
     await page.route('**/auth/v1/authorize**', route => route.fulfill({ body: 'Provider' }));
     await page.goto(`/guild-raid.html?season=113&guild=${guild}`);
+    await openMenu(page);
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     const request = page.waitForRequest('**/auth/v1/authorize**');
     await page.getByRole('button', { name: new RegExp(`continue with ${provider}`, 'i') }).click();
@@ -199,12 +207,12 @@ test('sign-in is available in shared navigation on every document including mobi
   await page.setViewportSize({ width: 375, height: 812 });
   for (const path of ['index.html', 'guild-wars.html', 'guild-wars-battle-log.html', 'guild-raid.html', 'guild-teams.html', 'player-page.html', 'report-cards.html']) {
     await page.goto(`/${path}`);
-    if (path !== 'report-cards.html') await page.getByRole('button', { name: 'Toggle navigation' }).click();
+    await openMenu(page);
     await page.getByRole('button', { name: 'Sign in', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Continue with Discord' })).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Open user menu' })).toBeVisible();
   }
 });
 

@@ -126,8 +126,9 @@ test('switching Guild clears obsolete battle filters and browser history restore
   await stubBattles(page);
   await page.goto(`${log}?battleWar=${unrelated}&battleSeason=${unrelated}&battleAttacker=home-player&battleAttackerUnits=missing-unit&battleZone=missing-zone`);
   await expect(page.locator('#battle-filter-summary')).toContainText('Showing');
-  await page.getByRole('button', { name: /Viewed Guild:/ }).click();
-  await page.getByRole('button', { name: /German Funsport.*partial/ }).click();
+  await page.getByRole('button', { name: 'Open user menu' }).click();
+  await page.getByRole('button', { name: 'Switch guild' }).click();
+  await page.getByRole('button', { name: /German Funsport.*partial/i }).click();
   await expect(page.locator('#battle-log-list article')).toHaveCount(1);
   await expect(page.locator('#battle-log-list article')).toBeVisible();
   await expect(page.locator('#battle-log-list article')).toContainText('Opponent Player');

@@ -79,16 +79,18 @@
     const DEFAULT_GUILD = { id: ViewedGuild.defaultGuild.id, name: ViewedGuild.defaultGuild.displayName };
     if (!activeGuildId) activeGuildId = DEFAULT_GUILD.id;
     const header = document.querySelector('.site-header');
-    const nav = document.querySelector('#primary-nav') || header;
-    const wrapper = document.createElement('div');
-    wrapper.className = 'guild-picker';
-    wrapper.innerHTML = '<button type="button" class="guild-picker-toggle" aria-expanded="false">Viewed Guild: Praetorians of Terra</button><div class="guild-picker-panel" hidden><label>Search Guilds<input type="search" aria-label="Search Guilds" autocomplete="off"></label><p class="guild-picker-message" role="status">Loading Guilds...</p><div class="guild-picker-results"></div></div>';
-    nav.append(wrapper);
-    const toggle = wrapper.querySelector('button');
-    const panel = wrapper.querySelector('.guild-picker-panel');
-    const search = wrapper.querySelector('input');
-    const message = wrapper.querySelector('.guild-picker-message');
-    const results = wrapper.querySelector('.guild-picker-results');
+    const dialog = document.createElement('dialog');
+    dialog.className = 'guild-picker app-dialog';
+    dialog.setAttribute('aria-labelledby', 'guild-picker-title');
+    dialog.innerHTML = '<div class="dialog-heading"><div><h2 id="guild-picker-title">Switch guild</h2><p>Choose a guild to view its data.</p></div><button type="button" class="dialog-close" aria-label="Close guild picker">&times;</button></div><label class="guild-search">Search guilds<input type="search" aria-label="Search Guilds" autocomplete="off" placeholder="Search by guild name"></label><p class="guild-picker-message" role="status">Loading guilds...</p><button type="button" class="guild-retry" hidden>Retry</button><div class="guild-picker-results"></div>';
+    document.body.append(dialog);
+    const search = dialog.querySelector('input');
+    const message = dialog.querySelector('.guild-picker-message');
+    const results = dialog.querySelector('.guild-picker-results');
+    const retry = dialog.querySelector('.guild-retry');
+    let guilds = [];
+    let homeGuildId = null;
+    let catalogReady = false;
     const heading = header.querySelector('h1');
     const originalTitle = document.title;
     const originalHeading = heading.textContent;
@@ -102,23 +104,23 @@
     loading.textContent = 'Loading Guild...';
     header.after(loading, notice);
 
-    toggle.addEventListener('click', () => {
-      panel.hidden = !panel.hidden;
-      toggle.setAttribute('aria-expanded', String(!panel.hidden));
-      if (!panel.hidden) search.focus();
-    });
-    wrapper.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !panel.hidden) {
-        panel.hidden = true;
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-      }
-    });
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => document.querySelector('.auth-toggle')?.focus());
+    window.guildPicker = {
+      open() {
+        dialog.showModal();
+        search.focus();
+      },
+      setHomeGuild(id) {
+        homeGuildId = id;
+        renderResults();
+      },
+      switchGuild
+    };
 
     function showGuild(guild, unavailable) {
       if (!unavailable) ViewedGuild.setViewedGuild(guild);
       const name = unavailable ? 'Guild unavailable' : guild.name;
-      toggle.textContent = `Viewed Guild: ${name}`;
       if (originalHeading === DEFAULT_GUILD.name) heading.textContent = name;
       else {
         heading.textContent = !unavailable && guild.id === DEFAULT_GUILD.id ? originalHeading : `${originalHeading} — ${name}`;
@@ -143,7 +145,22 @@
       delete document.documentElement.dataset.guildPending;
     };
 
-    function renderResults(guilds) {
+    function switchGuild(id) {
+      if (activeGuildId === id) {
+        if (dialog.open) dialog.close();
+        return;
+      }
+      const url = new URL(location.href);
+      for (const key of ['battleGuild', 'battleSeason', 'battleWar', 'battleZone',
+        'battleAttacker', 'battleDefender', 'battleAttackerUnits', 'battleDefenderUnits']) {
+        url.searchParams.delete(key);
+      }
+      url.searchParams.set('guild', id);
+      location.assign(url.href);
+    }
+
+    function renderResults() {
+      if (!catalogReady) return;
       const query = search.value.trim().toLocaleLowerCase();
       const matches = guilds.filter(guild => guild.name.toLocaleLowerCase().includes(query));
       results.replaceChildren();
@@ -151,21 +168,16 @@
       matches.forEach(guild => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = guild.id === DEFAULT_GUILD.id ? guild.name : `${guild.name} — partial data`;
-        button.addEventListener('click', () => {
-          if (requested === guild.id) {
-            panel.hidden = true;
-            toggle.setAttribute('aria-expanded', 'false');
-            return;
-          }
-          const url = new URL(location.href);
-          for (const key of ['battleGuild', 'battleSeason', 'battleWar', 'battleZone',
-            'battleAttacker', 'battleDefender', 'battleAttackerUnits', 'battleDefenderUnits']) {
-            url.searchParams.delete(key);
-          }
-          url.searchParams.set('guild', guild.id);
-          location.assign(url.href);
-        });
+        const name = document.createElement('span');
+        name.textContent = guild.id === DEFAULT_GUILD.id ? DEFAULT_GUILD.name : guild.name;
+        const detail = document.createElement('small');
+        detail.textContent = [
+          guild.id === activeGuildId ? 'Current guild' : '',
+          guild.id === homeGuildId ? 'Home Guild' : '',
+          guild.id !== DEFAULT_GUILD.id ? 'Partial data' : ''
+        ].filter(Boolean).join(' · ');
+        button.append(name, detail);
+        button.addEventListener('click', () => switchGuild(guild.id));
         results.append(button);
       });
     }
@@ -180,27 +192,39 @@
     });
 
     if (!requested || requested === DEFAULT_GUILD.id) showGuild(DEFAULT_GUILD, false);
-    listGuilds().then(guilds => {
-      if (!guilds.some(guild => guild.id === DEFAULT_GUILD.id)) guilds.unshift(DEFAULT_GUILD);
-      if (requested && requested !== DEFAULT_GUILD.id) {
-        const { guild, unavailable } = window.viewedGuildState.resolveViewedGuild(requested, guilds, DEFAULT_GUILD);
-        showGuild(guild, unavailable);
-      }
-      search.addEventListener('input', () => renderResults(guilds));
-      renderResults(guilds);
-    }).catch(() => {
-      message.textContent = 'Guilds are unavailable. Reload to try again.';
-      if (requested && requested !== DEFAULT_GUILD.id) {
-        notice.hidden = false;
-        notice.textContent = 'Guilds are unavailable. Reload to try again.';
-        document.documentElement.setAttribute('data-guild-empty', '');
-        delete document.documentElement.dataset.guildPending;
-        toggle.textContent = 'Viewed Guild: unavailable';
-        document.title = originalTitle.replace(DEFAULT_GUILD.name, 'Guild unavailable');
-        heading.textContent = 'Guild unavailable';
-        resolveGuildReady(false);
-      }
+    function loadGuilds() {
+      retry.hidden = true;
+      catalogReady = false;
+      message.textContent = 'Loading guilds...';
+      listGuilds().then(rows => {
+        guilds = rows;
+        catalogReady = true;
+        if (!guilds.some(guild => guild.id === DEFAULT_GUILD.id)) guilds.unshift(DEFAULT_GUILD);
+        if (requested && requested !== DEFAULT_GUILD.id) {
+          const { guild, unavailable } = window.viewedGuildState.resolveViewedGuild(requested, guilds, DEFAULT_GUILD);
+          showGuild(guild, unavailable);
+        }
+        renderResults();
+      }).catch(() => {
+        message.textContent = 'Guilds are unavailable. Please try again.';
+        retry.hidden = false;
+        if (requested && requested !== DEFAULT_GUILD.id) {
+          notice.hidden = false;
+          notice.textContent = 'Guilds are unavailable. Reload to try again.';
+          document.documentElement.setAttribute('data-guild-empty', '');
+          delete document.documentElement.dataset.guildPending;
+          document.title = originalTitle.replace(DEFAULT_GUILD.name, 'Guild unavailable');
+          heading.textContent = 'Guild unavailable';
+          resolveGuildReady(false);
+        }
+      });
+    }
+    search.addEventListener('input', renderResults);
+    retry.addEventListener('click', () => {
+      if (requested && requested !== DEFAULT_GUILD.id) location.reload();
+      else loadGuilds();
     });
+    loadGuilds();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);
