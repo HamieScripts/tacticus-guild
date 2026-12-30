@@ -1,6 +1,9 @@
 const warBattleScoring = typeof module !== 'undefined' && module.exports
   ? require('./lib/war-battle-scoring')
   : globalThis.WarBattleScoring;
+const warResponseSelection = typeof module !== 'undefined' && module.exports
+  ? require('./lib/war-response-selection')
+  : globalThis.WarResponseSelection;
 
 const PLAYER_PAGE_STATE = {
   wars: [],
@@ -24,31 +27,6 @@ function getKnownPlayerName(playerId) {
 function hasCurrentRaidDamage(playerId) {
   const currentSeason = PLAYER_PAGE_STATE.raidSeasons.at(-1);
   return Number(currentSeason?.totals.get(String(playerId || '')) || 0) > 0;
-}
-
-function pickPrimaryEventResponseData(data) {
-  const eventResults = Array.isArray(data?.eventResults) ? data.eventResults : [];
-  if (eventResults.length === 0) return null;
-
-  let selected = null;
-  let selectedScore = -1;
-
-  eventResults.forEach((eventResult) => {
-    const eventResponseData = eventResult?.eventResponseData;
-    if (!eventResponseData || typeof eventResponseData !== 'object') return;
-
-    const activityLogsLength = Array.isArray(eventResponseData.activityLogs) ? eventResponseData.activityLogs.length : 0;
-    const playerDataLength = Array.isArray(eventResponseData.playerData) ? eventResponseData.playerData.length : 0;
-    const guildDataLength = Array.isArray(eventResponseData.guildData) ? eventResponseData.guildData.length : 0;
-    const score = activityLogsLength * 1000000 + playerDataLength * 1000 + guildDataLength;
-
-    if (score > selectedScore) {
-      selected = eventResponseData;
-      selectedScore = score;
-    }
-  });
-
-  return selected || eventResults[0]?.eventResponseData || null;
 }
 
 function getLatestActivityTimestamp(eventResponseData) {
@@ -793,7 +771,7 @@ async function initializePlayerPage() {
   ]);
   const results = await Promise.all(datasets.map(async (dataset) => {
     const { data } = await window.supabaseData.loadWarDataset(dataset, { scoringOnly: true });
-    const eventResponseData = pickPrimaryEventResponseData(data);
+    const eventResponseData = warResponseSelection.selectPrimaryEventResponseData(data);
     if (!eventResponseData) throw new Error(`War archive ${dataset.label} has no data`);
     return buildWarPlayerStats(dataset, eventResponseData);
   }));

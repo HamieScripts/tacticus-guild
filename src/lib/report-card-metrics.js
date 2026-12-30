@@ -1,6 +1,8 @@
 (function registerReportCardMetrics(globalScope) {
   const warBattleScoring = globalScope.WarBattleScoring
     || (typeof module !== 'undefined' && module.exports ? require('./war-battle-scoring') : null);
+  const warResponseSelection = globalScope.WarResponseSelection
+    || (typeof module !== 'undefined' && module.exports ? require('./war-response-selection') : null);
 
   function percentileRank(value, population) {
     if (population.length <= 1) return 100;
@@ -80,17 +82,6 @@
     };
   }
 
-  function getEventResponseData(data) {
-    const results = Array.isArray(data?.eventResults) ? data.eventResults : [];
-    return results
-      .filter((result) => result?.eventResultType === 'SUCCESS')
-      .map((result) => result.eventResponseData)
-      .filter(Boolean)
-      .sort((left, right) => (
-        (right.activityLogs?.length || 0) - (left.activityLogs?.length || 0)
-      ))[0] || null;
-  }
-
   function getManifestWarRange(dataset) {
     const dateMatch = `${dataset?.key || ''} ${dataset?.label || ''}`.match(/\d{4}-\d{2}-\d{2}/);
     const fallback = dateMatch ? Date.parse(`${dateMatch[0]}T00:00:00Z`) : NaN;
@@ -135,7 +126,7 @@
   }
 
   function buildWarStats(data, label = 'War') {
-    const eventData = getEventResponseData(data);
+    const eventData = warResponseSelection.selectSuccessfulEventResponseData(data);
     const guilds = Array.isArray(eventData?.guildData) ? eventData.guildData : [];
     const guild = guilds.find((entry) => (
       String(entry?.guildTag || '').toUpperCase() === 'XXPQS'
