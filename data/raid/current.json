@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798539301,
+  "fetchedOn": 1798625686,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -7,8 +7,310 @@
     "guildTag": "XXPQS",
     "level": 36,
     "seasons": [
-      116
+      116,
+      117
     ]
   },
-  "entries": []
+  "entries": [
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 0,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss1TyranTervigonLeviathan",
+      "type": "TervigonLeviathan",
+      "rarity": "Common",
+      "damageDealt": 10723,
+      "damageType": "Bomb",
+      "remainingHp": 7277,
+      "maxHp": 18000,
+      "startedOn": 1798624810,
+      "completedOn": 1798624810,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 0,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss1TyranTervigonLeviathan",
+      "type": "TervigonLeviathan",
+      "rarity": "Common",
+      "damageDealt": 10641,
+      "damageType": "Bomb",
+      "remainingHp": 0,
+      "maxHp": 18000,
+      "startedOn": 1798624852,
+      "completedOn": 1798624852,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "b2f31187-2665-4d16-88d7-e07da14d30ae",
+      "tier": 0,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss1TyranHiveTyrantLeviathan",
+      "type": "HiveTyrantLeviathan",
+      "rarity": "Common",
+      "damageDealt": 8371,
+      "damageType": "Bomb",
+      "remainingHp": 18629,
+      "maxHp": 27000,
+      "startedOn": 1798624881,
+      "completedOn": 1798624881,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 0,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss1TyranHiveTyrantLeviathan",
+      "type": "HiveTyrantLeviathan",
+      "rarity": "Common",
+      "damageDealt": 10433,
+      "damageType": "Bomb",
+      "remainingHp": 8196,
+      "maxHp": 27000,
+      "startedOn": 1798624883,
+      "completedOn": 1798624883,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 0,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss1TyranHiveTyrantLeviathan",
+      "type": "HiveTyrantLeviathan",
+      "rarity": "Common",
+      "damageDealt": 9610,
+      "damageType": "Bomb",
+      "remainingHp": 0,
+      "maxHp": 27000,
+      "startedOn": 1798624889,
+      "completedOn": 1798624889,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "275a8663-7ad1-4ec7-86ef-f4c97182473d",
+      "tier": 0,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss3TyranTervigonGorgon",
+      "type": "TervigonGorgon",
+      "rarity": "Common",
+      "damageDealt": 36000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 36000,
+      "startedOn": 1798624937,
+      "completedOn": 1798624955,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 529510
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 702666
+        },
+        {
+          "unitId": "tauAunShi",
+          "power": 6698
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 151205
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 699323
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 156494
+      }
+    },
+    {
+      "userId": "b2f31187-2665-4d16-88d7-e07da14d30ae",
+      "tier": 0,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Common",
+      "damageDealt": 45000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 45000,
+      "startedOn": 1798624991,
+      "completedOn": 1798625061,
+      "heroDetails": [
+        {
+          "unitId": "adeptHospitaller",
+          "power": 203396
+        },
+        {
+          "unitId": "votanMemnyr",
+          "power": 218812
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 228828
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 426291
+        },
+        {
+          "unitId": "votanUthar",
+          "power": 323638
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 129
+      }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 1,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss2TyranHiveTyrantKronos",
+      "type": "HiveTyrantKronos",
+      "rarity": "Uncommon",
+      "damageDealt": 90000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 90000,
+      "startedOn": 1798625182,
+      "completedOn": 1798625212,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 820554
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 21196
+      }
+    },
+    {
+      "userId": "171e7d15-8cda-4251-aa07-d2c4cb12e6a0",
+      "tier": 1,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss1Boss1TyranTervigonLeviathan",
+      "type": "TervigonLeviathan",
+      "rarity": "Uncommon",
+      "damageDealt": 120000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 120000,
+      "startedOn": 1798625499,
+      "completedOn": 1798625518,
+      "heroDetails": [
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 369523
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 219801
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 205586
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 601876
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 188050
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 2080
+      }
+    },
+    {
+      "userId": "171e7d15-8cda-4251-aa07-d2c4cb12e6a0",
+      "tier": 1,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss2Boss3TyranHiveTyrantGorgon",
+      "type": "HiveTyrantGorgon",
+      "rarity": "Uncommon",
+      "damageDealt": 150000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 150000,
+      "startedOn": 1798625647,
+      "completedOn": 1798625668,
+      "heroDetails": [
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 369523
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 219801
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 205586
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 601876
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 188050
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 2080
+      }
+    }
+  ]
 }
