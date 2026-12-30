@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798629198,
+  "fetchedOn": 1798633178,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -537,6 +537,312 @@
       "maxHp": 450000,
       "startedOn": 1798629139,
       "completedOn": 1798629139,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 2,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Rare",
+      "damageDealt": 8469,
+      "damageType": "Bomb",
+      "remainingHp": 192790,
+      "maxHp": 450000,
+      "startedOn": 1798629247,
+      "completedOn": 1798629247,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 2,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Rare",
+      "damageDealt": 82314,
+      "damageType": "Battle",
+      "remainingHp": 110476,
+      "maxHp": 450000,
+      "startedOn": 1798629327,
+      "completedOn": 1798629518,
+      "heroDetails": [
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 175094
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 480661
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 475585
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 743036
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 849218
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 127322
+      }
+    },
+    {
+      "userId": "68c0082a-e17d-4396-a6c7-5583760799cf",
+      "tier": 2,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Rare",
+      "damageDealt": 110476,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 450000,
+      "startedOn": 1798629685,
+      "completedOn": 1798629910,
+      "heroDetails": [
+        {
+          "unitId": "spaceBlackmane",
+          "power": 227918
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 247187
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 495992
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 87771
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 154373
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 100412
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 2,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Rare",
+      "damageDealt": 10025,
+      "damageType": "Bomb",
+      "remainingHp": 514975,
+      "maxHp": 525000,
+      "startedOn": 1798629983,
+      "completedOn": 1798629983,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 2,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss8Boss1EldarAvatar",
+      "type": "AvatarOfKhaine",
+      "rarity": "Rare",
+      "damageDealt": 514975,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 525000,
+      "startedOn": 1798629988,
+      "completedOn": 1798630063,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 734271
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 961203
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 906661
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 889839
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 548075
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 3,
+      "set": 0,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss6Boss1TyranScreamerKiller",
+      "type": "ScreamerKiller",
+      "rarity": "Epic",
+      "damageDealt": 1200000,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 1200000,
+      "startedOn": 1798630108,
+      "completedOn": 1798630200,
+      "heroDetails": [
+        {
+          "unitId": "admecManipulus",
+          "power": 607459
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 683687
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 532273
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 870510
+        },
+        {
+          "unitId": "eldarLhykhis",
+          "power": 776769
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 173368
+      }
+    },
+    {
+      "userId": "4c0fc249-5935-4090-a6c2-e07341b833e5",
+      "tier": 3,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Epic",
+      "damageDealt": 706848,
+      "damageType": "Battle",
+      "remainingHp": 793152,
+      "maxHp": 1500000,
+      "startedOn": 1798630477,
+      "completedOn": 1798630683,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 674280
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 767447
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 781167
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 717338
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 424545
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 166322
+      }
+    },
+    {
+      "userId": "4c0fc249-5935-4090-a6c2-e07341b833e5",
+      "tier": 3,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Epic",
+      "damageDealt": 726371,
+      "damageType": "Battle",
+      "remainingHp": 66781,
+      "maxHp": 1500000,
+      "startedOn": 1798630702,
+      "completedOn": 1798630924,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 674280
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 767447
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 781167
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 717338
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 424545
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 166322
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 3,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Epic",
+      "damageDealt": 8271,
+      "damageType": "Bomb",
+      "remainingHp": 58510,
+      "maxHp": 1500000,
+      "startedOn": 1798631250,
+      "completedOn": 1798631250,
       "heroDetails": [],
       "machineOfWarDetails": null
     }
