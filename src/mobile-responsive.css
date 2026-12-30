@@ -2,6 +2,17 @@
   color-scheme: dark;
 }
 
+.guild-loading {
+  display: none;
+  margin: 1rem 0;
+  color: #cbd5e1;
+}
+
+[data-guild-pending] .guild-loading,
+[data-home-guild-pending] .guild-loading {
+  display: block;
+}
+
 [data-guild-pending] .site-scroll,
 [data-guild-empty] .site-scroll {
   display: none !important;

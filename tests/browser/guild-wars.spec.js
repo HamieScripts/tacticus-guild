@@ -293,12 +293,11 @@ test('compiled Tailwind styles HTML and JavaScript utilities without the Play CD
 
 test('Battle Log stays within its first-party compressed payload budget', async () => {
   const output = join(__dirname, '../../dist/site');
-  const files = [
-    log.slice(1), 'src/tailwind.css', 'src/numeric-font.js', 'src/navigation.js',
-    'src/viewed-guild.js', 'src/lib/viewed-guild-state.js', 'src/lib/viewed-guild.js',
-    'src/consts/tile-scores.js', 'src/consts/score-splitter.js', 'src/lib/supabase-config.js',
-    'src/lib/supabase-data.js', 'src/app.js', 'src/portrait-sprite-data.js',
-  ];
+  const html = readFileSync(join(output, log.slice(1)), 'utf8');
+  const files = [log.slice(1), ...new Set(
+    [...html.matchAll(/(?:src|href)="(src\/[^"]+\.(?:js|css))"/g)]
+      .map(match => match[1]).filter(file => file !== 'src/vendor/supabase.min.js')
+  )];
   const bytes = [...files.map(file => join(output, file)), fixture,
     ...['portrait-map', 'unitid-missing-portrait-map', 'image-manifest'].map(name => join(__dirname, `../../data/static/${name}.json`))]
     .reduce((total, file) => total + gzipSync(readFileSync(file)).length, 0)

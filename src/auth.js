@@ -86,7 +86,7 @@
           if (error) throw error;
           if (userId !== id) return;
           if (data) {
-            const isDefault = data.guild_id === ViewedGuild.defaultGuild.id;
+            const isDefault = ViewedGuild.isDefaultGuild(data.guild_id);
             homeGuild = { id: data.guild_id, name: isDefault ? ViewedGuild.defaultGuild.displayName : data.guilds.name };
           }
           homeStatus = 'ready';

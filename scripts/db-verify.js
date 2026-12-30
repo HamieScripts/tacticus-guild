@@ -1,35 +1,12 @@
 // One-off verification of the imported data against the new schema.
-const { randomUUID } = require('node:crypto');
 const { createClient } = require('@supabase/supabase-js');
 const { readEnvValue, createAdminClient } = require('./lib/supabase-admin');
 const { verifyAccountDeletion } = require('./lib/verify-account-deletion');
-
-function anonClient() {
-  return createClient(readEnvValue('SUPABASE_URL'), readEnvValue('SUPABASE_ANON_KEY'), {
-    auth: { autoRefreshToken: false, persistSession: false }
-  });
-}
+const { anonClient, createTestUser, signInTestUser } = require('./lib/verify-users');
 
 function check(label, passed) {
   console.log(`${label}: ${passed ? 'ok' : 'PROBLEM'}`);
   if (!passed) process.exitCode = 1;
-}
-
-async function createTestUser(admin) {
-  const email = `db-verify-${randomUUID()}@example.com`;
-  const { data, error } = await admin.auth.admin.createUser({ email, email_confirm: true });
-  if (error) throw new Error(`create test user: ${error.message}`);
-  return { id: data.user.id, email, client: anonClient() };
-}
-
-// A magic link token works even with email sign-in disabled for the public.
-async function signInTestUser(admin, user) {
-  const { data, error } = await admin.auth.admin.generateLink({ type: 'magiclink', email: user.email });
-  if (error) throw new Error(`generate test link: ${error.message}`);
-  const { error: verifyError } = await user.client.auth.verifyOtp({
-    token_hash: data.properties.hashed_token, type: 'email'
-  });
-  if (verifyError) throw new Error(`sign in test user: ${verifyError.message}`);
 }
 
 async function verifyPublicGuildData() {

@@ -155,7 +155,7 @@
     });
 
     return renderTable(['Season', 'Total dmg', '', 'Avg/token', 'Rank', 'Grade'], rows,
-      ViewedGuild.getViewedGuild().id === ViewedGuild.defaultGuild.id ? 'No raid data.' : 'No data yet', [1, 2, 3, 4, 5]);
+      ViewedGuild.isDefaultGuild() ? 'No raid data.' : 'No data yet', [1, 2, 3, 4, 5]);
   }
 
   function renderWarTable(card, wars) {
@@ -199,7 +199,7 @@
 
     count.textContent = `${visibleCards.length} of ${cards.length} players`;
     status.textContent = cards.length === 0
-      ? (ViewedGuild.getViewedGuild().id === ViewedGuild.defaultGuild.id
+      ? (ViewedGuild.isDefaultGuild()
         ? 'No player activity was found in the selected periods.' : 'No data yet')
       : (visibleCards.length === 0 ? 'No players match that search.' : '');
     container.innerHTML = visibleCards.map((card) => `
@@ -213,7 +213,7 @@
             <div class="flex flex-col items-center gap-1">
               <div class="flex h-14 w-14 items-center justify-center rounded-md border text-2xl font-black ${getGradeClasses(card.raidGrade)}" title="Average total damage across ${card.raidSeasonsPlayed} of ${card.raidSeasonCount} raid seasons">${escapeHtml(getGradeLabel(card.raidGrade, card.raidDataIncomplete))}</div>
               <span class="text-[10px] font-bold uppercase text-slate-400">Raid</span>
-              ${ViewedGuild.getViewedGuild().id === ViewedGuild.defaultGuild.id ? '' : '<span class="text-xs text-slate-400">No data yet</span>'}
+              ${ViewedGuild.isDefaultGuild() ? '' : '<span class="text-xs text-slate-400">No data yet</span>'}
             </div>
             <div class="flex flex-col items-center gap-1">
               <div class="flex h-14 w-14 items-center justify-center rounded-md border text-2xl font-black ${getGradeClasses(card.warGrade)}" title="Average rank ${Number.isFinite(card.averageWarRank) ? card.averageWarRank.toFixed(1) : '—'} across ${card.warWarsPlayed} of ${card.warCount} wars">${escapeHtml(getGradeLabel(card.warGrade, card.warDataIncomplete))}</div>
@@ -242,7 +242,7 @@
     const status = document.getElementById('report-status');
     try {
       const [raidData, warSeasons, playerDirectory] = await Promise.all([
-        ViewedGuild.getViewedGuild().id === ViewedGuild.defaultGuild.id ? loadRaidSeasons() : [],
+        ViewedGuild.isDefaultGuild() ? loadRaidSeasons() : [],
         loadWars(),
         window.supabaseData.getPlayers({ skipPreflight: true })
       ]);

@@ -55,7 +55,7 @@ function getGuildTeamIndexes(eventResponseData) {
   const selectedGuild = guildData.find((guild) => (
     viewedGuild.guildIdForWarGuild(guild) === viewedGuild.getViewedGuild().id
   ));
-  const fallbackGuild = viewedGuild.getViewedGuild().id === viewedGuild.defaultGuild.id
+  const fallbackGuild = viewedGuild.isDefaultGuild()
     && guildData.every(guild => !guild?.guildId && !guild?.guildTag)
     ? guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex))) : null;
 
@@ -421,7 +421,7 @@ function renderRaidChart() {
   if (!selectedPlayerId || seasons.length === 0) {
     svg.innerHTML = '';
     renderPlayerChartLegend([]);
-    setSummaryText(viewedGuild.getViewedGuild().id === viewedGuild.defaultGuild.id
+    setSummaryText(viewedGuild.isDefaultGuild()
       ? 'No guild raid history is available.' : 'No data yet');
     return;
   }
@@ -544,7 +544,7 @@ function renderChart() {
   if (!selectedPlayerId) {
     svg.innerHTML = '';
     renderPlayerChartLegend([]);
-    setSummaryText(viewedGuild.getViewedGuild().id === viewedGuild.defaultGuild.id
+    setSummaryText(viewedGuild.isDefaultGuild()
       ? 'No player data available.' : 'No data yet');
     return;
   }
@@ -775,7 +775,7 @@ async function initializePlayerPage() {
 
   const [datasets, raidSeasons, playerDirectory] = await Promise.all([
     loadDatasetManifest(),
-    viewedGuild.getViewedGuild().id === viewedGuild.defaultGuild.id ? loadRaidPlayerStats() : [],
+    viewedGuild.isDefaultGuild() ? loadRaidPlayerStats() : [],
     window.supabaseData.getPlayers({ skipPreflight: true })
   ]);
   const results = await Promise.all(datasets.map(async (dataset) => {

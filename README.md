@@ -12,9 +12,9 @@ A Guild Wars analytics and team composition dashboard for the game *Praetorians 
 | `guild-wars.html` | Guild Wars overview — token usage, battle performance, score projections |
 | `guild-wars-battle-log.html` | Viewed Guild's recorded battles, with shareable filters |
 | `guild-raid.html` | Guild Raid season — boss encounters by tier, attacks, and per-player damage |
-| `guild-teams.html` | Team composition library and builder *(hidden from production menus)* |
-| `player-page.html` | Per-player average attack/defense scores with scatter plots *(hidden from production menus)* |
-| `report-cards.html` | Recent raid and war performance cards *(direct URL only; hidden from menus)* |
+| `guild-teams.html` | Team composition library and builder |
+| `player-page.html` | Per-player average attack/defense scores with scatter plots |
+| `report-cards.html` | Recent raid and war performance cards |
 
 ## Skill Ratings
 

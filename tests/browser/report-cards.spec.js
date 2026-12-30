@@ -5,7 +5,7 @@ const productionOrigin = 'https://hamiescripts.github.io';
 const sitePath = join(__dirname, '../../dist/site');
 const reportCardsUrl = `${productionOrigin}/tacticus-guild/report-cards.html`;
 
-test('report cards are directly reachable in production but hidden from menus', async ({ page }) => {
+test('report cards are reachable from the production home page', async ({ page }) => {
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
     const sitePrefix = '/tacticus-guild/';
@@ -20,9 +20,7 @@ test('report cards are directly reachable in production but hidden from menus', 
   });
 
   await page.goto(`${productionOrigin}/tacticus-guild/index.html`);
-  await expect(page.locator('a[href="report-cards.html"]')).toBeHidden();
-
-  await page.goto(reportCardsUrl);
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Report Cards' }).click();
   await expect(page).toHaveURL(reportCardsUrl);
   await expect(page.getByRole('heading', { name: 'Player Report Cards' })).toBeVisible();
 });
