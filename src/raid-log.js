@@ -264,6 +264,7 @@ async function loadSeasonEntries(seasonMeta) {
   entries.forEach((entry) => {
     entry.__season = season;
     entry.__guild = String(raid.guild?.name || 'Unknown guild');
+    entry.__guildId = ViewedGuild.guildIdForRaidTag(raid.guild?.guildTag);
     entry.__time = Number(entry.completedOn || entry.startedOn) || 0;
   });
   return entries;
@@ -983,7 +984,7 @@ async function initRaidLogPage() {
   renderRaidLog();
   await ensureSeasonsLoaded();
   if (raidLogState.filters.guilds.length === 0) {
-    const defaultGuild = [...raidLogState.optionPools.guilds].find((guild) => guild.toLowerCase().includes('praetorians'))
+    const defaultGuild = raidLogState.entries.find(entry => entry.__guildId === ViewedGuild.getViewedGuild().id)?.__guild
       || [...raidLogState.optionPools.guilds][0];
     if (defaultGuild) {
       raidLogState.filters.guilds = [defaultGuild];

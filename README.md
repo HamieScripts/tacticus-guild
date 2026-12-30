@@ -69,6 +69,10 @@ data/
 
 Switch between datasets via the `?dataset=<key>` URL parameter.
 
+The viewed Guild is currently Praetorians of Terra, resolved in
+`src/lib/viewed-guild.js`. War archives use its game ID; raid records use the
+linked guild tag `XXPQS`. War catalog entries include both Guilds' game IDs.
+
 ## Scripts
 
 ```bash
