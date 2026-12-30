@@ -42,6 +42,18 @@ test('searches and selects a recorded guild from navigation', async ({ page }) =
   await expect.poll(() => page.evaluate(() => ViewedGuild.getViewedGuild().id)).toBe(other);
 });
 
+test('a default viewed Guild is included in shareable URLs without adding a history entry', async ({ page }) => {
+  await stubGuilds(page);
+  await page.goto('/guild-raid.html?season=prior');
+  await expect(page).toHaveURL(new RegExp(`season=prior&guild=${praetorians}$`));
+  await page.goto('/index.html?tab=time');
+  await expect(page).toHaveURL(new RegExp(`tab=time&guild=${praetorians}$`));
+  await expect(page.locator('#primary-nav').getByRole('link', { name: 'Guild Raid', exact: true }))
+    .toHaveAttribute('href', `/guild-raid.html?guild=${praetorians}`);
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`guild-raid.html\\?season=prior&guild=${praetorians}$`));
+});
+
 test('switching guilds preserves unrelated query parameters and clears guild-dependent filters', async ({ page }) => {
   await stubGuilds(page);
   await page.goto('/index.html?tab=time&campaign=season15&battleGuild=old&battleSeason=3');
@@ -70,7 +82,7 @@ test('preserves the viewed guild in links and browser history with unrelated que
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(`guild-wars.html\\?tab=time&guild=${other}`));
   await page.goBack();
-  await expect(page).toHaveURL(/guild-wars.html\?tab=time$/);
+  await expect(page).toHaveURL(new RegExp(`guild-wars.html\\?tab=time&guild=${praetorians}$`));
   await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();
   await page.goForward();
   await expect(page.getByText('No data yet', { exact: true })).toBeVisible();

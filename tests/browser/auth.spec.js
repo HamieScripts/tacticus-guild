@@ -12,7 +12,7 @@ async function stubPublicData(page) {
   });
 }
 
-test('cancelling account deletion keeps the user signed in', async ({ page }) => {
+test('cancelling User deletion keeps the User signed in', async ({ page }) => {
   let deletes = 0;
   await stubPublicData(page);
   await page.route('**/rest/v1/rpc/delete_my_account', route => {
@@ -27,15 +27,15 @@ test('cancelling account deletion keeps the user signed in', async ({ page }) =>
     }));
   }, { key: storageKey });
   await page.goto(`/index.html?guild=${guild}`);
-  await page.getByRole('button', { name: 'Account' }).click();
+  await page.getByRole('button', { name: 'User' }).click();
   page.once('dialog', dialog => dialog.dismiss());
-  await page.getByRole('button', { name: 'Delete account' }).click();
-  await expect(page.getByRole('button', { name: 'Account', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Delete User' }).click();
+  await expect(page.getByRole('button', { name: 'User', exact: true })).toBeVisible();
   expect(deletes).toBe(0);
   expect(await page.evaluate(key => localStorage.getItem(key), storageKey)).not.toBeNull();
 });
 
-test('confirming account deletion calls the server and signs the user out', async ({ page }) => {
+test('confirming User deletion calls the server and signs out', async ({ page }) => {
   await stubPublicData(page);
   await page.route('**/auth/v1/logout**', route => route.fulfill({ status: 404, json: { msg: 'User not found' } }));
   let authorization;
@@ -51,16 +51,20 @@ test('confirming account deletion calls the server and signs the user out', asyn
     }));
   }, { key: storageKey });
   await page.goto(`/index.html?guild=${guild}`);
-  await page.getByRole('button', { name: 'Account', exact: true }).click();
-  page.once('dialog', dialog => dialog.accept());
-  await page.getByRole('button', { name: 'Delete account' }).click();
+  await page.getByRole('button', { name: 'User', exact: true }).click();
+  page.once('dialog', dialog => {
+    expect(dialog.message()).toBe('Delete this User and Home Guild? This cannot be undone.');
+    dialog.accept();
+  });
+  await page.getByRole('button', { name: 'Delete User' }).click();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toBeVisible();
+  await expect(page.getByText('User and Home Guild deleted.')).toBeVisible();
   expect(authorization).toBe('Bearer test-access-token');
   await expect.poll(() => page.evaluate(key => localStorage.getItem(key), storageKey)).toBeNull();
   await expect(page).toHaveURL(new RegExp(`guild=${guild}`));
 });
 
-test('a failed account deletion leaves the user signed in and reports the error', async ({ page }) => {
+test('a failed User deletion leaves the User signed in and reports the error', async ({ page }) => {
   await stubPublicData(page);
   await page.route('**/rest/v1/rpc/delete_my_account', route => route.fulfill({ status: 500, json: { message: 'Unavailable' } }));
   await page.addInitScript(({ key }) => {
@@ -71,15 +75,15 @@ test('a failed account deletion leaves the user signed in and reports the error'
     }));
   }, { key: storageKey });
   await page.goto(`/index.html?guild=${guild}`);
-  await page.getByRole('button', { name: 'Account', exact: true }).click();
+  await page.getByRole('button', { name: 'User', exact: true }).click();
   page.once('dialog', dialog => dialog.accept());
-  await page.getByRole('button', { name: 'Delete account' }).click();
-  await expect(page.getByText('Could not delete your account. Please try again.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Account', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Delete account' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Delete User' }).click();
+  await expect(page.getByText('Could not delete the User. Please try again.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'User', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Delete User' })).toBeEnabled();
 });
 
-test('a saved session appears in the account menu and can sign out', async ({ page }) => {
+test('a saved session appears in the User menu and can sign out', async ({ page }) => {
   await stubPublicData(page);
   await page.route('**/auth/v1/logout**', route => route.fulfill({ status: 204 }));
   await page.goto(`/index.html?guild=${guild}`);
@@ -94,7 +98,7 @@ test('a saved session appears in the account menu and can sign out', async ({ pa
     }));
   }, { key: storageKey });
   await page.reload();
-  await page.getByRole('button', { name: /account/i }).click();
+  await page.getByRole('button', { name: 'User', exact: true }).click();
   await expect(page.getByText('Guild Member')).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page.getByRole('button', { name: /sign in/i })).toBeVisible();
@@ -120,12 +124,12 @@ test('a successful OAuth callback persists the session on the same Guild', async
     json: { id: 'test-user', email: 'member@example.com', user_metadata: { full_name: 'Guild Member' }, app_metadata: {} }
   }));
   await page.goto(`/index.html?guild=${guild}#access_token=callback-token&refresh_token=callback-refresh&expires_in=3600&token_type=bearer`);
-  await page.getByRole('button', { name: 'Account' }).click();
+  await page.getByRole('button', { name: 'User' }).click();
   await expect(page.getByText('Guild Member')).toBeVisible();
   expect(new URL(page.url()).searchParams.get('guild')).toBe(guild);
   expect(new URL(page.url()).hash).toBe('');
   await page.reload();
-  await page.getByRole('button', { name: 'Account' }).click();
+  await page.getByRole('button', { name: 'User' }).click();
   await expect(page.getByText('Guild Member')).toBeVisible();
 });
 

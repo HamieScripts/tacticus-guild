@@ -3321,11 +3321,11 @@ async function loadAllWarsBattleLogData() {
       const params = new URLSearchParams(window.location.search);
       if (!params.has(BATTLE_LOG_QUERY_KEYS.guild)
         && !(params.has(BATTLE_LOG_QUERY_KEYS.war) && !params.get(BATTLE_LOG_QUERY_KEYS.war))) {
-        battleLogFilters.guild = getViewedGuildName(Object.values(DATASETS)[0]);
+        battleLogFilters.guild = viewedGuild.getViewedGuild().id;
       }
       if (!archiveCatalogError && !Object.values(BATTLE_LOG_QUERY_KEYS).some(key => params.has(key))) {
         const latestWar = seasonGroups[0]?.entries[0]?.[0];
-        battleLogFilters.guild = getViewedGuildName(DATASETS[latestWar]);
+        battleLogFilters.guild = viewedGuild.getViewedGuild().id;
         battleLogFilters.season = latestWar || '';
         battleLogFilters.war = latestWar || '';
         requestedWar = battleLogRequestedWar = battleLogFilters.war;
@@ -3381,6 +3381,8 @@ async function loadAllWarsBattleLogData() {
                 seasonKey,
                 seasonLabel,
                 battleRole: 'defense',
+                attackerGuildId: opponentSnapshot?.guildId || null,
+                defenderGuildId: targetSnapshot.guildId || null,
                 attackerGuildName: defenderGuildName,
                 defenderGuildName: attackerGuildName
               }))
@@ -3393,6 +3395,8 @@ async function loadAllWarsBattleLogData() {
               seasonKey,
               seasonLabel,
               battleRole: 'attack',
+              attackerGuildId: targetSnapshot.guildId || null,
+              defenderGuildId: opponentSnapshot?.guildId || null,
               attackerGuildName,
               defenderGuildName
             }))
@@ -3443,8 +3447,7 @@ async function loadAllWarsBattleLogData() {
       battleLogFilters.war = currentSeason.entries[0][0];
     }
     if (!standalone && !battleLogFilters.guild) {
-      const guildName = allGuildSnapshots[0]?.name;
-      if (guildName) battleLogFilters.guild = guildName;
+      battleLogFilters.guild = viewedGuild.getViewedGuild().id;
     }
     syncBattleLogFiltersToUrl({ replace: true });
 
@@ -3649,14 +3652,16 @@ function updateBattleLogScopeFilterOptions(snapshot) {
   if (!guildSelect || !seasonSelect || !warSelect) return;
 
   const battles = Array.isArray(snapshot?.battles) ? snapshot.battles : [];
-  const guilds = new Set();
+  const guilds = new Map();
   const seasons = new Map();
   const wars = new Map();
 
   battles.forEach((battle) => {
-    [battle.attackerGuildName, battle.defenderGuildName].forEach((name) => {
-      if (name) guilds.add(String(name));
-    });
+    [[battle.attackerGuildId, battle.attackerGuildName], [battle.defenderGuildId, battle.defenderGuildName]]
+      .forEach(([id, name]) => {
+        const key = String(id || name);
+        if (name && !guilds.has(key)) guilds.set(key, String(name));
+      });
     if (battle.seasonKey) seasons.set(String(battle.seasonKey), String(battle.seasonLabel || battle.seasonKey));
     if (battle.datasetKey && (!battleLogFilters.season || battle.seasonKey === battleLogFilters.season)) {
       wars.set(String(battle.datasetKey), String(battle.datasetLabel || battle.datasetKey));
@@ -3664,7 +3669,8 @@ function updateBattleLogScopeFilterOptions(snapshot) {
   });
 
   if (document.body.dataset.page === 'battle-log') {
-    guilds.add(getViewedGuildName(DATASETS[battleLogFilters.war]));
+    const viewed = viewedGuild.getViewedGuild();
+    guilds.set(viewed.id, getViewedGuildName(DATASETS[battleLogFilters.war]));
     for (const season of seasonGroups) {
       const seasonKey = season.entries[0][0];
       seasons.set(seasonKey, season.label);
@@ -3674,13 +3680,17 @@ function updateBattleLogScopeFilterOptions(snapshot) {
     }
   }
 
-  battleLogFilterOptions.guild = Array.from(guilds).sort((a, b) => a.localeCompare(b));
+  battleLogFilterOptions.guild = Array.from(guilds.entries()).sort((a, b) => a[1].localeCompare(b[1]));
+  if (battleLogFilters.guild && !guilds.has(battleLogFilters.guild)) {
+    const legacy = battleLogFilterOptions.guild.find(([, name]) => name === battleLogFilters.guild);
+    if (legacy) battleLogFilters.guild = legacy[0];
+  }
   battleLogFilterOptions.season = Array.from(seasons.entries()).sort((a, b) => b[1].localeCompare(a[1]));
   battleLogFilterOptions.war = Array.from(wars.entries()).sort((a, b) => b[1].localeCompare(a[1]));
 
   guildSelect.innerHTML = '<option value="">All guilds</option>';
-  battleLogFilterOptions.guild.forEach((guild) => {
-    guildSelect.innerHTML += `<option value="${escapeHtml(guild)}">${escapeHtml(guild)}</option>`;
+  battleLogFilterOptions.guild.forEach(([id, name]) => {
+    guildSelect.innerHTML += `<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`;
   });
   seasonSelect.innerHTML = '<option value="">All seasons</option>';
   battleLogFilterOptions.season.forEach(([key, label]) => {
@@ -4073,8 +4083,8 @@ function renderBattleLog(snapshot) {
       const outcome = getBattleOutcome(battle);
 
       if (battleLogFilters.guild) {
-        const matchesGuild = battle.attackerGuildName === battleLogFilters.guild
-          || battle.defenderGuildName === battleLogFilters.guild;
+        const matchesGuild = battle.attackerGuildId === battleLogFilters.guild
+          || battle.defenderGuildId === battleLogFilters.guild;
         if (!matchesGuild) return false;
       }
 

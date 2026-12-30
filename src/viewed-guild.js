@@ -1,5 +1,6 @@
 (function () {
   const requested = new URLSearchParams(location.search).get('guild');
+  let activeGuildId = requested;
   const isHomePage = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
   const isWarSeasonsPage = /(?:^|\/)guild-wars\.html$/.test(location.pathname);
   const supportsWarData = /(?:^|\/)(?:guild-wars-battle-log|guild-teams|player-page|report-cards)\.html$/.test(location.pathname);
@@ -10,13 +11,22 @@
   // Without ?guild= a signed-in User's Home Guild applies, so hold back the default until auth.js reports it.
   let mayOpenHomeGuild = !requested;
   const arrivalSearch = location.search;
+  let fallbackGuildId = null;
   let homeGuildTimeout;
-  window.settleHomeGuild = homeGuildId => {
+  window.settleHomeGuild = (homeGuildId, { timedOut = false } = {}) => {
     clearTimeout(homeGuildTimeout);
-    const open = mayOpenHomeGuild && !new URLSearchParams(location.search).has('guild')
+    const currentGuild = new URLSearchParams(location.search).get('guild');
+    const open = mayOpenHomeGuild && (!currentGuild || currentGuild === fallbackGuildId)
       && homeGuildId && homeGuildId !== ViewedGuild.defaultGuild.id;
     if (!open) {
       delete document.documentElement.dataset.homeGuildPending;
+      if (mayOpenHomeGuild && !currentGuild) {
+        const url = new URL(location.href);
+        url.searchParams.set('guild', homeGuildId || ViewedGuild.defaultGuild.id);
+        history.replaceState(history.state, '', url.href);
+        if (timedOut) fallbackGuildId = ViewedGuild.defaultGuild.id;
+        localLinks(document);
+      }
       return;
     }
     mayOpenHomeGuild = false;
@@ -34,7 +44,7 @@
     } catch {
       // Without storage there is no saved session to wait for.
     }
-    homeGuildTimeout = setTimeout(() => window.settleHomeGuild(null), 3000);
+    homeGuildTimeout = setTimeout(() => window.settleHomeGuild(null, { timedOut: true }), 3000);
   }
 
   async function listGuilds() {
@@ -67,6 +77,7 @@
 
   function initialize() {
     const DEFAULT_GUILD = { id: ViewedGuild.defaultGuild.id, name: ViewedGuild.defaultGuild.displayName };
+    if (!activeGuildId) activeGuildId = DEFAULT_GUILD.id;
     const header = document.querySelector('.site-header');
     const nav = document.querySelector('#primary-nav') || header;
     const wrapper = document.createElement('div');
@@ -165,7 +176,7 @@
       else record.addedNodes.forEach(node => { if (node.nodeType === 1) localLinks(node); });
     })).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
     window.addEventListener('popstate', () => {
-      if (new URLSearchParams(location.search).get('guild') !== requested) location.reload();
+      if (new URLSearchParams(location.search).get('guild') !== activeGuildId) location.reload();
     });
 
     if (!requested || requested === DEFAULT_GUILD.id) showGuild(DEFAULT_GUILD, false);

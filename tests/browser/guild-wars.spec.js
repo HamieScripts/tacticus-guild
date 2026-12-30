@@ -399,7 +399,8 @@ test('only fetches the linked archive until the war selection changes', async ({
   expect(requests).toEqual([archive, otherArchive, archive]);
 
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  await expect(page).toHaveURL(/\?battleWar=$/);
+  await expect(page).toHaveURL(/battleWar=$/);
+  await expect.poll(() => page.evaluate(() => new URLSearchParams(location.search).get('guild'))).toBe('16551a8e-b3b6-4093-a046-fc1e2c7cdfd5');
   await expect(status).toContainText('Showing');
   expect(requests.slice(3).sort()).toEqual([otherArchive, archive]);
 
@@ -431,7 +432,7 @@ test('defaults to the most recent archived season and war and our guild', async 
   await expect(page.locator('#battle-filter-summary')).toContainText('Showing');
   await expect(page.locator('#battle-filter-season')).toHaveValue(archive);
   await expect(page.locator('#battle-filter-war')).toHaveValue(archive);
-  await expect(page.locator('#battle-filter-guild')).toHaveValue('[TW] Praetorians of Terra');
+  await expect(page.locator('#battle-filter-guild')).toHaveValue('16551a8e-b3b6-4093-a046-fc1e2c7cdfd5');
   expect(requests).toEqual([archive]);
 });
 

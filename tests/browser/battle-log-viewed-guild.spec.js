@@ -27,11 +27,18 @@ async function stubBattles(page) {
     });
     if (table === 'war_archives') {
       if (url.searchParams.has('archive_key')) {
-        requests.push(url.searchParams.get('archive_key'));
+        const archiveKey = url.searchParams.get('archive_key');
+        requests.push(archiveKey);
+        const archiveGuilds = archiveKey === 'eq.33333333'
+          ? [
+            { side: 1, guild_id: praetorians, name: '[TW] Praetorians of Terra' },
+            { side: 2, guild_id: opponent, name: 'Old German Funsport' },
+          ]
+          : warGuilds;
         return route.fulfill({ json: {
-          event_id: 'event', war_id: 'war',
+          event_id: 'event', war_id: `war-${archiveKey}`,
           wars: {
-            war_guilds: warGuilds,
+            war_guilds: archiveGuilds,
             war_participants: [
               { player_id: 'home-player', display_name: 'Home Player' },
               { player_id: 'opponent-player', display_name: 'Opponent Player' },
@@ -43,20 +50,32 @@ async function stubBattles(page) {
         { archive_key: '11111111', wars: {
           started_at: '2026-11-05', ended_at: '2026-11-06', war_guilds: warGuilds,
         } },
+        { archive_key: '33333333', wars: {
+          started_at: '2026-11-01', ended_at: '2026-11-02',
+          war_guilds: [
+            { side: 1, guild_id: praetorians, name: '[TW] Praetorians of Terra' },
+            { side: 2, guild_id: opponent, name: 'Old German Funsport' },
+          ],
+        } },
         { archive_key: '22222222', wars: {
           started_at: '2026-11-09', ended_at: '2026-11-10',
           war_guilds: [warGuilds[0], { side: 2, guild_id: 'another-guild', name: 'Unrelated Guild' }],
         } },
       ] });
     }
-    if (table === 'war_battles') return route.fulfill({ json: [1, 2].map(side => ({
-      source_battle_id: `battle-${side}`, attacking_side: side,
-      source_user_id: side === 1 ? 'home-player' : 'opponent-player',
-      attacker_user_id: side === 1 ? 'home-player' : 'opponent-player',
-      defender_user_id: side === 1 ? 'opponent-player' : 'home-player',
-      fought_at: '2026-11-06T12:00:00Z', score: 1000, zone_type: 'Headquarters',
-      war_battle_units: [], war_battle_buffs: [],
-    })) });
+    if (table === 'war_battles') {
+      const warId = url.searchParams.get('war_id') || 'war';
+      return route.fulfill({
+        json: [1, 2].map(side => ({
+          source_battle_id: `${warId}-battle-${side}`, attacking_side: side,
+          source_user_id: side === 1 ? 'home-player' : 'opponent-player',
+          attacker_user_id: side === 1 ? 'home-player' : 'opponent-player',
+          defender_user_id: side === 1 ? 'opponent-player' : 'home-player',
+          fought_at: '2026-11-06T12:00:00Z', score: 1000, zone_type: 'Headquarters',
+          war_battle_units: [], war_battle_buffs: [],
+        })),
+      });
+    }
     return route.abort();
   });
   return requests;
@@ -69,7 +88,7 @@ test('opponent Battle Log defaults to its latest war, offers only its wars, and 
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toBeVisible();
   await expect(cards.first().locator(':scope > div').first()).toContainText('Opponent Player');
-  await expect(page.locator('#battle-filter-guild')).toHaveValue('German Funsport');
+  await expect(page.locator('#battle-filter-guild')).toHaveValue(opponent);
   await expect(page.locator('#battle-filter-war')).toHaveValue(archive);
   await expect(page.locator(`#battle-filter-war option[value="${unrelated}"]`)).toHaveCount(0);
   expect(requests).toEqual(['eq.11111111']);
@@ -89,6 +108,20 @@ test('opponent Battle Log defaults to its latest war, offers only its wars, and 
   await expect(cards.first().locator(':scope > div').first()).toContainText('Opponent Player');
 });
 
+test('Guild filtering includes battles under historical names for the same Guild game ID', async ({ page }) => {
+  const requests = await stubBattles(page);
+  await page.goto(`${log}?guild=${opponent}&battleGuild=${encodeURIComponent('German Funsport')}`);
+  await expect(page.locator('#battle-filter-guild')).toHaveValue(opponent);
+  await expect(page).toHaveURL(new RegExp(`battleGuild=${opponent}`));
+
+  await page.locator('#battle-filter-season').selectOption('');
+  await page.locator('#battle-filter-war').selectOption('');
+
+  await expect.poll(() => requests).toContain('eq.33333333');
+  await expect(page.locator('#battle-log-list article')).toHaveCount(2);
+  await expect(page.locator('#battle-filter-summary')).toHaveText('Showing 2 of 4 logs');
+});
+
 test('switching Guild clears obsolete battle filters and browser history restores the previous view', async ({ page }) => {
   await stubBattles(page);
   await page.goto(`${log}?battleWar=${unrelated}&battleSeason=${unrelated}&battleAttacker=home-player&battleAttackerUnits=missing-unit&battleZone=missing-zone`);
@@ -101,12 +134,12 @@ test('switching Guild clears obsolete battle filters and browser history restore
   await expect(page).not.toHaveURL(/battleAttacker|battleZone/);
   await expect(page.locator('#battle-filter-war')).toHaveValue(archive);
   await expect(page).not.toHaveURL(new RegExp(unrelated));
-  await expect(page.locator('#battle-filter-guild')).toHaveValue('German Funsport');
+  await expect(page.locator('#battle-filter-guild')).toHaveValue(opponent);
   await page.goBack();
-  await expect(page).not.toHaveURL(/guild=/);
-  await expect(page.locator('#battle-filter-guild')).toHaveValue('[TW] Praetorians of Terra');
+  await expect(page).toHaveURL(new RegExp(`guild=${praetorians}`));
+  await expect(page.locator('#battle-filter-guild')).toHaveValue(praetorians);
   await page.goForward();
-  await expect(page.locator('#battle-filter-guild')).toHaveValue('German Funsport');
+  await expect(page.locator('#battle-filter-guild')).toHaveValue(opponent);
   await expect(page.locator('#battle-log-list article')).toBeVisible();
 });
 
@@ -115,7 +148,7 @@ test('a recorded Guild without wars shows No data yet without borrowing another 
   await page.goto(`${log}?guild=${empty}`);
   await expect(page.getByRole('heading', { name: 'Empty Guild', exact: true })).toBeVisible();
   await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
-  await expect(page.locator('#battle-filter-guild')).toHaveValue('Empty Guild');
+  await expect(page.locator('#battle-filter-guild')).toHaveValue(empty);
   await expect(page.locator('#battle-log-list article')).toHaveCount(0);
   await expect(page.locator('#battle-filter-war option')).toHaveCount(1);
   expect(requests).toEqual([]);
@@ -156,6 +189,7 @@ test('Praetorians battles do not wait for the optional Guild picker catalog', as
   try {
     await page.goto(`${log}?battleWar=${archive}`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('#battle-log-list article')).toBeVisible();
+    await expect(page.locator('#battle-filter-guild')).toHaveValue(praetorians);
     await expect(page.locator('#battle-log-list article').locator(':scope > div').first()).toContainText('Home Player');
   } finally {
     releaseCatalog();

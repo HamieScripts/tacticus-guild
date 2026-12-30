@@ -3,7 +3,7 @@ const { join } = require('node:path');
 
 const productionOrigin = 'https://hamiescripts.github.io';
 const sitePath = join(__dirname, '../../dist/site');
-const reportCardsUrl = `${productionOrigin}/tacticus-guild/report-cards.html`;
+const reportCardsUrl = `${productionOrigin}/tacticus-guild/report-cards.html?guild=16551a8e-b3b6-4093-a046-fc1e2c7cdfd5`;
 
 test('report cards are reachable from the production home page', async ({ page }) => {
   await page.route('**/*', async route => {

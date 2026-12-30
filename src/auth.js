@@ -135,7 +135,7 @@
     }
 
     function render(session) {
-      toggle.textContent = session ? 'Account' : 'Sign in';
+      toggle.textContent = session ? 'User' : 'Sign in';
       panel.replaceChildren();
       if (session) {
         const identity = document.createElement('p');
@@ -157,9 +157,9 @@
         panel.append(button);
         const deleteButton = document.createElement('button');
         deleteButton.type = 'button';
-        deleteButton.textContent = 'Delete account';
+        deleteButton.textContent = 'Delete User';
         deleteButton.addEventListener('click', async () => {
-          if (!window.confirm('Delete your account and Home Guild? This cannot be undone.')) return;
+          if (!window.confirm('Delete this User and Home Guild? This cannot be undone.')) return;
           deleteButton.disabled = true;
           showMessage('');
           try {
@@ -167,10 +167,10 @@
             if (error) throw error;
             await client.auth.signOut({ scope: 'local' });
             closePanel();
-            showMessage('Your account has been deleted.');
+            showMessage('User and Home Guild deleted.');
           } catch {
             deleteButton.disabled = false;
-            showMessage('Could not delete your account. Please try again.');
+            showMessage('Could not delete the User. Please try again.');
           }
         });
         panel.append(deleteButton);

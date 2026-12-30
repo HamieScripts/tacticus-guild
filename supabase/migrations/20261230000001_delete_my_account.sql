@@ -13,7 +13,7 @@ begin
 
   delete from auth.users where id = caller;
   if not found then
-    raise exception 'Account not found';
+    raise exception 'User not found';
   end if;
 end;
 $$;
