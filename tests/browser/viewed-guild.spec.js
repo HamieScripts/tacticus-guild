@@ -1,0 +1,115 @@
+const { test, expect } = require('@playwright/test');
+
+const home = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
+const other = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+
+async function stubGuilds(page) {
+  await page.route('**/rest/v1/**', route => {
+    const url = new URL(route.request().url());
+    const rows = url.pathname.endsWith('/guilds')
+      ? [{ id: home, name: '[TW] Praetorians of Terra' }, { id: other, name: 'Other Guild' }]
+      : [];
+    return route.fulfill({ json: rows });
+  });
+}
+
+test('searches and selects a recorded guild from navigation', async ({ page }) => {
+  await stubGuilds(page);
+  await page.goto('/index.html');
+  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await page.getByRole('searchbox', { name: /search guilds/i }).fill('other');
+  await page.getByRole('button', { name: /Other Guild.*partial/i }).click();
+  await expect(page).toHaveURL(new RegExp(`guild=${other}`));
+  await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => ViewedGuild.getViewedGuild().id)).toBe(other);
+});
+
+test('preserves the viewed guild in links and browser history while clearing old filters', async ({ page }) => {
+  await stubGuilds(page);
+  await page.goto('/guild-wars.html?tab=time');
+  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await page.getByRole('button', { name: /Other Guild.*partial/i }).click();
+  await expect(page).toHaveURL(new RegExp(`guild=${other}$`));
+  await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Guild Raid', exact: true }).click();
+  await expect(page).toHaveURL(new RegExp(`guild-raid.html\\?guild=${other}`));
+  await expect(page).toHaveTitle('Other Guild - Guild Raid');
+  await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`guild-wars.html\\?guild=${other}`));
+  await page.goBack();
+  await expect(page).toHaveURL(/guild-wars.html\?tab=time$/);
+  await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();
+  await page.goForward();
+  await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
+});
+
+test('reports unavailable guilds and never shows another guild’s data', async ({ page }) => {
+  await stubGuilds(page);
+  for (const path of ['guild-wars.html', 'guild-wars-battle-log.html', 'guild-raid.html', 'guild-teams.html', 'player-page.html', 'report-cards.html']) {
+    await page.goto(`/${path}?guild=${other}`);
+    await expect(page).toHaveTitle(/Other Guild/);
+    await expect(page.getByRole('heading', { name: /Other Guild/ }).first()).toBeVisible();
+    await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
+    await expect(page.locator('.site-scroll')).toBeHidden();
+
+    await page.goto(`/${path}?guild=missing`);
+    await expect(page.getByText('The requested Guild is unavailable.')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => ViewedGuild.getViewedGuild().id)).toBe('missing');
+    await expect(page.locator('.site-scroll')).toBeHidden();
+    await expect(page).toHaveURL(/guild=missing/);
+  }
+});
+
+test('picker supports keyboard search and mobile navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await stubGuilds(page);
+  await page.goto('/index.html');
+  await page.getByRole('button', { name: 'Toggle navigation' }).click();
+  await page.getByRole('button', { name: /viewed guild/i }).focus();
+  await page.keyboard.press('Enter');
+  const search = page.getByRole('searchbox', { name: /search guilds/i });
+  await expect(search).toBeFocused();
+  await search.fill('not recorded');
+  await expect(page.getByText('No Guilds match your search.')).toBeVisible();
+  await search.fill('other');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`guild=${other}`));
+});
+
+test('search includes guilds beyond the first database page', async ({ page }) => {
+  await page.route('**/rest/v1/**', route => {
+    const url = new URL(route.request().url());
+    const range = route.request().headers().range;
+    const rows = !url.pathname.endsWith('/guilds') ? []
+      : range === '0-999' ? Array.from({ length: 1000 }, (_, id) => ({ id: String(id), name: `Guild ${id}` }))
+        : [{ id: other, name: 'Zeta Guild' }];
+    return route.fulfill({ json: rows });
+  });
+  await page.goto('/index.html');
+  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await page.getByRole('searchbox', { name: /search guilds/i }).fill('zeta');
+  await expect(page.getByRole('button', { name: /Zeta Guild.*partial/i })).toBeVisible();
+});
+
+test('hides data until the requested guild is resolved and reports catalog errors', async ({ page }) => {
+  let releaseCatalog;
+  const gate = new Promise(resolve => { releaseCatalog = resolve; });
+  await page.route('**/rest/v1/**', async route => {
+    if (new URL(route.request().url()).pathname.endsWith('/guilds')) {
+      await gate;
+      return route.fulfill({ status: 503, json: { message: 'Unavailable' } });
+    }
+    return route.fulfill({ json: [] });
+  });
+  try {
+    await page.goto(`/guild-raid.html?guild=${other}`, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('.site-scroll')).toBeHidden();
+  } finally {
+    releaseCatalog();
+  }
+  await expect(page.locator('.guild-view-notice')).toHaveText('Guilds are unavailable. Reload to try again.');
+  await expect(page.locator('.guild-view-notice')).toBeVisible();
+  await expect(page.locator('.site-scroll')).toBeHidden();
+});

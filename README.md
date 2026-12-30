@@ -11,8 +11,8 @@ A Guild Wars analytics and team composition dashboard for the game *Praetorians 
 | `index.html` | Home overview with dataset selection |
 | `guild-wars.html` | Guild Wars overview — token usage, battle performance, score projections |
 | `guild-raid.html` | Guild Raid season — boss encounters by tier, attacks, and per-player damage |
-| `guild-teams.html` | Team composition library and builder *(dev only)* |
-| `player-page.html` | Per-player average attack/defense scores with scatter plots *(dev only)* |
+| `guild-teams.html` | Team composition library and builder *(hidden from production menus)* |
+| `player-page.html` | Per-player average attack/defense scores with scatter plots *(hidden from production menus)* |
 | `report-cards.html` | Recent raid and war performance cards *(direct URL only; hidden from menus)* |
 
 ## Skill Ratings
@@ -69,9 +69,12 @@ data/
 
 Switch between datasets via the `?dataset=<key>` URL parameter.
 
-The viewed Guild is currently Praetorians of Terra, resolved in
-`src/lib/viewed-guild.js`. War archives use its game ID; raid records use the
-linked guild tag `XXPQS`. War catalog entries include both Guilds' game IDs.
+Use the navigation's Viewed Guild picker to search recorded Guilds. The selection
+is shared in `?guild=<game-id>` and follows links between pages. Without it,
+the site defaults to Praetorians of Terra. Other Guilds are labelled as having
+partial data and their data pages currently show "No data yet".
+The shared viewed Guild state is in `src/lib/viewed-guild.js`. War archives use
+game IDs; Praetorians raid records use the linked guild tag `XXPQS`.
 
 ## Scripts
 

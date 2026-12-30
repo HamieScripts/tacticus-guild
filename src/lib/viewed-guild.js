@@ -6,15 +6,26 @@
     raidTag: 'XXPQS'
   });
 
+  const requestedId = typeof globalScope.location !== 'undefined'
+    ? new URLSearchParams(globalScope.location.search).get('guild') : null;
+  let viewed = !requestedId || requestedId === guild.id
+    ? guild : { id: requestedId, name: 'Guild unavailable', displayName: 'Guild unavailable' };
+
   function getViewedGuild() {
-    return guild;
+    return viewed;
+  }
+
+  function setViewedGuild(selected) {
+    if (selected && selected.id === requestedId && selected.id !== guild.id) {
+      viewed = { ...selected, displayName: selected.name };
+    }
   }
 
   function guildIdForRaidTag(tag) {
     return String(tag || '').toUpperCase() === guild.raidTag ? guild.id : null;
   }
 
-  const api = { getViewedGuild, guildIdForRaidTag };
+  const api = { getViewedGuild, setViewedGuild, homeGuild: guild, guildIdForRaidTag };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else globalScope.ViewedGuild = api;
 })(globalThis);
