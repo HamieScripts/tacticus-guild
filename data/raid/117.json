@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798633178,
+  "fetchedOn": 1798636470,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -845,6 +845,381 @@
       "completedOn": 1798631250,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "fce63e8e-b46e-4fe1-9031-9475f46ee504",
+      "tier": 3,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Epic",
+      "damageDealt": 58510,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 1500000,
+      "startedOn": 1798633289,
+      "completedOn": 1798633341,
+      "heroDetails": [
+        {
+          "unitId": "eldarJainZar",
+          "power": 548314
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 582389
+        },
+        {
+          "unitId": "eldarMauganRa",
+          "power": 520764
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 562391
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 679416
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 2993
+      }
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 3,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Epic",
+      "damageDealt": 614686,
+      "damageType": "Battle",
+      "remainingHp": 1185314,
+      "maxHp": 1800000,
+      "startedOn": 1798633381,
+      "completedOn": 1798633553,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 460797
+        },
+        {
+          "unitId": "lostaBile",
+          "power": 409906
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 634110
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 674270
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 666683
+        }
+      ],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 3,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Epic",
+      "damageDealt": 887077,
+      "damageType": "Battle",
+      "remainingHp": 298237,
+      "maxHp": 1800000,
+      "startedOn": 1798633568,
+      "completedOn": 1798633752,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 460797
+        },
+        {
+          "unitId": "lostaBile",
+          "power": 409906
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 634110
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 674270
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 666683
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 489346
+      }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 3,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Epic",
+      "damageDealt": 237013,
+      "damageType": "Battle",
+      "remainingHp": 61224,
+      "maxHp": 1800000,
+      "startedOn": 1798634031,
+      "completedOn": 1798634291,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 63734
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 534504
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 153600
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 11623
+      }
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 3,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Epic",
+      "damageDealt": 61224,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 1800000,
+      "startedOn": 1798634656,
+      "completedOn": 1798634703,
+      "heroDetails": [
+        {
+          "unitId": "blackObliterator",
+          "power": 79674
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 214936
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 92898
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 340604
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 322264
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 1126
+      }
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 3,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Epic",
+      "damageDealt": 163287,
+      "damageType": "Battle",
+      "remainingHp": 1586713,
+      "maxHp": 1750000,
+      "startedOn": 1798635271,
+      "completedOn": 1798635413,
+      "heroDetails": [
+        {
+          "unitId": "bloodMephiston",
+          "power": 764070
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 214858
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 775290
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900992
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 935505
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 713700
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 3,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Epic",
+      "damageDealt": 262495,
+      "damageType": "Battle",
+      "remainingHp": 1324218,
+      "maxHp": 1750000,
+      "startedOn": 1798635524,
+      "completedOn": 1798635768,
+      "heroDetails": [
+        {
+          "unitId": "eldarLhykhis",
+          "power": 96527
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 121781
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 167104
+        },
+        {
+          "unitId": "admecManipulus",
+          "power": 123945
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 479298
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 127322
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 3,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Epic",
+      "damageDealt": 293055,
+      "damageType": "Battle",
+      "remainingHp": 1031163,
+      "maxHp": 1750000,
+      "startedOn": 1798635794,
+      "completedOn": 1798636004,
+      "heroDetails": [
+        {
+          "unitId": "eldarLhykhis",
+          "power": 96527
+        },
+        {
+          "unitId": "tauDarkstrider",
+          "power": 121781
+        },
+        {
+          "unitId": "tauFarsight",
+          "power": 167104
+        },
+        {
+          "unitId": "admecManipulus",
+          "power": 123945
+        },
+        {
+          "unitId": "tauCrisis",
+          "power": 479298
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "deathCrawler",
+        "power": 127322
+      }
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 3,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Epic",
+      "damageDealt": 293113,
+      "damageType": "Battle",
+      "remainingHp": 738050,
+      "maxHp": 1750000,
+      "startedOn": 1798635989,
+      "completedOn": 1798636237,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 892580
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 534322
+        },
+        {
+          "unitId": "admecDominus",
+          "power": 97222
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 870833
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 419215
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 99685
+      }
     }
   ]
 }
