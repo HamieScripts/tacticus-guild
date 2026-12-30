@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const home = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
+const praetorians = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
 const other = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const third = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 
@@ -8,7 +8,7 @@ test('opponent player stats and report cards show only their wars and no raid da
   const loadedArchives = [];
   const raidRequests = [];
   const guilds = [
-    { side: 1, guild_id: home, name: 'Praetorians' },
+    { side: 1, guild_id: praetorians, name: 'Praetorians' },
     { side: 2, guild_id: other, name: 'Other Guild' }
   ];
   await page.route('**/rest/v1/**', async route => {

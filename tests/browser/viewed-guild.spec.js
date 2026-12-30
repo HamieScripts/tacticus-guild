@@ -1,13 +1,13 @@
 const { test, expect } = require('@playwright/test');
 
-const home = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
+const praetorians = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
 const other = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 
 async function stubGuilds(page) {
   await page.route('**/rest/v1/**', route => {
     const url = new URL(route.request().url());
     const rows = url.pathname.endsWith('/guilds')
-      ? [{ id: home, name: '[TW] Praetorians of Terra' }, { id: other, name: 'Other Guild' }]
+      ? [{ id: praetorians, name: '[TW] Praetorians of Terra' }, { id: other, name: 'Other Guild' }]
       : [];
     return route.fulfill({ json: rows });
   });
@@ -24,7 +24,21 @@ test('searches and selects a recorded guild from navigation', async ({ page }) =
   await expect.poll(() => page.evaluate(() => ViewedGuild.getViewedGuild().id)).toBe(other);
 });
 
-test('preserves the viewed guild in links and browser history while clearing old filters', async ({ page }) => {
+test('switching guilds preserves unrelated query parameters and clears guild-dependent filters', async ({ page }) => {
+  await stubGuilds(page);
+  await page.goto('/index.html?tab=time&campaign=season15&battleGuild=old&battleSeason=3');
+  await page.getByRole('button', { name: /viewed guild/i }).click();
+  await page.getByRole('button', { name: /Other Guild.*partial/i }).click();
+
+  await expect(page).toHaveURL(/guild=aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/);
+  const query = new URL(page.url()).searchParams;
+  expect(query.get('tab')).toBe('time');
+  expect(query.get('campaign')).toBe('season15');
+  expect(query.has('battleGuild')).toBe(false);
+  expect(query.has('battleSeason')).toBe(false);
+});
+
+test('preserves the viewed guild in links and browser history with unrelated query parameters', async ({ page }) => {
   await stubGuilds(page);
   await page.goto('/guild-wars.html?tab=time');
   await page.getByRole('button', { name: /viewed guild/i }).click();
@@ -36,7 +50,7 @@ test('preserves the viewed guild in links and browser history while clearing old
   await expect(page).toHaveTitle('Other Guild - Guild Raid');
   await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
   await page.goBack();
-  await expect(page).toHaveURL(new RegExp(`guild-wars.html\\?guild=${other}`));
+  await expect(page).toHaveURL(new RegExp(`guild-wars.html\\?tab=time&guild=${other}`));
   await page.goBack();
   await expect(page).toHaveURL(/guild-wars.html\?tab=time$/);
   await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();

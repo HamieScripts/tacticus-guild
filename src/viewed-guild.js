@@ -36,7 +36,7 @@
   }
 
   function initialize() {
-    const HOME = { id: ViewedGuild.homeGuild.id, name: ViewedGuild.homeGuild.displayName };
+    const DEFAULT_GUILD = { id: ViewedGuild.defaultGuild.id, name: ViewedGuild.defaultGuild.displayName };
     const header = document.querySelector('.site-header');
     const nav = document.querySelector('#primary-nav') || header;
     const wrapper = document.createElement('div');
@@ -74,15 +74,15 @@
       if (!unavailable) ViewedGuild.setViewedGuild(guild);
       const name = unavailable ? 'Guild unavailable' : guild.name;
       toggle.textContent = `Viewed Guild: ${name}`;
-      if (originalHeading === HOME.name) heading.textContent = name;
+      if (originalHeading === DEFAULT_GUILD.name) heading.textContent = name;
       else {
-        heading.textContent = !unavailable && guild.id === HOME.id ? originalHeading : `${originalHeading} — ${name}`;
+        heading.textContent = !unavailable && guild.id === DEFAULT_GUILD.id ? originalHeading : `${originalHeading} — ${name}`;
         const label = header.querySelector('p');
         if (label) label.textContent = name;
       }
-      document.title = originalTitle.replace(HOME.name, name);
-      const awaitingWars = isWarSeasonsPage && !unavailable && guild.id !== HOME.id;
-      const noData = unavailable || (guild.id !== HOME.id && !isHomePage && !awaitingWars && !supportsWarData);
+      document.title = originalTitle.replace(DEFAULT_GUILD.name, name);
+      const awaitingWars = isWarSeasonsPage && !unavailable && guild.id !== DEFAULT_GUILD.id;
+      const noData = unavailable || (guild.id !== DEFAULT_GUILD.id && !isHomePage && !awaitingWars && !supportsWarData);
       notice.hidden = !noData;
       notice.textContent = unavailable ? 'The requested Guild is unavailable.' : (noData ? 'No data yet' : '');
       document.documentElement.toggleAttribute('data-guild-empty', noData && !isHomePage);
@@ -106,7 +106,7 @@
       matches.forEach(guild => {
         const button = document.createElement('button');
         button.type = 'button';
-        button.textContent = guild.id === HOME.id ? guild.name : `${guild.name} — partial data`;
+        button.textContent = guild.id === DEFAULT_GUILD.id ? guild.name : `${guild.name} — partial data`;
         button.addEventListener('click', () => {
           if (requested === guild.id) {
             panel.hidden = true;
@@ -114,7 +114,8 @@
             return;
           }
           const url = new URL(location.href);
-          url.search = '';
+          url.searchParams.delete('battleGuild');
+          url.searchParams.delete('battleSeason');
           url.searchParams.set('guild', guild.id);
           location.assign(url.href);
         });
@@ -131,24 +132,24 @@
       if (new URLSearchParams(location.search).get('guild') !== requested) location.reload();
     });
 
-    if (!requested || requested === HOME.id) showGuild(HOME, false);
+    if (!requested || requested === DEFAULT_GUILD.id) showGuild(DEFAULT_GUILD, false);
     listGuilds().then(guilds => {
-      if (!guilds.some(guild => guild.id === HOME.id)) guilds.unshift(HOME);
-      if (requested && requested !== HOME.id) {
-        const { guild, unavailable } = window.viewedGuildState.resolveViewedGuild(requested, guilds, HOME);
+      if (!guilds.some(guild => guild.id === DEFAULT_GUILD.id)) guilds.unshift(DEFAULT_GUILD);
+      if (requested && requested !== DEFAULT_GUILD.id) {
+        const { guild, unavailable } = window.viewedGuildState.resolveViewedGuild(requested, guilds, DEFAULT_GUILD);
         showGuild(guild, unavailable);
       }
       search.addEventListener('input', () => renderResults(guilds));
       renderResults(guilds);
     }).catch(() => {
       message.textContent = 'Guilds are unavailable. Reload to try again.';
-      if (requested && requested !== HOME.id) {
+      if (requested && requested !== DEFAULT_GUILD.id) {
         notice.hidden = false;
         notice.textContent = 'Guilds are unavailable. Reload to try again.';
         document.documentElement.setAttribute('data-guild-empty', '');
         delete document.documentElement.dataset.guildPending;
         toggle.textContent = 'Viewed Guild: unavailable';
-        document.title = originalTitle.replace(HOME.name, 'Guild unavailable');
+        document.title = originalTitle.replace(DEFAULT_GUILD.name, 'Guild unavailable');
         heading.textContent = 'Guild unavailable';
         resolveGuildReady(false);
       }

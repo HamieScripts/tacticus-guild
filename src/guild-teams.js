@@ -61,7 +61,7 @@ async function loadPortraitManifest() {
 }
 
 async function loadTeamsData() {
-  if (ViewedGuild.getViewedGuild().id !== ViewedGuild.homeGuild.id) {
+  if (ViewedGuild.getViewedGuild().id !== ViewedGuild.defaultGuild.id) {
     teamsState.teams = [];
     return;
   }
@@ -177,9 +177,7 @@ function buildBattleLogEntry(log, dataset, teamIndexToGuildName, playerNames, al
 }
 
 async function loadBattleLogsData() {
-  const guildId = ViewedGuild.getViewedGuild().id;
-  const datasets = (await window.supabaseData.listArchivedWars())
-    .filter((dataset) => dataset.guilds?.some((guild) => guild.guildId === guildId));
+  const datasets = ViewedGuild.filterGuildWars(await window.supabaseData.listArchivedWars());
 
   const logs = [];
 
@@ -611,7 +609,7 @@ function renderTeams() {
 
   const sortedTeams = getFilteredAndSortedTeams();
   if (!Array.isArray(sortedTeams) || sortedTeams.length === 0) {
-    const message = ViewedGuild.getViewedGuild().id === ViewedGuild.homeGuild.id
+    const message = ViewedGuild.getViewedGuild().id === ViewedGuild.defaultGuild.id
       ? 'No builds published yet.' : 'No data yet';
     container.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-500/70 bg-slate-950/60 p-6 text-sm text-slate-400">${message}</div>`;
     return;
@@ -1198,7 +1196,7 @@ function setupBuilderEvents() {
 }
 
 async function initGuildTeamsPage() {
-  if (ViewedGuild.getViewedGuild().id !== ViewedGuild.homeGuild.id) renderTeams();
+  if (ViewedGuild.getViewedGuild().id !== ViewedGuild.defaultGuild.id) renderTeams();
   await Promise.all([loadPortraitMap(), loadPortraitManifest(), loadTeamsData(), loadBattleLogsData()]);
   teamsState.teams = teamsState.teams.map((team) => ensureTeamShape(team));
   teamsState.experimentTeam = ensureTeamShape(createExperimentTeam());
@@ -1222,7 +1220,7 @@ if (typeof document !== 'undefined') initGuildTeamsPage().catch(error => {
   status.setAttribute('role', 'alert');
   status.textContent = 'Could not load team data from Supabase. Reload to try again.';
   const container = document.getElementById('teams-list');
-  if (ViewedGuild.getViewedGuild().id === ViewedGuild.homeGuild.id) container.replaceChildren(status);
+  if (ViewedGuild.getViewedGuild().id === ViewedGuild.defaultGuild.id) container.replaceChildren(status);
   else container.append(status);
 });
 

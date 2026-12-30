@@ -130,8 +130,8 @@
   function buildWarStats(data, label = 'War') {
     const eventData = warResponseSelection.selectSuccessfulEventResponseData(data);
     const guilds = Array.isArray(eventData?.guildData) ? eventData.guildData : [];
-    const guild = guilds.find((entry) => (
-      (entry?.guildId || viewedGuild.guildIdForRaidTag(entry?.guildTag)) === viewedGuild.getViewedGuild().id
+    const guild = guilds.find(entry => (
+      viewedGuild.guildIdForWarGuild(entry) === viewedGuild.getViewedGuild().id
     ));
     const ourTeamIndex = Number(guild?.teamIndex);
     const players = new Map();

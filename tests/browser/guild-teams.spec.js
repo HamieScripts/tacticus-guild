@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const home = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
+const praetorians = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
 const opponent = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const third = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const noWars = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
@@ -9,14 +9,14 @@ test('Guild Teams uses the viewed Guild wars without exposing the Praetorians li
   const requestedArchives = [];
   const siteKeys = [];
   const guilds = [
-    { id: home, name: '[TW] Praetorians of Terra' },
+    { id: praetorians, name: '[TW] Praetorians of Terra' },
     { id: opponent, name: 'Opponent Guild' },
     { id: third, name: 'Third Guild' },
     { id: noWars, name: 'New Guild' }
   ];
   const wars = [
-    { key: '00000001-0000-4000-8000-000000000001', guilds: [home, opponent], unit: 'sharedUnit' },
-    { key: '00000002-0000-4000-8000-000000000002', guilds: [home, third], unit: 'homeOnlyUnit' },
+    { key: '00000001-0000-4000-8000-000000000001', guilds: [praetorians, opponent], unit: 'sharedUnit' },
+    { key: '00000002-0000-4000-8000-000000000002', guilds: [praetorians, third], unit: 'homeOnlyUnit' },
     { key: '00000003-0000-4000-8000-000000000003', guilds: [opponent, third], unit: 'opponentOnlyUnit' }
   ];
   const warGuilds = war => war.guilds.map((id, side) => ({

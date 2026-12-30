@@ -1,13 +1,13 @@
 const { test, expect } = require('@playwright/test');
 
-const home = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
+const praetorians = '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5';
 const opponent = '573e5403-99af-4a84-b8a7-10effa687a2b';
 const empty = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const archive = 'history-2026-11-06-11111111';
 const unrelated = 'history-2026-11-10-22222222';
 const log = '/guild-wars-battle-log.html';
 const guilds = [
-  { id: home, name: '[TW] Praetorians of Terra' },
+  { id: praetorians, name: '[TW] Praetorians of Terra' },
   { id: opponent, name: 'German Funsport' },
   { id: empty, name: 'Empty Guild' },
 ];

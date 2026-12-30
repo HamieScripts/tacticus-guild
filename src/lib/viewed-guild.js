@@ -25,11 +25,22 @@
     return String(tag || '').toUpperCase() === guild.raidTag ? guild.id : null;
   }
 
-  function filterGuildWars(wars, guildId = getViewedGuild().id) {
-    return wars.filter(war => war.guilds?.some(entry => entry.guildId === guildId));
+  function guildIdForWarGuild(entry) {
+    return entry?.guildId || guildIdForRaidTag(entry?.guildTag || entry?.raidTag);
   }
 
-  const api = { getViewedGuild, setViewedGuild, homeGuild: guild, guildIdForRaidTag, filterGuildWars };
+  function filterGuildWars(wars, guildId = getViewedGuild().id) {
+    return wars.filter(war => war.guilds?.some(entry => guildIdForWarGuild(entry) === guildId));
+  }
+
+  const api = {
+    getViewedGuild,
+    setViewedGuild,
+    defaultGuild: guild,
+    guildIdForRaidTag,
+    guildIdForWarGuild,
+    filterGuildWars
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else globalScope.ViewedGuild = api;
 })(globalThis);
