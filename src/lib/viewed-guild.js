@@ -15,6 +15,10 @@
     return viewed;
   }
 
+  function isDefaultGuild(id = getViewedGuild().id) {
+    return id === guild.id;
+  }
+
   function setViewedGuild(selected) {
     if (selected && selected.id === requestedId && selected.id !== guild.id) {
       viewed = { ...selected, displayName: selected.name };
@@ -35,6 +39,7 @@
 
   const api = {
     getViewedGuild,
+    isDefaultGuild,
     setViewedGuild,
     defaultGuild: guild,
     guildIdForRaidTag,

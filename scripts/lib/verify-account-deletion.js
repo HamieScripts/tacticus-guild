@@ -1,15 +1,11 @@
-const { randomUUID } = require('node:crypto');
-const { createClient } = require('@supabase/supabase-js');
 const { readEnvValue } = require('./supabase-admin');
+const { anonClient, createTestUser, signInTestUser } = require('./verify-users');
 
 async function verifyAccountDeletion(admin) {
   const url = readEnvValue('SUPABASE_URL');
   const key = readEnvValue('SUPABASE_ANON_KEY');
   if (!url || !key) throw new Error('SUPABASE_URL and SUPABASE_ANON_KEY are required for deletion verification');
-  const newClient = () => createClient(url, key, {
-    auth: { autoRefreshToken: false, persistSession: false }
-  });
-  const anon = newClient();
+  const anon = anonClient();
   const denied = await anon.rpc('delete_my_account');
   if (!denied.error || denied.error.code !== '42501' || ![401, 403].includes(denied.status)) {
     throw new Error(`Anonymous deletion was not denied as expected: ${denied.error?.message || 'succeeded'}`);
@@ -21,19 +17,13 @@ async function verifyAccountDeletion(admin) {
   try {
     const clients = [];
     for (let i = 0; i < 2; i++) {
-      const email = `db-verify-${randomUUID()}@example.com`;
-      const created = await admin.auth.admin.createUser({ email, email_confirm: true });
-      if (created.error) throw created.error;
-      ids.push(created.data.user.id);
+      const user = await createTestUser(admin);
+      ids.push(user.id);
 
-      const home = await admin.from('home_guild').insert({ user_id: created.data.user.id, guild_id: guildResult.data.id });
+      const home = await admin.from('home_guild').insert({ user_id: user.id, guild_id: guildResult.data.id });
       if (home.error) throw home.error;
-      const link = await admin.auth.admin.generateLink({ type: 'magiclink', email });
-      if (link.error) throw link.error;
-      const client = newClient();
-      const login = await client.auth.verifyOtp({ type: 'magiclink', token_hash: link.data.properties.hashed_token });
-      if (login.error) throw login.error;
-      clients.push(client);
+      await signInTestUser(admin, user, 'magiclink');
+      clients.push(user.client);
     }
 
     const targeted = await clients[0].rpc('delete_my_account', { user_id: ids[1] });

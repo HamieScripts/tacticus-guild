@@ -13,12 +13,13 @@
   let homeGuildTimeout;
   window.settleHomeGuild = homeGuildId => {
     clearTimeout(homeGuildTimeout);
-    const open = mayOpenHomeGuild && homeGuildId && homeGuildId !== ViewedGuild.defaultGuild.id;
-    mayOpenHomeGuild = false;
+    const open = mayOpenHomeGuild && !new URLSearchParams(location.search).has('guild')
+      && homeGuildId && homeGuildId !== ViewedGuild.defaultGuild.id;
     if (!open) {
       delete document.documentElement.dataset.homeGuildPending;
       return;
     }
+    mayOpenHomeGuild = false;
     const url = new URL(location.href);
     // The default view may have added its own filters since arrival.
     url.search = arrivalSearch;
@@ -84,7 +85,11 @@
     notice.className = 'guild-view-notice';
     notice.setAttribute('role', 'status');
     notice.hidden = true;
-    header.after(notice);
+    const loading = document.createElement('p');
+    loading.className = 'guild-loading';
+    loading.setAttribute('role', 'status');
+    loading.textContent = 'Loading Guild...';
+    header.after(loading, notice);
 
     toggle.addEventListener('click', () => {
       panel.hidden = !panel.hidden;
@@ -143,8 +148,10 @@
             return;
           }
           const url = new URL(location.href);
-          url.searchParams.delete('battleGuild');
-          url.searchParams.delete('battleSeason');
+          for (const key of ['battleGuild', 'battleSeason', 'battleWar', 'battleZone',
+            'battleAttacker', 'battleDefender', 'battleAttackerUnits', 'battleDefenderUnits']) {
+            url.searchParams.delete(key);
+          }
           url.searchParams.set('guild', guild.id);
           location.assign(url.href);
         });

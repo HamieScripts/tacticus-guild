@@ -13,6 +13,24 @@ async function stubGuilds(page) {
   });
 }
 
+test('production navigation exposes Guild Teams, Player Stats and Report Cards', async ({ page, baseURL }) => {
+  await page.route('http://guild.example/**', route =>
+    route.fetch({ url: `${baseURL}${new URL(route.request().url()).pathname}` })
+      .then(response => route.fulfill({ response })));
+  await stubGuilds(page);
+  for (const path of ['index.html', 'guild-wars.html', 'guild-wars-battle-log.html', 'guild-raid.html', 'guild-teams.html', 'player-page.html']) {
+    await page.goto(`http://guild.example/${path}`);
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    for (const name of ['Guild Teams', 'Player Stats', 'Report Cards']) {
+      await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+    }
+  }
+  await page.goto('http://guild.example/index.html');
+  for (const name of ['Guild Teams', 'Player Stats', 'Report Cards']) {
+    await expect(page.locator('.site-scroll').getByRole('link', { name })).toBeVisible();
+  }
+});
+
 test('searches and selects a recorded guild from navigation', async ({ page }) => {
   await stubGuilds(page);
   await page.goto('/index.html');
@@ -124,10 +142,12 @@ test('hides data until the requested guild is resolved and reports catalog error
   try {
     await page.goto(`/guild-raid.html?guild=${other}`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.site-scroll')).toBeHidden();
+    await expect(page.getByRole('status').filter({ hasText: 'Loading Guild...' })).toBeVisible();
   } finally {
     releaseCatalog();
   }
   await expect(page.locator('.guild-view-notice')).toHaveText('Guilds are unavailable. Reload to try again.');
   await expect(page.locator('.guild-view-notice')).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: 'Loading Guild...' })).toBeHidden();
   await expect(page.locator('.site-scroll')).toBeHidden();
 });

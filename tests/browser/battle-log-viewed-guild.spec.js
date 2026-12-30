@@ -91,7 +91,7 @@ test('opponent Battle Log defaults to its latest war, offers only its wars, and 
 
 test('switching Guild clears obsolete battle filters and browser history restores the previous view', async ({ page }) => {
   await stubBattles(page);
-  await page.goto(`${log}?battleWar=${archive}&battleAttacker=home-player&battleAttackerUnits=missing-unit&battleZone=missing-zone`);
+  await page.goto(`${log}?battleWar=${unrelated}&battleSeason=${unrelated}&battleAttacker=home-player&battleAttackerUnits=missing-unit&battleZone=missing-zone`);
   await expect(page.locator('#battle-filter-summary')).toContainText('Showing');
   await page.getByRole('button', { name: /Viewed Guild:/ }).click();
   await page.getByRole('button', { name: /German Funsport.*partial/ }).click();
@@ -99,6 +99,8 @@ test('switching Guild clears obsolete battle filters and browser history restore
   await expect(page.locator('#battle-log-list article')).toBeVisible();
   await expect(page.locator('#battle-log-list article')).toContainText('Opponent Player');
   await expect(page).not.toHaveURL(/battleAttacker|battleZone/);
+  await expect(page.locator('#battle-filter-war')).toHaveValue(archive);
+  await expect(page).not.toHaveURL(new RegExp(unrelated));
   await expect(page.locator('#battle-filter-guild')).toHaveValue('German Funsport');
   await page.goBack();
   await expect(page).not.toHaveURL(/guild=/);

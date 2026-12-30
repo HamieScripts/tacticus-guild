@@ -114,6 +114,7 @@ test('a stalled then failing Home Guild lookup leaves public pages usable', asyn
   });
   try {
     await page.goto('/guild-raid.html');
+    await expect(page.getByRole('status').filter({ hasText: 'Loading Guild...' })).toBeVisible();
     await expect(page.locator('.site-scroll')).toBeVisible();
   } finally {
     release();
@@ -121,6 +122,29 @@ test('a stalled then failing Home Guild lookup leaves public pages usable', asyn
   await expect(indicator(page)).toHaveText('Home Guild could not be loaded.');
   await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();
   expect(new URL(page.url()).search).toBe('');
+});
+
+test('a Home Guild lookup that succeeds after the loading timeout still opens the Home Guild', async ({ page }) => {
+  await signIn(page);
+  await stubSupabase(page, { guildId: other });
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  let first = true;
+  await page.route('**/rest/v1/home_guild**', async route => {
+    if (first) {
+      first = false;
+      await gate;
+    }
+    return route.fulfill({ json: [{ guild_id: other, guilds: { name: names[other] } }] });
+  });
+  try {
+    await page.goto('/guild-raid.html');
+    await expect(page.locator('.site-scroll')).toBeVisible();
+  } finally {
+    release();
+  }
+  await expect(page).toHaveURL(new RegExp(`guild=${other}`));
+  await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
 });
 
 test('a failed save is reported and keeps the previous Home Guild', async ({ page }) => {

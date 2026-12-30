@@ -52,13 +52,13 @@ test('Guild Teams uses the viewed Guild wars without exposing the Praetorians li
     }
     if (table === 'war_battles') {
       const war = wars.find(item => item.key === url.searchParams.get('war_id').slice(3));
-      return route.fulfill({ json: [{
-        source_battle_id: war.key, attacking_side: 0, fought_at: '2026-01-01T01:00:00Z',
+      return route.fulfill({ json: [0, 1].map(side => ({
+        source_battle_id: `${war.key}-${side}`, attacking_side: side, fought_at: '2026-01-01T01:00:00Z',
         score: 100, war_battle_units: [
-          { attacking: true, slot: 1, unit_id: war.unit },
-          { attacking: false, slot: 1, unit_id: 'defenderUnit' }
+          { attacking: true, slot: 1, unit_id: `${war.guilds[side]}-attack` },
+          { attacking: false, slot: 1, unit_id: `${war.guilds[1 - side]}-defense` }
         ], war_battle_buffs: []
-      }] });
+      })) });
     }
     return route.fulfill({ json: [] });
   });
@@ -70,9 +70,9 @@ test('Guild Teams uses the viewed Guild wars without exposing the Praetorians li
   const stage = page.locator('#experiment-team-stage');
   await expect(stage).toContainText('Attack 2 | Defense 2');
   await stage.locator('summary').click();
-  await expect(stage.locator('[title^="sharedUnit"]')).toBeVisible();
-  await expect(stage.locator('[title^="opponentOnlyUnit"]')).toBeVisible();
-  await expect(stage.locator('[title^="homeOnlyUnit"]')).toHaveCount(0);
+  await expect(stage.locator(`section:has(h5:text-is("Attack")) [title^="${opponent}-attack"]`)).toBeVisible();
+  await expect(stage.locator(`section:has(h5:text-is("Defense")) [title^="${opponent}-defense"]`)).toBeVisible();
+  await expect(stage.locator(`[title^="${praetorians}-"], [title^="${third}-"]`)).toHaveCount(0);
   expect(requestedArchives.sort()).toEqual([wars[0].key, wars[2].key]);
   expect(siteKeys).not.toContain('guild-teams');
 
@@ -93,7 +93,8 @@ test('Guild Teams uses the viewed Guild wars without exposing the Praetorians li
   await page.getByRole('button', { name: 'Team Builder', exact: true }).click();
   await expect(stage).toContainText('Attack 2 | Defense 2');
   await stage.locator('summary').click();
-  await expect(stage.locator('[title^="homeOnlyUnit"]')).toBeVisible();
-  await expect(stage.locator('[title^="opponentOnlyUnit"]')).toHaveCount(0);
+  await expect(stage.locator(`section:has(h5:text-is("Attack")) [title^="${praetorians}-attack"]`)).toBeVisible();
+  await expect(stage.locator(`section:has(h5:text-is("Defense")) [title^="${praetorians}-defense"]`)).toBeVisible();
+  await expect(stage.locator(`[title^="${opponent}-"], [title^="${third}-"]`)).toHaveCount(0);
   expect(requestedArchives.sort()).toEqual([wars[0].key, wars[1].key]);
 });
