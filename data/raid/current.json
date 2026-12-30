@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798654616,
+  "fetchedOn": 1798658042,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -1988,6 +1988,144 @@
         "unitId": "blackForgefiend",
         "power": 28130
       }
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 8319,
+      "damageType": "Bomb",
+      "remainingHp": 7491681,
+      "maxHp": 7500000,
+      "startedOn": 1798654746,
+      "completedOn": 1798654746,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "fb6c5b65-4dc2-4e0c-bcd6-58e52e5bf6a6",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss11MiniBoss1TauMarksman",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 133443,
+      "damageType": "Battle",
+      "remainingHp": 316557,
+      "maxHp": 450000,
+      "startedOn": 1798654796,
+      "completedOn": 1798654980,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 325028
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 59195
+        },
+        {
+          "unitId": "admecDominus",
+          "power": 87509
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 63710
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 193822
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 7066
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 9682,
+      "damageType": "Bomb",
+      "remainingHp": 7481999,
+      "maxHp": 7500000,
+      "startedOn": 1798657143,
+      "completedOn": 1798657143,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss11MiniBoss1TauMarksman",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 62855,
+      "damageType": "Battle",
+      "remainingHp": 253702,
+      "maxHp": 450000,
+      "startedOn": 1798657164,
+      "completedOn": 1798657400,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 165384
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 166282
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 224398
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 261623
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 323398
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 3107
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 9948,
+      "damageType": "Bomb",
+      "remainingHp": 7472051,
+      "maxHp": 7500000,
+      "startedOn": 1798658001,
+      "completedOn": 1798658001,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
