@@ -1,4 +1,6 @@
 (function () {
+  let resolveGuild;
+  window.viewedGuildReady = new Promise(resolve => { resolveGuild = resolve; });
   const requested = new URLSearchParams(location.search).get('guild');
   const isHomePage = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
   if (requested && !isHomePage) document.documentElement.dataset.guildPending = '';
@@ -77,9 +79,9 @@
         if (label) label.textContent = name;
       }
       document.title = originalTitle.replace(HOME.name, name);
-      const noData = unavailable || (guild.id !== HOME.id && !isHomePage);
+      const noData = unavailable || (guild.id !== HOME.id && !isHomePage && document.body.dataset.page !== 'battle-log');
       notice.hidden = !noData;
-      notice.textContent = unavailable ? 'The requested Guild is unavailable.' : 'No data yet';
+      notice.textContent = unavailable ? 'The requested Guild is unavailable.' : noData ? 'No data yet' : '';
       document.documentElement.toggleAttribute('data-guild-empty', noData && !isHomePage);
       delete document.documentElement.dataset.guildPending;
     }
@@ -117,7 +119,10 @@
       if (new URLSearchParams(location.search).get('guild') !== requested) location.reload();
     });
 
-    if (!requested || requested === HOME.id) showGuild(HOME, false);
+    if (!requested || requested === HOME.id) {
+      showGuild(HOME, false);
+      resolveGuild();
+    }
     listGuilds().then(guilds => {
       if (!guilds.some(guild => guild.id === HOME.id)) guilds.unshift(HOME);
       if (requested) {
@@ -137,7 +142,7 @@
         document.title = originalTitle.replace(HOME.name, 'Guild unavailable');
         heading.textContent = 'Guild unavailable';
       }
-    });
+    }).finally(resolveGuild);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);

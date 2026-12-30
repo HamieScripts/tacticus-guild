@@ -40,7 +40,10 @@ function loadDatasetManifest() {
 async function fetchDatasetManifest() {
   try {
     const archives = await window.supabaseData.listArchivedWars();
-    DATASETS = Object.fromEntries(archives.map(dataset => [dataset.key, dataset]));
+    const datasets = document.body?.dataset.page === 'battle-log'
+      ? archives.filter(dataset => dataset.guilds?.some(guild => guild.guildId === viewedGuild.getViewedGuild().id))
+      : archives;
+    DATASETS = Object.fromEntries(datasets.map(dataset => [dataset.key, dataset]));
   } catch (error) {
     archiveCatalogError = error;
     DATASETS = {};
@@ -3308,11 +3311,16 @@ async function loadAllWarsBattleLogData() {
     lastUpdatedEl.textContent = 'Loading...';
   }
   try {
+    if (standalone) await window.viewedGuildReady;
     await loadDatasetManifest();
     if (requestId !== battleLogRequestId) return;
     if (standalone) {
       seasonGroups = getWarSeasonGroups(Object.entries(DATASETS));
       const params = new URLSearchParams(window.location.search);
+      if (!params.has(BATTLE_LOG_QUERY_KEYS.guild)
+        && !(params.has(BATTLE_LOG_QUERY_KEYS.war) && !params.get(BATTLE_LOG_QUERY_KEYS.war))) {
+        battleLogFilters.guild = getViewedGuildName(Object.values(DATASETS)[0]);
+      }
       if (!archiveCatalogError && !Object.values(BATTLE_LOG_QUERY_KEYS).some(key => params.has(key))) {
         const latestWar = seasonGroups[0]?.entries[0]?.[0];
         battleLogFilters.guild = getViewedGuildName(DATASETS[latestWar]);
@@ -3329,7 +3337,7 @@ async function loadAllWarsBattleLogData() {
       filterSummary.textContent = 'The requested war is unavailable.';
       return;
     }
-    await loadPortraitLookups();
+    if (Object.keys(DATASETS).length) await loadPortraitLookups();
     if (requestId !== battleLogRequestId) return;
 
     const datasets = getLoadedDatasetDescriptors().filter(({ key }) => !requestedWar || key === requestedWar);
@@ -3356,7 +3364,7 @@ async function loadAllWarsBattleLogData() {
       const seasonKey = season?.entries?.[0]?.[0] || dataset.key;
       const seasonLabel = season?.label || dataset.label;
       const snapshots = buildSnapshot(data);
-      const targetSnapshot = snapshots.find(snapshot => snapshot.guildId === viewedGuild.getViewedGuild().id) || snapshots[0];
+      const targetSnapshot = snapshots.find(snapshot => snapshot.guildId === viewedGuild.getViewedGuild().id);
       if (targetSnapshot) {
         const opponentSnapshot = snapshots.find((snapshot) => Number(snapshot?.teamIndex) !== Number(targetSnapshot.teamIndex)) || null;
         const attackerGuildName = String(targetSnapshot.name || viewedGuild.getViewedGuild().name);
@@ -4206,7 +4214,7 @@ function renderBattleLog(snapshot) {
   battleList.innerHTML = '';
 
   if (battles.length === 0) {
-    battleList.innerHTML = '<div class="rounded-lg border border-dashed border-slate-500/40 p-3 text-slate-400">No battles found for this guild yet.</div>';
+    battleList.innerHTML = '<div class="rounded-lg border border-dashed border-slate-500/40 p-3 text-slate-400">No data yet</div>';
     return;
   }
 

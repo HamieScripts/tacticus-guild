@@ -51,7 +51,8 @@ test('reports unavailable guilds and never shows another guild’s data', async 
     await expect(page).toHaveTitle(/Other Guild/);
     await expect(page.getByRole('heading', { name: /Other Guild/ }).first()).toBeVisible();
     await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
-    await expect(page.locator('.site-scroll')).toBeHidden();
+    if (path === 'guild-wars-battle-log.html') await expect(page.locator('.site-scroll')).toBeVisible();
+    else await expect(page.locator('.site-scroll')).toBeHidden();
 
     await page.goto(`/${path}?guild=missing`);
     await expect(page.getByText('The requested Guild is unavailable.')).toBeVisible();
