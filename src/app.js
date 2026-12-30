@@ -39,11 +39,18 @@ function loadDatasetManifest() {
 
 async function fetchDatasetManifest() {
   try {
+    const isSeasonPage = document.body?.dataset?.page !== 'battle-log';
+    if (isSeasonPage && window.viewedGuildReady && !await window.viewedGuildReady) return;
     const archives = await window.supabaseData.listArchivedWars();
-    DATASETS = Object.fromEntries(archives.map(dataset => [dataset.key, dataset]));
+    const relevant = isSeasonPage
+      ? archives.filter(dataset => dataset.guilds?.some(guild => guild.guildId === viewedGuild.getViewedGuild().id))
+      : archives;
+    DATASETS = Object.fromEntries(relevant.map(dataset => [dataset.key, dataset]));
+    if (isSeasonPage) window.setWarSeasonDataAvailable?.(relevant.length > 0);
   } catch (error) {
     archiveCatalogError = error;
     DATASETS = {};
+    window.setWarSeasonDataAvailable?.(false, true);
   }
 }
 

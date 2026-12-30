@@ -1,6 +1,9 @@
 (function () {
   const requested = new URLSearchParams(location.search).get('guild');
   const isHomePage = /(?:^|\/)(?:index\.html)?$/.test(location.pathname);
+  const isWarSeasonsPage = /(?:^|\/)guild-wars\.html$/.test(location.pathname);
+  let resolveGuildReady;
+  window.viewedGuildReady = new Promise(resolve => { resolveGuildReady = resolve; });
   if (requested && !isHomePage) document.documentElement.dataset.guildPending = '';
 
   async function listGuilds() {
@@ -77,12 +80,22 @@
         if (label) label.textContent = name;
       }
       document.title = originalTitle.replace(HOME.name, name);
-      const noData = unavailable || (guild.id !== HOME.id && !isHomePage);
+      const awaitingWars = isWarSeasonsPage && !unavailable && guild.id !== HOME.id;
+      const noData = unavailable || (guild.id !== HOME.id && !isHomePage && !awaitingWars);
       notice.hidden = !noData;
       notice.textContent = unavailable ? 'The requested Guild is unavailable.' : 'No data yet';
       document.documentElement.toggleAttribute('data-guild-empty', noData && !isHomePage);
-      delete document.documentElement.dataset.guildPending;
+      if (!awaitingWars) delete document.documentElement.dataset.guildPending;
+      resolveGuildReady(!unavailable);
     }
+
+    window.setWarSeasonDataAvailable = (available, failed = false) => {
+      if (!isWarSeasonsPage) return;
+      notice.hidden = available;
+      notice.textContent = available ? '' : failed ? 'Could not load war archives. Reload to try again.' : 'No data yet';
+      document.documentElement.toggleAttribute('data-guild-empty', !available);
+      delete document.documentElement.dataset.guildPending;
+    };
 
     function renderResults(guilds) {
       const query = search.value.trim().toLocaleLowerCase();
@@ -120,7 +133,7 @@
     if (!requested || requested === HOME.id) showGuild(HOME, false);
     listGuilds().then(guilds => {
       if (!guilds.some(guild => guild.id === HOME.id)) guilds.unshift(HOME);
-      if (requested) {
+      if (requested && requested !== HOME.id) {
         const { guild, unavailable } = window.viewedGuildState.resolveViewedGuild(requested, guilds, HOME);
         showGuild(guild, unavailable);
       }
@@ -136,6 +149,7 @@
         toggle.textContent = 'Viewed Guild: unavailable';
         document.title = originalTitle.replace(HOME.name, 'Guild unavailable');
         heading.textContent = 'Guild unavailable';
+        resolveGuildReady(false);
       }
     });
   }

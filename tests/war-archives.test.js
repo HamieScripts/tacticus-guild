@@ -7,6 +7,31 @@ const { buildArchiveImport, syncArchive } = require('../scripts/import-war-archi
 const archiveKey = 'effdbc91-0bed-48b6-9300-850c24c4e0d1';
 const rawArchive = require(`../data/war/${archiveKey}.json`);
 
+test('archive opponent labels follow the viewed guild ID regardless of side or name', async () => {
+  let guildId = 'a';
+  const context = {
+    window: {},
+    ViewedGuild: { getViewedGuild: () => ({ id: guildId }) },
+    SUPABASE_URL: 'https://example.test', SUPABASE_ANON_KEY: 'test',
+    supabase: { createClient: () => ({ from: () => ({ select: () => ({
+      order: () => ({ range: async () => ({ data: [{
+        archive_key: archiveKey,
+        wars: {
+          started_at: '2026-09-01T00:00:00Z', ended_at: '2026-09-02T00:00:00Z',
+          war_guilds: [
+            { side: 2, guild_id: 'a', name: 'Renamed guild' },
+            { side: 1, guild_id: 'b', name: '[TW] Praetorians of Terra' },
+          ],
+        },
+      }] }) }),
+    }) }) }) },
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/lib/supabase-data'), 'utf8'), context);
+  assert.equal((await context.window.supabaseData.listArchivedWars())[0].label, '[TW] Praetorians of Terra (2026-09-02)');
+  guildId = 'b';
+  assert.equal((await context.window.supabaseData.listArchivedWars())[0].label, 'Renamed guild (2026-09-02)');
+});
+
 test('rejects changes to an already published war archive', async () => {
   const archive = buildArchiveImport(archiveKey, rawArchive);
   const db = { rpc: async (name, args) => {
