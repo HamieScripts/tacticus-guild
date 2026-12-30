@@ -140,6 +140,12 @@ The data-driven pages read from Supabase in the browser via
 which returns the same shapes the JSON files provided. Team and portrait metadata
 also comes from Supabase. Portrait sprite lookups are keyed by the sprite image
 version so a site never uses coordinates for a different sprite.
+
+The shared navigation offers optional Google and Discord sign-in. Sessions
+persist in the browser, and signing out does not affect public guild data.
+OAuth returns to the current page and query string. Provider configuration and
+the live redirect checks are tracked in #17.
+
 Apply the [raid player summaries migration](supabase/migrations/20261119000003_raid_player_summaries.sql)
 before deploying the Player Stats and Report Cards changes. Raid exports remain
 under `data/` for imports.
