@@ -4,6 +4,9 @@ const warBattleScoring = typeof module !== 'undefined' && module.exports
 const warResponseSelection = typeof module !== 'undefined' && module.exports
   ? require('./lib/war-response-selection')
   : globalThis.WarResponseSelection;
+const viewedGuild = typeof module !== 'undefined' && module.exports
+  ? require('./lib/viewed-guild')
+  : globalThis.ViewedGuild;
 
 const PLAYER_PAGE_STATE = {
   wars: [],
@@ -49,10 +52,10 @@ async function loadDatasetManifest() {
 
 function getGuildTeamIndexes(eventResponseData) {
   const guildData = Array.isArray(eventResponseData?.guildData) ? eventResponseData.guildData : [];
-  const praetoriansGuild = guildData.find((guild) => String(guild?.name || '').toLowerCase().includes('praetorians of terra'));
+  const selectedGuild = guildData.find((guild) => guild?.guildId === viewedGuild.getViewedGuild().id);
   const fallbackGuild = guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex)));
 
-  const ourTeamIndex = Number(praetoriansGuild?.teamIndex ?? fallbackGuild?.teamIndex);
+  const ourTeamIndex = Number(selectedGuild?.teamIndex ?? fallbackGuild?.teamIndex);
   const opponentTeamIndex = Number(
     guildData.find((guild) => Number(guild?.teamIndex) !== ourTeamIndex)?.teamIndex
   );

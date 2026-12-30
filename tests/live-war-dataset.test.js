@@ -18,6 +18,7 @@ test('opening a token table loads only the selected war even in a multi-war seas
     URLSearchParams,
     WarBattleScoring: require('../src/lib/war-battle-scoring'),
     WarResponseSelection: require('../src/lib/war-response-selection'),
+    ViewedGuild: require('../src/lib/viewed-guild'),
     TacticusScoreSplitter: require('../src/consts/score-splitter'),
     window: {
       location: { search: '?dataset=selected' },

@@ -94,6 +94,23 @@ test('built War page preserves inline handlers and shared script names', async (
   await expect(page.locator('#tab-panel-time')).not.toHaveClass(/\bhidden\b/);
 });
 
+test('War view selects and orders the viewed guild by ID when guild names change', async ({ page }) => {
+  await stubWarData(page);
+  const data = JSON.parse(readFileSync(fixture, 'utf8'));
+  for (const result of data.eventResults) {
+    const guilds = result.eventResponseData?.guildData || [];
+    for (const guild of guilds) {
+      guild.name = guild.guildId === '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5'
+        ? 'Renamed guild'
+        : '[TW] Praetorians of Terra';
+    }
+  }
+  await page.route('**/war-fixture.json', route => route.fulfill({ json: data }));
+  await page.goto(`/guild-wars.html?dataset=${archive}`);
+  await expect(page.locator('#leaderboard-body tr').first()).toBeVisible();
+  await expect(page.locator('#guild-token-projection-body tr').first()).toContainText('Renamed guild');
+});
+
 test('War seasons only render portrait mapper images when its tab opens', async ({ page }) => {
   await stubWarData(page);
   await page.goto(`/guild-wars.html?dataset=${archive}`);

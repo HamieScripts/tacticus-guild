@@ -122,6 +122,7 @@ test('loads archived battles only from Supabase and rejects live war requests', 
   };
   const context = {
     window: {},
+    ViewedGuild: require('../src/lib/viewed-guild'),
     SUPABASE_URL: 'https://example.test',
     SUPABASE_ANON_KEY: 'test',
     setTimeout: () => {},
@@ -132,14 +133,17 @@ test('loads archived battles only from Supabase and rejects live war requests', 
     supabase: { createClient: () => ({ from: (table) => {
       requests.push(table);
       if (table === 'war_archives') return { select: columns => ({
-        order: () => ({ range: async () => ({ data: [{
+        order: () => ({ range: async () => {
+          assert.match(columns, /war_guilds\(side,guild_id,name\)/);
+          return { data: [{
           archive_key: archiveKey,
           wars: {
             started_at: battle.fought_at,
             ended_at: battle.fought_at,
-            war_guilds: [{ side: 1, name: '[TW] Praetorians of Terra' }, { side: 2, name: 'Opponent' }],
+            war_guilds: [{ side: 1, guild_id: 'opponent', name: 'Opponent' }, { side: 2, guild_id: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5', name: 'Renamed guild' }],
           },
-        }] }) }),
+          }] };
+        } }),
         eq: (field, value) => {
           assert.doesNotMatch(columns, /war_battles\(/);
           const query = {
@@ -184,6 +188,10 @@ test('loads archived battles only from Supabase and rejects live war requests', 
   const [archive] = await listArchivedWars();
   assert.equal(archive.archiveKey, archiveKey);
   assert.equal(archive.label, 'Opponent (2026-09-01)');
+  assert.deepEqual(JSON.parse(JSON.stringify(archive.guilds)), [
+    { teamIndex: 1, guildId: 'opponent', name: 'Opponent' },
+    { teamIndex: 2, guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5', name: 'Renamed guild' },
+  ]);
   const loaded = await loadWarDataset(archive);
   const { guildData, playerData, activityLogs } = JSON.parse(JSON.stringify(loaded.data.eventResults[0].eventResponseData));
   assert.deepEqual(guildData.map(guild => guild.guildId), ['first-guild', 'second-guild']);
