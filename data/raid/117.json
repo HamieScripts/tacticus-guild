@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798690643,
+  "fetchedOn": 1798694119,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -3121,6 +3121,150 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 656
+      }
+    },
+    {
+      "userId": "d413bbc9-edb1-4b71-949d-ff59ff9fa166",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss2AdmecManipulus",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 453226,
+      "damageType": "Battle",
+      "remainingHp": 346774,
+      "maxHp": 800000,
+      "startedOn": 1798691106,
+      "completedOn": 1798691190,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 663435
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 380700
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 642718
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 982212
+        },
+        {
+          "unitId": "ultraCalgar",
+          "power": 866505
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 16046
+      }
+    },
+    {
+      "userId": "b2f31187-2665-4d16-88d7-e07da14d30ae",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 9550,
+      "damageType": "Bomb",
+      "remainingHp": 9919836,
+      "maxHp": 10000000,
+      "startedOn": 1798691476,
+      "completedOn": 1798691476,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "b2f31187-2665-4d16-88d7-e07da14d30ae",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss2AdmecManipulus",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 211510,
+      "damageType": "Battle",
+      "remainingHp": 135264,
+      "maxHp": 800000,
+      "startedOn": 1798691534,
+      "completedOn": 1798691691,
+      "heroDetails": [
+        {
+          "unitId": "votanUthar",
+          "power": 323638
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 435135
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 130608
+        },
+        {
+          "unitId": "tauAunShi",
+          "power": 111767
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 228828
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 129
+      }
+    },
+    {
+      "userId": "b2f31187-2665-4d16-88d7-e07da14d30ae",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss2AdmecManipulus",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 135264,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 800000,
+      "startedOn": 1798691784,
+      "completedOn": 1798691825,
+      "heroDetails": [
+        {
+          "unitId": "votanUthar",
+          "power": 323638
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 435135
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 130608
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 347634
+        },
+        {
+          "unitId": "thousTzaangor",
+          "power": 170288
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 129
       }
     }
   ]
