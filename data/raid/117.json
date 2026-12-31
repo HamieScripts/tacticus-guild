@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798698183,
+  "fetchedOn": 1798708563,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -3325,6 +3325,66 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 166322
+      }
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 10430,
+      "damageType": "Bomb",
+      "remainingHp": 113438,
+      "maxHp": 800000,
+      "startedOn": 1798705255,
+      "completedOn": 1798705255,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 734908,
+      "damageType": "Battle",
+      "remainingHp": 9175211,
+      "maxHp": 10000000,
+      "startedOn": 1798705272,
+      "completedOn": 1798705436,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 906661
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 734271
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 598477
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 889839
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 548075
       }
     }
   ]
