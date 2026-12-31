@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798726537,
+  "fetchedOn": 1798730032,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -4114,6 +4114,84 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 518336
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 8910,
+      "damageType": "Bomb",
+      "remainingHp": 3260980,
+      "maxHp": 10000000,
+      "startedOn": 1798726610,
+      "completedOn": 1798726610,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 9107,
+      "damageType": "Bomb",
+      "remainingHp": 3251873,
+      "maxHp": 10000000,
+      "startedOn": 1798728436,
+      "completedOn": 1798728436,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "b2f31187-2665-4d16-88d7-e07da14d30ae",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 35590,
+      "damageType": "Battle",
+      "remainingHp": 3216283,
+      "maxHp": 10000000,
+      "startedOn": 1798729276,
+      "completedOn": 1798729396,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 82347
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 435135
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 130608
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 347634
+        },
+        {
+          "unitId": "spaceBlackmane",
+          "power": 228828
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 129
       }
     }
   ]
