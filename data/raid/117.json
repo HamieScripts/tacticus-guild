@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798730032,
+  "fetchedOn": 1798733746,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -4193,6 +4193,84 @@
         "unitId": "blackForgefiend",
         "power": 129
       }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 8587,
+      "damageType": "Bomb",
+      "remainingHp": 3207696,
+      "maxHp": 10000000,
+      "startedOn": 1798730564,
+      "completedOn": 1798730564,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 671825,
+      "damageType": "Battle",
+      "remainingHp": 2535871,
+      "maxHp": 10000000,
+      "startedOn": 1798730580,
+      "completedOn": 1798730839,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 820554
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
+      }
+    },
+    {
+      "userId": "9d50010a-82f9-4db9-aa55-e292388ea749",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 9721,
+      "damageType": "Bomb",
+      "remainingHp": 2526150,
+      "maxHp": 10000000,
+      "startedOn": 1798733395,
+      "completedOn": 1798733395,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
