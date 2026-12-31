@@ -7,6 +7,7 @@ const third = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 test('opponent player stats and report cards show only their wars and no raid data', async ({ page }) => {
   const loadedArchives = [];
   const raidRequests = [];
+  const rosterRequests = [];
   const guilds = [
     { side: 1, guild_id: praetorians, name: 'Praetorians' },
     { side: 2, guild_id: other, name: 'Other Guild' }
@@ -22,6 +23,15 @@ test('opponent player stats and report cards show only their wars and no raid da
       { id: 'other-player', name: 'Opponent Player' },
       { id: 'third-player', name: 'Third Player' }
     ];
+    if (table === 'guild_rosters') {
+      rosterRequests.push(url.searchParams.get('guild_id'));
+      rows = {
+        guild_id: other,
+        guild_name: 'Other Guild',
+        synced_at: '2026-04-04T00:00:00Z',
+        guild_roster_members: [{ player_id: 'other-player' }]
+      };
+    }
     if (table === 'war_archives' && !url.searchParams.has('archive_key')) rows = [
       { archive_key: 'shared', wars: { started_at: '2026-04-01T00:00:00Z', ended_at: '2026-04-02T00:00:00Z', war_guilds: guilds } },
       { archive_key: 'unrelated', wars: { started_at: '2026-04-03T00:00:00Z', ended_at: '2026-04-04T00:00:00Z', war_guilds: [guilds[0], { side: 2, guild_id: third, name: 'Third Guild' }] } }
@@ -52,11 +62,14 @@ test('opponent player stats and report cards show only their wars and no raid da
   await expect(page.locator('#player-chart-summary')).toContainText('1 attacks and 1 defenses across 1 wars');
 
   await page.goto(`/report-cards.html?guild=${other}`);
+  await expect(page.getByRole('link', { name: 'Opponent Player' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Home Player' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Third Player' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Opponent Player' }).click();
   await expect(page.getByRole('heading', { name: 'Opponent Player' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Home Player' })).toHaveCount(0);
-  await page.getByRole('switch', { name: 'Show all tables' }).click();
   await expect(page.getByRole('region', { name: 'Raid performance' })).toContainText('No data yet');
   await expect(page.getByRole('region', { name: 'War performance' })).toContainText('1,000');
-  expect(loadedArchives).toEqual(['shared', 'shared']);
+  expect(loadedArchives).toEqual(['shared', 'shared', 'shared']);
+  expect(rosterRequests).toEqual([`eq.${other}`, `eq.${other}`]);
   expect(raidRequests).toEqual([]);
 });
