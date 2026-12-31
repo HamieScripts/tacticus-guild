@@ -7,6 +7,9 @@ const warResponseSelection = typeof module !== 'undefined' && module.exports
 const scoreSplitter = typeof module !== 'undefined' && module.exports
   ? require('./consts/score-splitter')
   : globalThis.TacticusScoreSplitter;
+const viewedGuild = typeof module !== 'undefined' && module.exports
+  ? require('./lib/viewed-guild')
+  : globalThis.ViewedGuild;
 
 let DATASETS = {};
 let datasetManifestLoad;
@@ -36,11 +39,16 @@ function loadDatasetManifest() {
 
 async function fetchDatasetManifest() {
   try {
+    const isSeasonPage = document.body?.dataset?.page !== 'battle-log';
+    if (window.viewedGuildReady && !await window.viewedGuildReady) return;
     const archives = await window.supabaseData.listArchivedWars();
-    DATASETS = Object.fromEntries(archives.map(dataset => [dataset.key, dataset]));
+    const relevant = viewedGuild.filterGuildWars(archives);
+    DATASETS = Object.fromEntries(relevant.map(dataset => [dataset.key, dataset]));
+    if (isSeasonPage) window.setWarSeasonDataAvailable?.(relevant.length > 0);
   } catch (error) {
     archiveCatalogError = error;
     DATASETS = {};
+    window.setWarSeasonDataAvailable?.(false, true);
   }
 }
 
@@ -114,7 +122,10 @@ const BATTLE_LOG_QUERY_KEYS = {
   attackerUnitIds: 'battleAttackerUnits',
   defenderUnitIds: 'battleDefenderUnits'
 };
-const DEFAULT_BATTLE_LOG_GUILD = '[TW] Praetorians of Terra';
+function getViewedGuildName(dataset) {
+  return dataset?.guilds?.find(guild => guild.guildId === viewedGuild.getViewedGuild().id)?.name
+    || viewedGuild.getViewedGuild().name;
+}
 const battleLogFilterOptions = {
   guild: [],
   season: [],
@@ -663,6 +674,7 @@ function buildSnapshot(data) {
 
     return {
       teamIndex: Number(guild.teamIndex),
+      guildId: guild.guildId,
       name: guild.name,
       players,
       battles: (guildBattleLogs.get(Number(guild.teamIndex)) || []).sort((a, b) => b.createdOn - a.createdOn)
@@ -730,6 +742,7 @@ function summarizeGuild(snapshot) {
 
   return {
     teamIndex: snapshot.teamIndex,
+    guildId: snapshot.guildId,
     name: snapshot.name,
     rows,
     totalPlayers,
@@ -768,10 +781,10 @@ function renderGuildTokenProjectionTable() {
 
   summaries
     .sort((a, b) => {
-      const aIsPraetorians = String(a.name || '').toLowerCase().includes('praetorians');
-      const bIsPraetorians = String(b.name || '').toLowerCase().includes('praetorians');
-      if (aIsPraetorians !== bIsPraetorians) {
-        return aIsPraetorians ? -1 : 1;
+      const aIsViewed = a.guildId === viewedGuild.getViewedGuild().id;
+      const bIsViewed = b.guildId === viewedGuild.getViewedGuild().id;
+      if (aIsViewed !== bIsViewed) {
+        return aIsViewed ? -1 : 1;
       }
 
       const aIsActive = Number(a.teamIndex) === Number(activeTeamIndex);
@@ -861,8 +874,8 @@ function getDefaultActiveGuildIndex(snapshots) {
     return 0;
   }
 
-  const praetoriansIndex = snapshots.findIndex((guild) => String(guild?.name || '').toLowerCase().includes('praetorians of terra'));
-  return praetoriansIndex >= 0 ? praetoriansIndex : 0;
+  const viewedIndex = snapshots.findIndex((guild) => guild?.guildId === viewedGuild.getViewedGuild().id);
+  return viewedIndex >= 0 ? viewedIndex : 0;
 }
 
 const SEASON_GAP_DAYS = 5; // real inter-war gaps run ~1-2 days; season breaks run ~2-3 weeks
@@ -2862,9 +2875,7 @@ async function loadWarTeamHistory(role) {
       try {
         const { data } = await window.supabaseData.loadWarDataset(dataset);
         const snapshots = buildSnapshot(data);
-        const targetTeamIndex = getPrimaryGuildTeamIndexFromData(data) || null;
-        const targetIndex = Number(targetTeamIndex);
-        const targetSnapshot = snapshots.find((snapshot) => Number(snapshot?.teamIndex) === targetIndex) || snapshots[0];
+        const targetSnapshot = snapshots.find(snapshot => snapshot.guildId === viewedGuild.getViewedGuild().id) || snapshots[0];
         const opponentSnapshot = snapshots.find((snapshot) => Number(snapshot?.teamIndex) !== Number(targetSnapshot?.teamIndex));
         const sourceSnapshot = isDefense ? opponentSnapshot : targetSnapshot;
         const teamField = isDefense ? 'defenderTeamIndex' : 'attackerTeamIndex';
@@ -2902,41 +2913,6 @@ function initWarTeamHistoryTab(role) {
     renderWarTeams(role);
   }
   return warTeamHistoryLoads.get(role);
-}
-
-function getPrimaryGuildTeamIndexFromData(data) {
-  const eventResponseData = warResponseSelection.selectPrimaryEventResponseData(data);
-  const guildData = Array.isArray(eventResponseData?.guildData) ? eventResponseData.guildData : [];
-  const guildMatch = guildData.find((guild) => String(guild?.name || '').includes('Praetorians of Terra'));
-  const fallbackGuild = guildMatch || guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex)));
-  const teamIndex = Number(fallbackGuild?.teamIndex);
-  return Number.isFinite(teamIndex) ? teamIndex : null;
-}
-
-function getPrimaryGuildNameFromData(data) {
-  const eventResponseData = warResponseSelection.selectPrimaryEventResponseData(data);
-  const guildData = Array.isArray(eventResponseData?.guildData) ? eventResponseData.guildData : [];
-  const guildMatch = guildData.find((guild) => String(guild?.name || '').includes('Praetorians of Terra'));
-  if (guildMatch?.name) {
-    return String(guildMatch.name);
-  }
-
-  const fallbackGuild = guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex)));
-  return String(fallbackGuild?.name || 'Praetorians of Terra');
-}
-
-function pickGuildSnapshotForAllWars(snapshots, teamIndex, guildName) {
-  const numericTeamIndex = Number(teamIndex);
-
-  if (Number.isFinite(numericTeamIndex)) {
-    const teamIndexMatch = snapshots.find((guild) => Number(guild?.teamIndex) === numericTeamIndex);
-    if (teamIndexMatch) return teamIndexMatch;
-  }
-
-  const guildNameMatch = snapshots.find((guild) => String(guild?.name || '').includes(String(guildName || 'Praetorians of Terra')));
-  if (guildNameMatch) return guildNameMatch;
-
-  return snapshots[0] || null;
 }
 
 function normalizeBattleForAllWars(battle, canonicalTeamIndex) {
@@ -3337,14 +3313,19 @@ async function loadAllWarsBattleLogData() {
     lastUpdatedEl.textContent = 'Loading...';
   }
   try {
+    if (standalone) await window.viewedGuildReady;
     await loadDatasetManifest();
     if (requestId !== battleLogRequestId) return;
     if (standalone) {
       seasonGroups = getWarSeasonGroups(Object.entries(DATASETS));
       const params = new URLSearchParams(window.location.search);
+      if (!params.has(BATTLE_LOG_QUERY_KEYS.guild)
+        && !(params.has(BATTLE_LOG_QUERY_KEYS.war) && !params.get(BATTLE_LOG_QUERY_KEYS.war))) {
+        battleLogFilters.guild = viewedGuild.getViewedGuild().id;
+      }
       if (!archiveCatalogError && !Object.values(BATTLE_LOG_QUERY_KEYS).some(key => params.has(key))) {
         const latestWar = seasonGroups[0]?.entries[0]?.[0];
-        battleLogFilters.guild = DEFAULT_BATTLE_LOG_GUILD;
+        battleLogFilters.guild = viewedGuild.getViewedGuild().id;
         battleLogFilters.season = latestWar || '';
         battleLogFilters.war = latestWar || '';
         requestedWar = battleLogRequestedWar = battleLogFilters.war;
@@ -3358,7 +3339,7 @@ async function loadAllWarsBattleLogData() {
       filterSummary.textContent = 'The requested war is unavailable.';
       return;
     }
-    await loadPortraitLookups();
+    if (Object.keys(DATASETS).length) await loadPortraitLookups();
     if (requestId !== battleLogRequestId) return;
 
     const datasets = getLoadedDatasetDescriptors().filter(({ key }) => !requestedWar || key === requestedWar);
@@ -3384,14 +3365,11 @@ async function loadAllWarsBattleLogData() {
       const season = seasonGroups.find((group) => group.entries.some(([key]) => key === dataset.key));
       const seasonKey = season?.entries?.[0]?.[0] || dataset.key;
       const seasonLabel = season?.label || dataset.label;
-      const targetTeamIndex = getPrimaryGuildTeamIndexFromData(data);
-      const targetGuildName = getPrimaryGuildNameFromData(data);
       const snapshots = buildSnapshot(data);
-
-      const targetSnapshot = pickGuildSnapshotForAllWars(snapshots, targetTeamIndex, targetGuildName);
+      const targetSnapshot = snapshots.find(snapshot => snapshot.guildId === viewedGuild.getViewedGuild().id);
       if (targetSnapshot) {
         const opponentSnapshot = snapshots.find((snapshot) => Number(snapshot?.teamIndex) !== Number(targetSnapshot.teamIndex)) || null;
-        const attackerGuildName = String(targetSnapshot.name || targetGuildName || 'Praetorians of Terra');
+        const attackerGuildName = String(targetSnapshot.name || viewedGuild.getViewedGuild().name);
         const defenderGuildName = String(opponentSnapshot?.name || 'Unknown guild');
         const defenseBattles = Array.isArray(opponentSnapshot?.battles)
           ? opponentSnapshot.battles
@@ -3403,6 +3381,8 @@ async function loadAllWarsBattleLogData() {
                 seasonKey,
                 seasonLabel,
                 battleRole: 'defense',
+                attackerGuildId: opponentSnapshot?.guildId || null,
+                defenderGuildId: targetSnapshot.guildId || null,
                 attackerGuildName: defenderGuildName,
                 defenderGuildName: attackerGuildName
               }))
@@ -3415,6 +3395,8 @@ async function loadAllWarsBattleLogData() {
               seasonKey,
               seasonLabel,
               battleRole: 'attack',
+              attackerGuildId: targetSnapshot.guildId || null,
+              defenderGuildId: opponentSnapshot?.guildId || null,
               attackerGuildName,
               defenderGuildName
             }))
@@ -3453,7 +3435,7 @@ async function loadAllWarsBattleLogData() {
     const combinedSnapshot = {
       teamIndex: null,
       battleLogScope: 'combined',
-      name: String(allGuildSnapshots[0]?.name || 'Praetorians of Terra'),
+      name: String(allGuildSnapshots[0]?.name || viewedGuild.getViewedGuild().displayName),
       battles: mergeBattleLogsFromSnapshots(allGuildSnapshots)
     };
 
@@ -3465,10 +3447,7 @@ async function loadAllWarsBattleLogData() {
       battleLogFilters.war = currentSeason.entries[0][0];
     }
     if (!standalone && !battleLogFilters.guild) {
-      const guildName = combinedSnapshot.battles
-        .flatMap((battle) => [battle.attackerGuildName, battle.defenderGuildName])
-        .find((name) => String(name || '').toLowerCase().includes('praetorians'));
-      if (guildName) battleLogFilters.guild = guildName;
+      battleLogFilters.guild = viewedGuild.getViewedGuild().id;
     }
     syncBattleLogFiltersToUrl({ replace: true });
 
@@ -3482,7 +3461,7 @@ async function loadAllWarsBattleLogData() {
     renderPlayerTotalsTable(combinedSnapshot.battles, 'defense');
 
     if (statusMessage) {
-      statusMessage.textContent = `Loaded ${combinedSnapshot.battles.length.toLocaleString()} battles across ${results.length.toLocaleString()} wars for Praetorians of Terra.`;
+      statusMessage.textContent = `Loaded ${combinedSnapshot.battles.length.toLocaleString()} battles across ${results.length.toLocaleString()} wars for ${viewedGuild.getViewedGuild().displayName}.`;
     }
     battleLogDataLoaded = true;
   } catch (error) {
@@ -3492,7 +3471,7 @@ async function loadAllWarsBattleLogData() {
       filterSummary.textContent = 'Could not load the battle log. Reload to try again.';
       return;
     }
-    guildSnapshots = [{ teamIndex: null, battleLogScope: 'combined', name: 'Praetorians of Terra', battles: [] }];
+    guildSnapshots = [{ teamIndex: null, battleLogScope: 'combined', name: viewedGuild.getViewedGuild().displayName, battles: [] }];
     activeGuildIndex = 0;
     renderLastUpdated({ responseLastModified: null, dataTimestamp: null });
     setupBattleLogFilters();
@@ -3673,14 +3652,16 @@ function updateBattleLogScopeFilterOptions(snapshot) {
   if (!guildSelect || !seasonSelect || !warSelect) return;
 
   const battles = Array.isArray(snapshot?.battles) ? snapshot.battles : [];
-  const guilds = new Set();
+  const guilds = new Map();
   const seasons = new Map();
   const wars = new Map();
 
   battles.forEach((battle) => {
-    [battle.attackerGuildName, battle.defenderGuildName].forEach((name) => {
-      if (name) guilds.add(String(name));
-    });
+    [[battle.attackerGuildId, battle.attackerGuildName], [battle.defenderGuildId, battle.defenderGuildName]]
+      .forEach(([id, name]) => {
+        const key = String(id || name);
+        if (name && !guilds.has(key)) guilds.set(key, String(name));
+      });
     if (battle.seasonKey) seasons.set(String(battle.seasonKey), String(battle.seasonLabel || battle.seasonKey));
     if (battle.datasetKey && (!battleLogFilters.season || battle.seasonKey === battleLogFilters.season)) {
       wars.set(String(battle.datasetKey), String(battle.datasetLabel || battle.datasetKey));
@@ -3688,7 +3669,8 @@ function updateBattleLogScopeFilterOptions(snapshot) {
   });
 
   if (document.body.dataset.page === 'battle-log') {
-    guilds.add(DEFAULT_BATTLE_LOG_GUILD);
+    const viewed = viewedGuild.getViewedGuild();
+    guilds.set(viewed.id, getViewedGuildName(DATASETS[battleLogFilters.war]));
     for (const season of seasonGroups) {
       const seasonKey = season.entries[0][0];
       seasons.set(seasonKey, season.label);
@@ -3698,13 +3680,17 @@ function updateBattleLogScopeFilterOptions(snapshot) {
     }
   }
 
-  battleLogFilterOptions.guild = Array.from(guilds).sort((a, b) => a.localeCompare(b));
+  battleLogFilterOptions.guild = Array.from(guilds.entries()).sort((a, b) => a[1].localeCompare(b[1]));
+  if (battleLogFilters.guild && !guilds.has(battleLogFilters.guild)) {
+    const legacy = battleLogFilterOptions.guild.find(([, name]) => name === battleLogFilters.guild);
+    if (legacy) battleLogFilters.guild = legacy[0];
+  }
   battleLogFilterOptions.season = Array.from(seasons.entries()).sort((a, b) => b[1].localeCompare(a[1]));
   battleLogFilterOptions.war = Array.from(wars.entries()).sort((a, b) => b[1].localeCompare(a[1]));
 
   guildSelect.innerHTML = '<option value="">All guilds</option>';
-  battleLogFilterOptions.guild.forEach((guild) => {
-    guildSelect.innerHTML += `<option value="${escapeHtml(guild)}">${escapeHtml(guild)}</option>`;
+  battleLogFilterOptions.guild.forEach(([id, name]) => {
+    guildSelect.innerHTML += `<option value="${escapeHtml(id)}">${escapeHtml(name)}</option>`;
   });
   seasonSelect.innerHTML = '<option value="">All seasons</option>';
   battleLogFilterOptions.season.forEach(([key, label]) => {
@@ -4097,8 +4083,8 @@ function renderBattleLog(snapshot) {
       const outcome = getBattleOutcome(battle);
 
       if (battleLogFilters.guild) {
-        const matchesGuild = battle.attackerGuildName === battleLogFilters.guild
-          || battle.defenderGuildName === battleLogFilters.guild;
+        const matchesGuild = battle.attackerGuildId === battleLogFilters.guild
+          || battle.defenderGuildId === battleLogFilters.guild;
         if (!matchesGuild) return false;
       }
 
@@ -4240,7 +4226,7 @@ function renderBattleLog(snapshot) {
   battleList.innerHTML = '';
 
   if (battles.length === 0) {
-    battleList.innerHTML = '<div class="rounded-lg border border-dashed border-slate-500/40 p-3 text-slate-400">No battles found for this guild yet.</div>';
+    battleList.innerHTML = '<div class="rounded-lg border border-dashed border-slate-500/40 p-3 text-slate-400">No data yet</div>';
     return;
   }
 

@@ -8,6 +8,24 @@ const {
   selectWarSeasons
 } = require('../src/lib/report-card-metrics');
 
+test('war report follows the viewed guild ID rather than a familiar name', () => {
+  const report = buildWarStats({ eventResults: [{
+    eventResultType: 'SUCCESS',
+    eventResponseData: {
+      guildData: [
+        { teamIndex: 1, guildId: 'other', name: '[TW] Praetorians of Terra' },
+        { teamIndex: 2, guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5', name: 'Renamed guild' }
+      ],
+      activityLogs: [
+        { id: 'one', type: 'battleFinished', userId: 'other', teamIndex: 1, score: 500 },
+        { id: 'two', type: 'battleFinished', userId: 'viewed', teamIndex: 2, score: 1000 }
+      ]
+    }
+  }] });
+  assert.equal(report.players.get('viewed').totalScore, 1000);
+  assert.equal(report.players.has('other'), false);
+});
+
 test('raid totals include bomb damage but average and activity count only tokens', () => {
   const report = buildRaidSeasonStats({
     season: 112,

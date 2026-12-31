@@ -10,10 +10,11 @@ A Guild Wars analytics and team composition dashboard for the game *Praetorians 
 |------|-------------|
 | `index.html` | Home overview with dataset selection |
 | `guild-wars.html` | Guild Wars overview — token usage, battle performance, score projections |
+| `guild-wars-battle-log.html` | Viewed Guild's recorded battles, with shareable filters |
 | `guild-raid.html` | Guild Raid season — boss encounters by tier, attacks, and per-player damage |
-| `guild-teams.html` | Team composition library and builder *(dev only)* |
-| `player-page.html` | Per-player average attack/defense scores with scatter plots *(dev only)* |
-| `report-cards.html` | Recent raid and war performance cards *(direct URL only; hidden from menus)* |
+| `guild-teams.html` | Team composition library and builder |
+| `player-page.html` | Per-player average attack/defense scores with scatter plots |
+| `report-cards.html` | Recent raid and war performance cards |
 
 ## Skill Ratings
 
@@ -68,6 +69,18 @@ data/
 ```
 
 Switch between datasets via the `?dataset=<key>` URL parameter.
+
+Use the avatar menu's Switch guild action to search recorded Guilds. The selection
+is shared in `?guild=<game-id>` and follows links between pages. Without it,
+the site opens on the User's Home Guild, or Praetorians of Terra. Other Guilds are labelled as having
+partial data. The Battle Log offers only wars involving the viewed Guild and
+defaults to its latest recorded season and war, with that Guild selected.
+Attacks and defences follow its point of view. Battle Log filters are captured
+in the URL for sharing, reload, and browser history; changing the viewed Guild
+clears the previous filters. A Guild without recorded battles sees "No data yet".
+Pages without records for the viewed Guild show "No data yet".
+The shared viewed Guild state is in `src/lib/viewed-guild.js`. War archives use
+game IDs; Praetorians raid records use the linked guild tag `XXPQS`.
 
 ## Scripts
 
@@ -127,6 +140,34 @@ The data-driven pages read from Supabase in the browser via
 which returns the same shapes the JSON files provided. Team and portrait metadata
 also comes from Supabase. Portrait sprite lookups are keyed by the sprite image
 version so a site never uses coordinates for a different sprite.
+
+The avatar menu offers optional Google and Discord sign-in. Sessions
+persist in the browser, and signing out does not affect public guild data.
+OAuth returns to the current page and query string, adding `?guild=` for the
+viewed Guild. Provider configuration and the live redirect checks are tracked
+in #17.
+
+A User can set or change one Home Guild from the avatar menu; guests are asked
+to sign in first, and the requested Home Guild is saved after sign-in succeeds.
+The viewed Guild comes from `?guild=`, then the Home Guild, then Praetorians of
+Terra, and viewing never changes the Home Guild. A document opened without
+`?guild=` reloads with the Home Guild in its URL; if the lookup fails or takes
+more than three seconds, Praetorians of Terra is shown.
+
+Apply the [Home Guild migration](supabase/migrations/20261230000000_home_guild.sql)
+to the Supabase project, then run `node scripts/db-verify.js` (it needs the
+service-role key, and creates and deletes two temporary Users) to check that
+Home Guilds are private and guild data is still public.
+
+A signed-in User can delete their User record and Home Guild from account
+settings after confirmation. Before deploying, the project owner must apply the Home Guild
+migration and `20261230000001_delete_my_account.sql` in order to the Supabase
+project. The deletion RPC runs in the database with elevated privileges, accepts
+no user ID, and is executable only by authenticated callers. No service-role
+key is sent to the browser. Run `node scripts/db-verify.js` with the project URL,
+anon key and service-role key configured to verify isolation on the real project;
+it creates and removes two temporary test Users.
+
 Apply the [raid player summaries migration](supabase/migrations/20261119000003_raid_player_summaries.sql)
 before deploying the Player Stats and Report Cards changes. Raid exports remain
 under `data/` for imports.

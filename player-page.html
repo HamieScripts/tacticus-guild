@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Praetorians of Terra - Player Stats</title>
     <link rel="stylesheet" href="src/tailwind.css" />
+    <script src="src/lib/viewed-guild-state.js"></script>
+    <script src="src/viewed-guild.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script src="src/numeric-font.js" defer></script>
   </head>
@@ -33,11 +35,14 @@
             <li>
               <a href="guild-raid.html" class="inline-flex rounded-lg border border-slate-600/80 bg-slate-900/80 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/70 hover:text-white">Guild Raid</a>
             </li>
-            <li data-prod-hidden>
+            <li>
               <a href="guild-teams.html" class="inline-flex rounded-lg border border-slate-600/80 bg-slate-900/80 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/70 hover:text-white">Guild Teams</a>
             </li>
-            <li data-prod-hidden>
+            <li>
               <a href="player-page.html" aria-current="page" class="inline-flex rounded-lg border border-cyan-400/70 bg-cyan-500/15 px-4 py-2 text-sm font-semibold text-cyan-200">Player Stats</a>
+            </li>
+            <li>
+              <a href="report-cards.html" class="inline-flex rounded-lg border border-slate-600/80 bg-slate-900/80 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/70 hover:text-white">Report Cards</a>
             </li>
           </ul>
         </nav>
@@ -91,7 +96,9 @@
     </div>
 
     <script src="src/navigation.js"></script>
+    <script src="src/lib/viewed-guild.js"></script>
     <script src="src/lib/supabase-config.js"></script>
+    <script src="src/auth.js" defer></script>
     <script src="src/lib/supabase-data.js"></script>
     <script src="src/consts/tile-scores.js"></script>
     <script src="src/consts/score-splitter.js"></script>
@@ -128,9 +135,6 @@
           }
         });
 
-        if (shouldHide && /player-page\.html$/i.test(window.location.pathname)) {
-          window.location.replace('index.html');
-        }
       };
 
       document.addEventListener('DOMContentLoaded', () => {

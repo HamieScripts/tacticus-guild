@@ -61,6 +61,10 @@ async function loadPortraitManifest() {
 }
 
 async function loadTeamsData() {
+  if (!ViewedGuild.isDefaultGuild()) {
+    teamsState.teams = [];
+    return;
+  }
   const json = await window.supabaseData.getSiteData('guild-teams');
   if (!Array.isArray(json)) throw new Error('Invalid guild teams data');
   teamsState.teams = json;
@@ -173,7 +177,7 @@ function buildBattleLogEntry(log, dataset, teamIndexToGuildName, playerNames, al
 }
 
 async function loadBattleLogsData() {
-  const datasets = await window.supabaseData.listArchivedWars();
+  const datasets = ViewedGuild.filterGuildWars(await window.supabaseData.listArchivedWars());
 
   const logs = [];
 
@@ -204,10 +208,15 @@ async function loadBattleLogsData() {
     });
 
     const allTeamIndexes = Array.from(teamIndexToGuildName.keys());
+    const viewedSide = guildData.find(guild => ViewedGuild.guildIdForWarGuild(guild) === ViewedGuild.getViewedGuild().id)?.teamIndex;
+    if (viewedSide == null || !allTeamIndexes.includes(Number(viewedSide))) return;
 
     activityLogs.forEach((log) => {
       const entry = buildBattleLogEntry(log, dataset, teamIndexToGuildName, playerNames, allTeamIndexes);
-      if (entry) logs.push(entry);
+      if (entry && allTeamIndexes.includes(Number(log.teamIndex))) {
+        entry.viewedGuildAttacked = Number(log.teamIndex) === Number(viewedSide);
+        logs.push(entry);
+      }
     });
   });
 
@@ -485,12 +494,10 @@ function getCoreMatchData(normalizedCore) {
   const cached = teamsState.coreMatchCache.get(cacheKey);
   if (cached) return cached;
 
-  const attackMatches = hasCoreSelection
-    ? teamsState.battleLogs.filter((log) => isExactCoreMatch(normalizedCore, log.attackerUnitsNormalized))
-    : teamsState.battleLogs.slice();
-  const defenseMatches = hasCoreSelection
-    ? teamsState.battleLogs.filter((log) => isExactCoreMatch(normalizedCore, log.defenderUnitsNormalized))
-    : teamsState.battleLogs.slice();
+  const attackMatches = teamsState.battleLogs.filter((log) => log.viewedGuildAttacked
+    && (!hasCoreSelection || isExactCoreMatch(normalizedCore, log.attackerUnitsNormalized)));
+  const defenseMatches = teamsState.battleLogs.filter((log) => !log.viewedGuildAttacked
+    && (!hasCoreSelection || isExactCoreMatch(normalizedCore, log.defenderUnitsNormalized)));
 
   const computed = {
     attackMatches,
@@ -605,7 +612,9 @@ function renderTeams() {
 
   const sortedTeams = getFilteredAndSortedTeams();
   if (!Array.isArray(sortedTeams) || sortedTeams.length === 0) {
-    container.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-500/70 bg-slate-950/60 p-6 text-sm text-slate-400">No builds published yet.</div>';
+    const message = ViewedGuild.isDefaultGuild()
+      ? 'No builds published yet.' : 'No data yet';
+    container.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-500/70 bg-slate-950/60 p-6 text-sm text-slate-400">${message}</div>`;
     return;
   }
 
@@ -1190,6 +1199,7 @@ function setupBuilderEvents() {
 }
 
 async function initGuildTeamsPage() {
+  if (!ViewedGuild.isDefaultGuild()) renderTeams();
   await Promise.all([loadPortraitMap(), loadPortraitManifest(), loadTeamsData(), loadBattleLogsData()]);
   teamsState.teams = teamsState.teams.map((team) => ensureTeamShape(team));
   teamsState.experimentTeam = ensureTeamShape(createExperimentTeam());
@@ -1212,7 +1222,9 @@ if (typeof document !== 'undefined') initGuildTeamsPage().catch(error => {
   const status = document.createElement('p');
   status.setAttribute('role', 'alert');
   status.textContent = 'Could not load team data from Supabase. Reload to try again.';
-  document.getElementById('teams-list').replaceChildren(status);
+  const container = document.getElementById('teams-list');
+  if (ViewedGuild.isDefaultGuild()) container.replaceChildren(status);
+  else container.append(status);
 });
 
 if (typeof module !== 'undefined' && module.exports) {

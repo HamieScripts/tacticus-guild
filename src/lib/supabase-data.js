@@ -60,6 +60,12 @@
     if (client) return client;
     if (typeof supabase === 'undefined' || typeof SUPABASE_URL === 'undefined') return null;
     client = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+        storageKey: 'public-guild-data'
+      },
       global: { fetch: fetchSupabase }
     });
     return client;
@@ -322,16 +328,20 @@
     const db = getClient();
     if (!db) throw new Error('War archive database is unavailable');
     const rows = await fetchAll(() => db.from('war_archives')
-      .select('archive_key,wars(started_at,ended_at,war_guilds(side,name))').order('archive_key'));
+      .select('archive_key,wars(started_at,ended_at,war_guilds(side,guild_id,name))').order('archive_key'));
     return rows.map(({ archive_key: archiveKey, wars: war }) => {
-      const guildNames = [...war.war_guilds].sort((left, right) => left.side - right.side)
-        .map(guild => String(guild.name || 'Unknown guild').trim().replace(/\s+/g, ' '));
-      const [first = 'Unknown guild', second = 'Unknown guild'] = guildNames;
-      const opponent = first === '[TW] Praetorians of Terra' ? second : first;
+      const guilds = [...war.war_guilds].sort((left, right) => left.side - right.side)
+        .map(guild => ({
+          teamIndex: guild.side, guildId: guild.guild_id,
+          name: String(guild.name || 'Unknown guild').trim().replace(/\s+/g, ' ')
+        }));
+      const [first = 'Unknown guild', second = 'Unknown guild'] = guilds.map(guild => guild.name);
+      const opponent = guilds.find(guild => guild.guildId !== ViewedGuild.getViewedGuild().id)?.name || 'Unknown guild';
       const end = new Date(war.ended_at).toISOString();
       const date = end.slice(0, 10);
       return {
         archiveKey,
+        guilds,
         key: `history-${date}-${archiveKey.slice(0, 8)}`,
         label: `${opponent} (${date})`,
         sourceLabel: `${first} vs. ${second} (${date})`,

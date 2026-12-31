@@ -6,7 +6,7 @@ const WAR_DIR = path.join(DATA_ROOT, 'war');
 const MANIFEST_PATH = path.join(DATA_ROOT, 'dataset-manifest.json');
 const HASH_PATH = path.join(DATA_ROOT, 'dataset-manifest.hash');
 
-const OUR_GUILD = '[TW] Praetorians of Terra';
+const { getViewedGuild } = require('../src/lib/viewed-guild');
 
 function formatDateFromTimestamp(value) {
   const date = value instanceof Date ? value : new Date(value);
@@ -42,7 +42,7 @@ function getCreatedOnRange(data) {
   };
 }
 
-function getPrimaryGuildNames(data) {
+function getPrimaryGuilds(data) {
   const eventResults = Array.isArray(data?.eventResults) ? data.eventResults : [];
   const primaryEvent = eventResults
     .map((eventResult) => eventResult?.eventResponseData)
@@ -56,14 +56,13 @@ function getPrimaryGuildNames(data) {
     })[0];
 
   const guildData = Array.isArray(primaryEvent?.guildData) ? primaryEvent.guildData : [];
-  const names = guildData
-    .map((guild) => cleanGuildName(guild?.name))
-    .filter(Boolean)
+  const guilds = guildData
+    .map((guild) => ({ guildId: guild?.guildId, name: cleanGuildName(guild?.name) }))
+    .filter((guild) => guild.name)
     .slice(0, 2);
 
-  if (names.length >= 2) return names;
-  if (names.length === 1) return [names[0], 'Unknown guild'];
-  return ['Unknown guild', 'Unknown guild'];
+  while (guilds.length < 2) guilds.push({ name: 'Unknown guild' });
+  return guilds;
 }
 
 function main() {
@@ -84,8 +83,9 @@ function main() {
     })();
     const { start: startCreatedOn, end: latestCreatedOn } = getCreatedOnRange(data);
     const date = formatDateFromTimestamp(latestCreatedOn ?? fs.statSync(filePath).mtime);
-    const [guildA, guildB] = getPrimaryGuildNames(data);
-    const opponent = guildA === OUR_GUILD ? guildB : guildA;
+    const guilds = getPrimaryGuilds(data);
+    const [guildA, guildB] = guilds.map((guild) => guild.name);
+    const opponent = guilds.find((guild) => guild.guildId !== getViewedGuild().id)?.name || 'Unknown guild';
     const key = `history-${date}-${fileName.slice(0, 8)}`;
     const label = `${opponent} (${date})`;
     const sourceLabel = `${guildA} vs. ${guildB} (${date})`;

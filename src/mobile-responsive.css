@@ -2,6 +2,228 @@
   color-scheme: dark;
 }
 
+.guild-loading {
+  display: none;
+  margin: 1rem 0;
+  color: #cbd5e1;
+}
+
+[data-guild-pending] .guild-loading,
+[data-home-guild-pending] .guild-loading {
+  display: block;
+}
+
+[data-guild-pending] .site-scroll,
+[data-guild-empty] .site-scroll {
+  display: none !important;
+}
+
+[data-home-guild-pending] .site-header h1,
+[data-home-guild-pending] .site-scroll {
+  visibility: hidden;
+}
+
+.guild-view-notice {
+  margin-top: 1.5rem;
+}
+
+.auth-menu {
+  position: relative;
+  flex: none;
+}
+
+.auth-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #475569;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.auth-toggle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-toggle svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.auth-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  z-index: 70;
+  display: grid;
+  gap: 0.25rem;
+  width: min(20rem, 90vw);
+  padding: 0.75rem;
+  border: 1px solid #475569;
+  border-radius: 0.875rem;
+  background: #0f172a;
+  box-shadow: 0 1rem 2rem #0009;
+}
+
+.auth-panel[hidden] {
+  display: none;
+}
+
+.auth-panel button,
+.app-dialog button,
+.guild-search input {
+  border: 1px solid #475569;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  background: #1e293b;
+  color: #f1f5f9;
+  text-align: left;
+}
+
+.auth-panel button:hover,
+.app-dialog button:hover {
+  border-color: #22d3ee;
+  background: #27364d;
+}
+
+.auth-toggle:focus-visible,
+.auth-panel button:focus-visible,
+.app-dialog button:focus-visible,
+.guild-search input:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.home-guild-indicator,
+.user-identity {
+  padding: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.user-identity {
+  color: #f1f5f9;
+  font-weight: 700;
+}
+
+.app-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: min(80vh, 48rem);
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid #475569;
+  border-radius: 1rem;
+  background: #0f172a;
+  color: #f1f5f9;
+  box-shadow: 0 1rem 3rem #000b;
+}
+
+.app-dialog::backdrop {
+  background: #020617cc;
+}
+
+.dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.dialog-heading h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.dialog-heading p,
+.guild-picker-message {
+  margin-top: 0.25rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.app-dialog .dialog-close {
+  padding: 0.25rem 0.65rem;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.guild-search {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.guild-search input {
+  width: 100%;
+}
+
+.guild-picker-results {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.guild-picker-results button {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.guild-picker-results small {
+  color: #94a3b8;
+}
+
+.auth-dialog > button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.provider-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #fff;
+  color: #4285f4;
+  font-weight: 800;
+}
+
+.provider-discord .provider-icon {
+  background: #5865f2;
+  color: #fff;
+}
+
+.provider-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.app-dialog .danger-button {
+  border-color: #be123c;
+  color: #fecdd3;
+}
+
+.dialog-error {
+  margin-top: 0.75rem;
+  color: #fda4af;
+}
+
+.auth-message {
+  margin-top: 0.5rem;
+  color: #fda4af;
+}
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;

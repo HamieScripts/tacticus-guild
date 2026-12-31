@@ -3,6 +3,8 @@
     || (typeof module !== 'undefined' && module.exports ? require('./war-battle-scoring') : null);
   const warResponseSelection = globalScope.WarResponseSelection
     || (typeof module !== 'undefined' && module.exports ? require('./war-response-selection') : null);
+  const viewedGuild = globalScope.ViewedGuild
+    || (typeof module !== 'undefined' && module.exports ? require('./viewed-guild') : null);
 
   function percentileRank(value, population) {
     if (population.length <= 1) return 100;
@@ -128,9 +130,8 @@
   function buildWarStats(data, label = 'War') {
     const eventData = warResponseSelection.selectSuccessfulEventResponseData(data);
     const guilds = Array.isArray(eventData?.guildData) ? eventData.guildData : [];
-    const guild = guilds.find((entry) => (
-      String(entry?.guildTag || '').toUpperCase() === 'XXPQS'
-      || String(entry?.name || '').toLowerCase().includes('praetorians of terra')
+    const guild = guilds.find(entry => (
+      viewedGuild.guildIdForWarGuild(entry) === viewedGuild.getViewedGuild().id
     ));
     const ourTeamIndex = Number(guild?.teamIndex);
     const players = new Map();

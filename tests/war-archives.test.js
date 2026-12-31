@@ -7,6 +7,31 @@ const { buildArchiveImport, syncArchive } = require('../scripts/import-war-archi
 const archiveKey = 'effdbc91-0bed-48b6-9300-850c24c4e0d1';
 const rawArchive = require(`../data/war/${archiveKey}.json`);
 
+test('archive opponent labels follow the viewed guild ID regardless of side or name', async () => {
+  let guildId = 'a';
+  const context = {
+    window: {},
+    ViewedGuild: { getViewedGuild: () => ({ id: guildId }) },
+    SUPABASE_URL: 'https://example.test', SUPABASE_ANON_KEY: 'test',
+    supabase: { createClient: () => ({ from: () => ({ select: () => ({
+      order: () => ({ range: async () => ({ data: [{
+        archive_key: archiveKey,
+        wars: {
+          started_at: '2026-09-01T00:00:00Z', ended_at: '2026-09-02T00:00:00Z',
+          war_guilds: [
+            { side: 2, guild_id: 'a', name: 'Renamed guild' },
+            { side: 1, guild_id: 'b', name: '[TW] Praetorians of Terra' },
+          ],
+        },
+      }] }) }),
+    }) }) }) },
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/lib/supabase-data'), 'utf8'), context);
+  assert.equal((await context.window.supabaseData.listArchivedWars())[0].label, '[TW] Praetorians of Terra (2026-09-02)');
+  guildId = 'b';
+  assert.equal((await context.window.supabaseData.listArchivedWars())[0].label, 'Renamed guild (2026-09-02)');
+});
+
 test('rejects changes to an already published war archive', async () => {
   const archive = buildArchiveImport(archiveKey, rawArchive);
   const db = { rpc: async (name, args) => {
@@ -122,6 +147,7 @@ test('loads archived battles only from Supabase and rejects live war requests', 
   };
   const context = {
     window: {},
+    ViewedGuild: require('../src/lib/viewed-guild'),
     SUPABASE_URL: 'https://example.test',
     SUPABASE_ANON_KEY: 'test',
     setTimeout: () => {},
@@ -132,14 +158,17 @@ test('loads archived battles only from Supabase and rejects live war requests', 
     supabase: { createClient: () => ({ from: (table) => {
       requests.push(table);
       if (table === 'war_archives') return { select: columns => ({
-        order: () => ({ range: async () => ({ data: [{
+        order: () => ({ range: async () => {
+          assert.match(columns, /war_guilds\(side,guild_id,name\)/);
+          return { data: [{
           archive_key: archiveKey,
           wars: {
             started_at: battle.fought_at,
             ended_at: battle.fought_at,
-            war_guilds: [{ side: 1, name: '[TW] Praetorians of Terra' }, { side: 2, name: 'Opponent' }],
+            war_guilds: [{ side: 1, guild_id: 'opponent', name: 'Opponent' }, { side: 2, guild_id: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5', name: 'Renamed guild' }],
           },
-        }] }) }),
+          }] };
+        } }),
         eq: (field, value) => {
           assert.doesNotMatch(columns, /war_battles\(/);
           const query = {
@@ -184,6 +213,10 @@ test('loads archived battles only from Supabase and rejects live war requests', 
   const [archive] = await listArchivedWars();
   assert.equal(archive.archiveKey, archiveKey);
   assert.equal(archive.label, 'Opponent (2026-09-01)');
+  assert.deepEqual(JSON.parse(JSON.stringify(archive.guilds)), [
+    { teamIndex: 1, guildId: 'opponent', name: 'Opponent' },
+    { teamIndex: 2, guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5', name: 'Renamed guild' },
+  ]);
   const loaded = await loadWarDataset(archive);
   const { guildData, playerData, activityLogs } = JSON.parse(JSON.stringify(loaded.data.eventResults[0].eventResponseData));
   assert.deepEqual(guildData.map(guild => guild.guildId), ['first-guild', 'second-guild']);

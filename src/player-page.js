@@ -4,6 +4,9 @@ const warBattleScoring = typeof module !== 'undefined' && module.exports
 const warResponseSelection = typeof module !== 'undefined' && module.exports
   ? require('./lib/war-response-selection')
   : globalThis.WarResponseSelection;
+const viewedGuild = typeof module !== 'undefined' && module.exports
+  ? require('./lib/viewed-guild')
+  : globalThis.ViewedGuild;
 
 const PLAYER_PAGE_STATE = {
   wars: [],
@@ -44,15 +47,19 @@ function getLatestActivityTimestamp(eventResponseData) {
 }
 
 async function loadDatasetManifest() {
-  return window.supabaseData.listArchivedWars();
+  return viewedGuild.filterGuildWars(await window.supabaseData.listArchivedWars());
 }
 
 function getGuildTeamIndexes(eventResponseData) {
   const guildData = Array.isArray(eventResponseData?.guildData) ? eventResponseData.guildData : [];
-  const praetoriansGuild = guildData.find((guild) => String(guild?.name || '').toLowerCase().includes('praetorians of terra'));
-  const fallbackGuild = guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex)));
+  const selectedGuild = guildData.find((guild) => (
+    viewedGuild.guildIdForWarGuild(guild) === viewedGuild.getViewedGuild().id
+  ));
+  const fallbackGuild = viewedGuild.isDefaultGuild()
+    && guildData.every(guild => !guild?.guildId && !guild?.guildTag)
+    ? guildData.find((guild) => Number.isFinite(Number(guild?.teamIndex))) : null;
 
-  const ourTeamIndex = Number(praetoriansGuild?.teamIndex ?? fallbackGuild?.teamIndex);
+  const ourTeamIndex = Number(selectedGuild?.teamIndex ?? fallbackGuild?.teamIndex);
   const opponentTeamIndex = Number(
     guildData.find((guild) => Number(guild?.teamIndex) !== ourTeamIndex)?.teamIndex
   );
@@ -414,7 +421,8 @@ function renderRaidChart() {
   if (!selectedPlayerId || seasons.length === 0) {
     svg.innerHTML = '';
     renderPlayerChartLegend([]);
-    setSummaryText('No guild raid history is available.');
+    setSummaryText(viewedGuild.isDefaultGuild()
+      ? 'No guild raid history is available.' : 'No data yet');
     return;
   }
 
@@ -536,7 +544,8 @@ function renderChart() {
   if (!selectedPlayerId) {
     svg.innerHTML = '';
     renderPlayerChartLegend([]);
-    setSummaryText('No player data available.');
+    setSummaryText(viewedGuild.isDefaultGuild()
+      ? 'No player data available.' : 'No data yet');
     return;
   }
 
@@ -766,7 +775,7 @@ async function initializePlayerPage() {
 
   const [datasets, raidSeasons, playerDirectory] = await Promise.all([
     loadDatasetManifest(),
-    loadRaidPlayerStats(),
+    viewedGuild.isDefaultGuild() ? loadRaidPlayerStats() : [],
     window.supabaseData.getPlayers({ skipPreflight: true })
   ]);
   const results = await Promise.all(datasets.map(async (dataset) => {

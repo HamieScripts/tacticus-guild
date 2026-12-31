@@ -28,7 +28,7 @@
   }
 
   async function loadWars() {
-    const archives = await window.supabaseData.listArchivedWars();
+    const archives = ViewedGuild.filterGuildWars(await window.supabaseData.listArchivedWars());
     const seasonGroups = window.ReportCardMetrics.selectWarSeasons(
       archives,
       3
@@ -154,7 +154,8 @@
       </tr>`;
     });
 
-    return renderTable(['Season', 'Total dmg', '', 'Avg/token', 'Rank', 'Grade'], rows, 'No raid data.', [1, 2, 3, 4, 5]);
+    return renderTable(['Season', 'Total dmg', '', 'Avg/token', 'Rank', 'Grade'], rows,
+      ViewedGuild.isDefaultGuild() ? 'No raid data.' : 'No data yet', [1, 2, 3, 4, 5]);
   }
 
   function renderWarTable(card, wars) {
@@ -198,7 +199,8 @@
 
     count.textContent = `${visibleCards.length} of ${cards.length} players`;
     status.textContent = cards.length === 0
-      ? 'No player activity was found in the selected periods.'
+      ? (ViewedGuild.isDefaultGuild()
+        ? 'No player activity was found in the selected periods.' : 'No data yet')
       : (visibleCards.length === 0 ? 'No players match that search.' : '');
     container.innerHTML = visibleCards.map((card) => `
       <article class="min-w-0 rounded-lg border border-slate-700/80 bg-slate-900/80 p-3 shadow-lg shadow-black/20">
@@ -211,6 +213,7 @@
             <div class="flex flex-col items-center gap-1">
               <div class="flex h-14 w-14 items-center justify-center rounded-md border text-2xl font-black ${getGradeClasses(card.raidGrade)}" title="Average total damage across ${card.raidSeasonsPlayed} of ${card.raidSeasonCount} raid seasons">${escapeHtml(getGradeLabel(card.raidGrade, card.raidDataIncomplete))}</div>
               <span class="text-[10px] font-bold uppercase text-slate-400">Raid</span>
+              ${ViewedGuild.isDefaultGuild() ? '' : '<span class="text-xs text-slate-400">No data yet</span>'}
             </div>
             <div class="flex flex-col items-center gap-1">
               <div class="flex h-14 w-14 items-center justify-center rounded-md border text-2xl font-black ${getGradeClasses(card.warGrade)}" title="Average rank ${Number.isFinite(card.averageWarRank) ? card.averageWarRank.toFixed(1) : '—'} across ${card.warWarsPlayed} of ${card.warCount} wars">${escapeHtml(getGradeLabel(card.warGrade, card.warDataIncomplete))}</div>
@@ -239,7 +242,7 @@
     const status = document.getElementById('report-status');
     try {
       const [raidData, warSeasons, playerDirectory] = await Promise.all([
-        loadRaidSeasons(),
+        ViewedGuild.isDefaultGuild() ? loadRaidSeasons() : [],
         loadWars(),
         window.supabaseData.getPlayers({ skipPreflight: true })
       ]);
