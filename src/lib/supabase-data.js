@@ -137,6 +137,22 @@
     }));
   }
 
+  async function getGuildRoster(guildId) {
+    const db = getClient();
+    if (!db) throw new Error('Guild roster database is unavailable');
+    const { data, error } = await db.from('guild_rosters')
+      .select('guild_id, guild_name, synced_at, guild_roster_members(player_id)')
+      .eq('guild_id', guildId).maybeSingle();
+    if (error) throw new Error(`Could not load guild roster: ${error.message}`);
+    if (!data) return null;
+    return {
+      guildId: data.guild_id,
+      guildName: data.guild_name,
+      syncedAt: data.synced_at,
+      memberIds: data.guild_roster_members.map(member => member.player_id)
+    };
+  }
+
   // raid_seasons -> data/raid/manifest.json shape
   async function getRaidManifest() {
     const db = getClient();
@@ -403,6 +419,7 @@
   window.supabaseData = {
     getSiteData,
     getPlayers,
+    getGuildRoster,
     getRaidManifest,
     getRaidSeason,
     getRaidPlayerTotals,

@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { createAdminClient } = require('./lib/supabase-admin');
 const { upsertSeason } = require('./lib/raid-db');
+const { syncGuildRoster } = require('./lib/guild-roster');
 
 const API_BASE = 'https://api.tacticusgame.com/api/v1';
 const ROOT = path.join(__dirname, '..');
@@ -151,11 +152,12 @@ async function main() {
 
   const force = process.argv.includes('--force');
   const writeDb = shouldWriteToDatabase(process.argv);
-  const db = writeDb ? createAdminClient() : null;
-  if (writeDb && !db) throw new Error('Supabase admin credentials are required for --write-db');
+  const syncRoster = process.argv.includes('--sync-roster');
+  const db = writeDb || syncRoster ? createAdminClient() : null;
+  if ((writeDb || syncRoster) && !db) throw new Error('Supabase admin credentials are required for database sync');
   const dbResults = [];
   const syncSeason = async (payload) => {
-    if (!db) return;
+    if (!writeDb) return;
     try {
       const result = await upsertSeason(db, payload);
       dbResults.push(`season ${result.season}: ${result.entries} entries -> supabase`);
@@ -172,7 +174,12 @@ async function main() {
     const guildResponse = await apiGet('/guild', apiKey);
     guild = guildResponse?.guild || null;
   } catch (error) {
+    if (syncRoster) throw error;
     console.warn(`Guild lookup skipped: ${error.message}`);
+  }
+  if (syncRoster) {
+    const count = await syncGuildRoster(db, guild);
+    console.log(`Guild roster: synced ${count} members`);
   }
 
   const live = buildSeasonPayload(await apiGet('/guildRaid', apiKey), guild);

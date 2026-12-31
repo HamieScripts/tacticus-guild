@@ -1,7 +1,8 @@
 (function initReportCards() {
-  const RAID_WINDOW_SIZE = 6;
+  const SEASON_WINDOW_SIZE = 5;
   const numberFormat = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 });
-  let showAllTables = false;
+  let sortKey = 'name';
+  let sortDirection = 1;
 
   function escapeHtml(value) {
     return String(value ?? '')
@@ -17,7 +18,7 @@
     const seasons = (Array.isArray(manifest?.seasons) ? manifest.seasons : [])
       .slice()
       .sort((left, right) => Number(right.season) - Number(left.season))
-      .slice(0, RAID_WINDOW_SIZE + 1);
+      .slice(1, SEASON_WINDOW_SIZE + 2);
 
     const summaries = await window.supabaseData.getRaidPlayerSummaries(seasons.map(season => season.season));
     const bySeason = new Map(seasons.map(({ season, end, start }) => [season, {
@@ -31,7 +32,7 @@
     const archives = ViewedGuild.filterGuildWars(await window.supabaseData.listArchivedWars());
     const seasonGroups = window.ReportCardMetrics.selectWarSeasons(
       archives,
-      3
+      SEASON_WINDOW_SIZE
     );
 
     return Promise.all(seasonGroups.map(async (season, seasonIndex) => {
@@ -81,28 +82,8 @@
     return classes[grade] || classes.F;
   }
 
-  function getGradeLabel(grade, incomplete) {
-    return `${grade}${incomplete ? '*' : ''}`;
-  }
-
   function renderRowGrade(grade) {
     return `<span class="inline-flex min-w-8 justify-center rounded border px-1 text-[10px] font-bold ${getGradeClasses(grade)}">${escapeHtml(grade)}</span>`;
-  }
-
-  function compareRanks(left, right, field) {
-    const leftRank = left[field];
-    const rightRank = right[field];
-    if (!Number.isFinite(leftRank)) return Number.isFinite(rightRank) ? 1 : 0;
-    if (!Number.isFinite(rightRank)) return -1;
-    return leftRank - rightRank;
-  }
-
-  function compareHigherMetric(left, right, field) {
-    const leftValue = left[field];
-    const rightValue = right[field];
-    if (!Number.isFinite(leftValue)) return Number.isFinite(rightValue) ? 1 : 0;
-    if (!Number.isFinite(rightValue)) return -1;
-    return rightValue - leftValue;
   }
 
   function renderDamageChange(currentStats, previousStats, previousSeason) {
@@ -179,80 +160,96 @@
     return renderTable(['War', 'Score', 'Avg/token', 'Spent', 'Skill', 'Rank', 'Grade'], rows, 'No war data.', [1, 2, 3, 4, 5, 6]);
   }
 
-  function renderCards(cards, raidSeasons, olderRaidSeason, warSeasons, query) {
-    const normalizedQuery = query.trim().toLowerCase();
-    const sortMode = document.getElementById('report-sort').value;
-    const visibleCards = cards
-      .filter((card) => card.name.toLowerCase().includes(normalizedQuery))
-      .slice()
+  function reportUrl(playerId) {
+    const params = new URLSearchParams(window.location.search);
+    if (playerId) params.set('player', playerId);
+    else params.delete('player');
+    return `${window.location.pathname}?${params.toString()}`;
+  }
+
+  function gradeFor(card, key, metrics) {
+    if (key === 'war-overall') return { grade: card.warGrade, incomplete: card.warDataIncomplete };
+    if (key === 'raid-overall') return { grade: card.raidGrade, incomplete: card.raidDataIncomplete };
+    const [mode, index] = key.split('-');
+    if (mode === 'war') return metrics.warSeasonReports.get(Number(index))?.players.get(card.id);
+    return metrics.raidReports[Number(index)]?.players.get(card.id);
+  }
+
+  function renderSummary(metrics, warSeasons, query) {
+    const container = document.getElementById('report-cards');
+    const grades = ['A+', 'A', 'B', 'C', 'D', 'F'];
+    const visibleCards = metrics.cards.filter(card => card.name.toLowerCase().includes(query.trim().toLowerCase()))
       .sort((left, right) => {
         const byName = left.name.localeCompare(right.name, 'en', { sensitivity: 'base' });
-        if (sortMode === 'raid-rank') return compareRanks(left, right, 'raidRank') || byName;
-        if (sortMode === 'war-rank') return compareRanks(left, right, 'warRank') || byName;
-        if (sortMode === 'combined-average') return compareHigherMetric(left, right, 'combinedAveragePercentile') || byName;
-        if (sortMode === 'combined-rank') return compareRanks(left, right, 'combinedAverageRank') || byName;
-        return byName;
+        if (sortKey === 'name') return sortDirection * byName;
+        const a = grades.indexOf(gradeFor(left, sortKey, metrics)?.grade);
+        const b = grades.indexOf(gradeFor(right, sortKey, metrics)?.grade);
+        if (a < 0 || b < 0) return a < 0 && b < 0 ? byName : (a < 0 ? 1 : -1);
+        return sortDirection * (a - b) || byName;
       });
-    const container = document.getElementById('report-cards');
-    const status = document.getElementById('report-status');
-    const count = document.getElementById('report-count');
+    document.getElementById('report-count').textContent = `${visibleCards.length} of ${metrics.cards.length} players`;
+    document.getElementById('report-status').textContent = visibleCards.length ? '' : 'No players match that search.';
+    const warColumns = warSeasons.map((season, index) => ({ key: `war-${index}`, label: season.label }));
+    const raidColumns = metrics.raidReports.map((season, index) => ({ key: `raid-${index}`, label: `Season ${season.season}` }));
+    const columns = [...warColumns, { key: 'war-overall', label: 'War overall' },
+      ...raidColumns, { key: 'raid-overall', label: 'Raid overall' }];
+    const header = (key, label, sticky = false) => {
+      const sorted = sortKey === key;
+      const direction = sorted ? (sortDirection === 1 ? 'ascending' : 'descending') : 'none';
+      return `<th scope="col" aria-sort="${direction}" class="px-3 py-2 ${sticky ? 'sticky left-0 z-20 bg-slate-900' : ''}"><button type="button" data-sort="${key}" class="text-left hover:text-cyan-300">${escapeHtml(label)}${sorted ? (sortDirection === 1 ? ' ▲' : ' ▼') : ''}</button></th>`;
+    };
+    container.innerHTML = `<div class="overflow-x-auto rounded-lg border border-slate-700">
+      <table class="w-full min-w-max text-left text-sm">
+        <thead class="bg-slate-900 text-xs text-slate-300"><tr><th class="sticky left-0 z-20 bg-slate-900"></th><th colspan="${warColumns.length + 1}" scope="colgroup" class="px-3 py-2 text-center">Guild War</th><th colspan="${raidColumns.length + 1}" scope="colgroup" class="px-3 py-2 text-center">Guild Raid</th></tr>
+        <tr>${header('name', 'Player', true)}${columns.map(column => header(column.key, column.label)).join('')}</tr></thead>
+        <tbody>${visibleCards.map(card => `<tr class="border-t border-slate-800">
+          <th scope="row" class="sticky left-0 z-10 bg-slate-900 px-3 py-2"><a class="flex items-center gap-2 text-cyan-200 hover:text-white" href="${escapeHtml(reportUrl(card.id))}">${renderPlayerAvatar(card)}${escapeHtml(card.name)}</a></th>
+          ${columns.map(column => {
+            const result = gradeFor(card, column.key, metrics);
+            const grade = result?.grade || '—';
+            return `<td class="px-3 py-2 text-center">${renderRowGrade(grade)}${result?.incomplete && grade !== '—' ? '<span aria-label="incomplete participation">*</span>' : ''}</td>`;
+          }).join('')}
+        </tr>`).join('')}</tbody></table></div>`;
+  }
 
-    count.textContent = `${visibleCards.length} of ${cards.length} players`;
-    status.textContent = cards.length === 0
-      ? (ViewedGuild.isDefaultGuild()
-        ? 'No player activity was found in the selected periods.' : 'No data yet')
-      : (visibleCards.length === 0 ? 'No players match that search.' : '');
-    container.innerHTML = visibleCards.map((card) => `
-      <article class="min-w-0 rounded-lg border border-slate-700/80 bg-slate-900/80 p-3 shadow-lg shadow-black/20">
-        <header class="mb-2">
-          <div class="flex min-w-0 items-center gap-2.5">
-            ${renderPlayerAvatar(card)}
-            <h3 class="min-w-0 truncate text-base font-bold text-slate-100" title="${escapeHtml(card.name)}">${escapeHtml(card.name)}</h3>
-          </div>
-          <div class="mt-2 flex justify-center gap-8">
-            <div class="flex flex-col items-center gap-1">
-              <div class="flex h-14 w-14 items-center justify-center rounded-md border text-2xl font-black ${getGradeClasses(card.raidGrade)}" title="Average total damage across ${card.raidSeasonsPlayed} of ${card.raidSeasonCount} raid seasons">${escapeHtml(getGradeLabel(card.raidGrade, card.raidDataIncomplete))}</div>
-              <span class="text-[10px] font-bold uppercase text-slate-400">Raid</span>
-              ${ViewedGuild.isDefaultGuild() ? '' : '<span class="text-xs text-slate-400">No data yet</span>'}
-            </div>
-            <div class="flex flex-col items-center gap-1">
-              <div class="flex h-14 w-14 items-center justify-center rounded-md border text-2xl font-black ${getGradeClasses(card.warGrade)}" title="Average rank ${Number.isFinite(card.averageWarRank) ? card.averageWarRank.toFixed(1) : '—'} across ${card.warWarsPlayed} of ${card.warCount} wars">${escapeHtml(getGradeLabel(card.warGrade, card.warDataIncomplete))}</div>
-              <span class="text-[10px] font-bold uppercase text-slate-400">War</span>
-            </div>
-          </div>
-        </header>
-        <div class="mt-3 border-t border-slate-800 pt-3 ${showAllTables ? '' : 'hidden'}"${showAllTables ? '' : ' hidden'}>
-          <section aria-label="Raid performance">
-            <h4 class="mb-1 text-xs font-bold uppercase text-rose-200">Guild Raid</h4>
-            ${renderRaidTable(card, raidSeasons, olderRaidSeason)}
-          </section>
-          <section aria-label="War performance" class="mt-3 border-t border-slate-800 pt-2">
-            <h4 class="mb-1 text-xs font-bold uppercase text-cyan-200">Guild War</h4>
-            ${warSeasons.map((season) => `
-              <div class="mb-3 last:mb-0">
-                <h5 class="mb-1 text-[10px] font-bold uppercase text-slate-400">${escapeHtml(season.label)}</h5>
-                ${renderWarTable(card, season.wars)}
-              </div>`).join('') || '<p class="py-2 text-xs text-slate-500">No war data.</p>'}
-          </section>
-        </div>
-      </article>`).join('');
+  function renderDetail(card, metrics, olderRaidSeason, warSeasons) {
+    document.getElementById('report-search').closest('div').hidden = true;
+    document.getElementById('report-count').textContent = '';
+    document.getElementById('report-status').textContent = '';
+    document.getElementById('report-cards').innerHTML = `
+      <a class="mb-4 inline-block text-sm text-cyan-300 hover:text-white" href="${escapeHtml(reportUrl(null))}">← Back to players</a>
+      <article class="max-w-4xl rounded-lg border border-slate-700 bg-slate-900 p-4">
+        <header class="flex items-center gap-3">${renderPlayerAvatar(card)}<h3 class="text-xl font-bold">${escapeHtml(card.name)}</h3></header>
+        <p class="mt-3 text-sm">War overall: ${renderRowGrade(card.warGrade)}${card.warDataIncomplete && card.warGrade !== '—' ? '*' : ''} · Raid overall: ${renderRowGrade(card.raidGrade)}${card.raidDataIncomplete && card.raidGrade !== '—' ? '*' : ''}</p>
+        <section aria-label="Raid performance" class="mt-4"><h4 class="font-bold text-rose-200">Guild Raid</h4>${renderRaidTable(card, metrics.raidReports, olderRaidSeason)}</section>
+        <section aria-label="War performance" class="mt-4"><h4 class="font-bold text-cyan-200">Guild War</h4>
+          ${warSeasons.map(season => `<div class="mt-3"><h5 class="text-xs font-bold text-slate-400">${escapeHtml(season.label)}</h5>${renderWarTable(card, season.wars)}</div>`).join('') || '<p class="py-2 text-xs text-slate-500">No war data.</p>'}
+        </section>
+      </article>`;
   }
 
   async function initialize() {
     const status = document.getElementById('report-status');
     try {
-      const [raidData, warSeasons, playerDirectory] = await Promise.all([
+      const [raidData, warSeasons, playerDirectory, roster] = await Promise.all([
         ViewedGuild.isDefaultGuild() ? loadRaidSeasons() : [],
         loadWars(),
-        window.supabaseData.getPlayers({ skipPreflight: true })
+        window.supabaseData.getPlayers({ skipPreflight: true }),
+        window.supabaseData.getGuildRoster(ViewedGuild.getViewedGuild().id)
       ]);
-      const raidSeasons = raidData.slice(0, RAID_WINDOW_SIZE);
-      const olderRaidSeasonData = raidData[RAID_WINDOW_SIZE];
+      if (!roster) {
+        status.textContent = 'Guild roster unavailable: no successful sync has been recorded.';
+        document.getElementById('report-window').textContent = '';
+        return;
+      }
+      document.getElementById('roster-synced').textContent = `Roster synced ${new Date(roster.syncedAt).toLocaleString()}`;
+      const raidSeasons = raidData.slice(0, SEASON_WINDOW_SIZE);
+      const olderRaidSeasonData = raidData[SEASON_WINDOW_SIZE];
       const olderRaidSeason = olderRaidSeasonData
         ? window.ReportCardMetrics.buildRaidSeasonStats(olderRaidSeasonData)
         : null;
       const wars = warSeasons.flatMap((season) => season.wars);
-      const metrics = window.ReportCardMetrics.buildReportCards(raidSeasons, wars, playerDirectory || []);
+      const metrics = window.ReportCardMetrics.buildReportCards(raidSeasons, wars, playerDirectory || [], roster.memberIds);
       const reportWarSeasons = warSeasons.map((season, seasonIndex) => ({
         label: season.label,
         wars: metrics.warReports.filter((war) => war.seasonIndex === seasonIndex)
@@ -260,25 +257,29 @@
 
       const raidWindow = raidSeasons.map((season) => season.season).filter(Number.isFinite);
       const warWindow = reportWarSeasons.map((season) => season.label);
-      document.getElementById('report-window').textContent = `Raids ${raidWindow.join(', ') || 'unavailable'} · Wars ${warWindow.join(' · ') || 'unavailable'}`;
+      document.getElementById('report-window').textContent = `Completed seasons: ${warWindow.length} of 5 war · ${raidWindow.length} of 5 raid`;
 
       const search = document.getElementById('report-search');
-      const sort = document.getElementById('report-sort');
-      const tablesToggle = document.getElementById('report-toggle-all');
-      const tablesToggleLabel = document.getElementById('report-toggle-label');
-      const tablesToggleTrack = document.getElementById('report-toggle-track');
-      const tablesToggleThumb = document.getElementById('report-toggle-thumb');
-      const draw = () => renderCards(metrics.cards, metrics.raidReports, olderRaidSeason, reportWarSeasons, search.value);
+      const playerId = new URLSearchParams(window.location.search).get('player');
+      if (playerId) {
+        const card = metrics.cards.find(player => player.id === playerId);
+        if (!card) {
+          status.textContent = 'This player is not in the latest synced guild roster.';
+          return;
+        }
+        renderDetail(card, metrics, olderRaidSeason, reportWarSeasons);
+        return;
+      }
+      const draw = () => renderSummary(metrics, reportWarSeasons, search.value);
       search.addEventListener('input', draw);
-      sort.addEventListener('change', draw);
-      tablesToggle.addEventListener('click', () => {
-        showAllTables = !showAllTables;
-        tablesToggle.setAttribute('aria-checked', String(showAllTables));
-        tablesToggleLabel.textContent = showAllTables ? 'Hide all tables' : 'Show all tables';
-        tablesToggleTrack.classList.toggle('bg-slate-700', !showAllTables);
-        tablesToggleTrack.classList.toggle('bg-cyan-500', showAllTables);
-        tablesToggleThumb.classList.toggle('translate-x-4', showAllTables);
+      document.getElementById('report-cards').addEventListener('click', event => {
+        const button = event.target.closest('button[data-sort]');
+        if (!button) return;
+        const key = button.dataset.sort;
+        sortDirection = sortKey === key ? -sortDirection : 1;
+        sortKey = key;
         draw();
+        document.querySelector(`[data-sort="${key}"]`)?.focus();
       });
       draw();
     } catch (error) {

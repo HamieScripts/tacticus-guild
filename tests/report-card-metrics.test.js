@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const {
   buildRaidSeasonStats,
   buildWarStats,
+  buildWarSeasonReports,
   buildReportCards,
   selectWarSeasons
 } = require('../src/lib/report-card-metrics');
@@ -53,6 +54,18 @@ test('raid totals include bomb damage but average and activity count only tokens
       { player_id: 'player-2', total_damage: '2000', battle_damage: '2000', tokens: '1' }
     ]
   }), report);
+});
+
+test('a raid record without damage is not graded as participation', () => {
+  const report = buildRaidSeasonStats({
+    season: 112,
+    entries: [
+      { userId: 'active', damageDealt: 100, damageType: 'Physical' },
+      { userId: 'inactive', damageDealt: 0, damageType: 'Physical' }
+    ]
+  });
+  assert.equal(report.players.get('active').grade, 'A+');
+  assert.equal(report.players.get('inactive').grade, '—');
 });
 
 test('war stats include only our guild, deduplicate battle IDs, and apply skill rating rules', () => {
@@ -291,4 +304,38 @@ test('selects the latest completed war season', () => {
     selectWarSeasons(archives, 1)[0].entries.map((entry) => entry.key),
     ['war-oct30', 'war-oct28', 'war-oct25']
   );
+});
+
+test('excludes an ongoing war season until six wars or five days have passed', () => {
+  const now = Date.parse('2026-12-31T12:00:00Z');
+  const war = (day, hour = 0) => ({
+    key: `${day}-${hour}`,
+    start: `2026-12-${day}T${String(hour).padStart(2, '0')}:00:00Z`,
+    end: `2026-12-${day}T${String(hour).padStart(2, '0')}:00:00Z`
+  });
+  const ongoing = [war('30'), war('28'), war('01')];
+  assert.deepEqual(selectWarSeasons(ongoing, 5, now).map(season => season.entries.length), [1]);
+  const six = [war('30'), war('28'), war('26'), war('24'), war('22'), war('20')];
+  assert.equal(selectWarSeasons(six, 5, now)[0].entries.length, 6);
+  assert.equal(selectWarSeasons([war('25')], 5, now).length, 1);
+});
+
+test('war season grades use all participating players and flag missing wars', () => {
+  const reports = buildWarSeasonReports([
+    { seasonIndex: 0, players: new Map([['a', { rank: 1, tokens: 1 }], ['b', { rank: 2, tokens: 1 }]]) },
+    { seasonIndex: 0, players: new Map([['b', { rank: 1, tokens: 1 }]]) }
+  ]);
+  const season = reports.get(0);
+  assert.equal(season.players.get('a').grade, 'A+');
+  assert.equal(season.players.get('a').incomplete, true);
+  assert.equal(season.players.get('b').grade, 'A');
+  assert.equal(season.players.get('b').incomplete, false);
+});
+
+test('report cards include the synced roster rather than historical non-members', () => {
+  const raid = [{ season: 111, entries: [{ userId: 'former', damageDealt: 100, damageType: 'Physical' }] }];
+  const report = buildReportCards(raid, [], [{ id: 'known', name: 'Known' }], ['known', 'new']);
+  assert.deepEqual(report.cards.map(card => card.id), ['known', 'new']);
+  assert.equal(report.cards[1].name, 'Unknown player (new)');
+  assert.equal(report.cards[1].raidGrade, '—');
 });

@@ -14,7 +14,7 @@ A Guild Wars analytics and team composition dashboard for the game *Praetorians 
 | `guild-raid.html` | Guild Raid season — boss encounters by tier, attacks, and per-player damage |
 | `guild-teams.html` | Team composition library and builder |
 | `player-page.html` | Per-player average attack/defense scores with scatter plots |
-| `report-cards.html` | Recent raid and war performance cards |
+| `report-cards.html` | Guild roster with recent raid and war grades and individual reports |
 
 ## Skill Ratings
 
@@ -128,12 +128,20 @@ The schema (players, raid_seasons, raid_entries) lives in
 security; writes go through the service-role key.
 
 - `players` — player directory (id, name, avatar)
+- `guild_rosters` and `guild_roster_members` — latest synced roster; departed
+  players remain in the player directory and historical results
 - `raid_seasons` — one row per season, including summary columns (entries,
   players, damage, start, end) that mirror `data/raid/manifest.json`
 - `raid_entries` — one row per boss attack, with the full lineup flattened
   onto the row: `unit_id_1`..`unit_id_5` / `unit_1_power`..`unit_5_power`
   plus `mow_unit_id` / `mow_power`. `guild_id` (the guild tag) scopes each
   row so other guilds can be added later.
+
+Apply the [guild roster migration](supabase/migrations/20261231000000_guild_rosters.sql)
+before running the hourly **Refresh guild data** workflow. It uses the existing
+guild API key and Supabase service-role secrets. Run it manually to initialize
+the roster; a failed refresh preserves the previous snapshot. Reports show the
+sync time or an unavailable message when no roster has been synced.
 
 The data-driven pages read from Supabase in the browser via
 `src/lib/supabase-config.js` (public anon key) and `src/lib/supabase-data.js`,

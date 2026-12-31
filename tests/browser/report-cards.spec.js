@@ -35,9 +35,86 @@ test('unfinished data pages are directly reachable with a viewed guild in produc
     if (url.origin !== productionOrigin || !url.pathname.startsWith(sitePrefix)) return route.abort();
     return route.fulfill({ path: join(sitePath, decodeURIComponent(url.pathname.slice(sitePrefix.length))) });
   });
+
   for (const path of ['guild-teams.html', 'player-page.html']) {
     await page.goto(`${productionOrigin}/tacticus-guild/${path}?guild=${guild}`);
     await expect(page).toHaveURL(new RegExp(`${path}\\?guild=${guild}$`));
     await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
   }
+});
+
+test('roster summary sorts grades and links to a detailed report', async ({ page }) => {
+    const alice = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    const bob = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+    const unknown = 'cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+    await page.route('**/*', async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname === '/rest/v1/guilds') return route.fulfill({ json: [] });
+      if (url.pathname.endsWith('/src/lib/supabase-data.js')) {
+        return route.fulfill({
+          contentType: 'application/javascript',
+          body: `window.supabaseData = {
+            getGuildRoster: async () => ({ syncedAt: '2026-12-31T12:00:00Z', memberIds: ${JSON.stringify([alice, bob, unknown])} }),
+            getPlayers: async () => [{ id: '${alice}', name: 'Alice' }, { id: '${bob}', name: 'Bob' }],
+            getRaidManifest: async () => ({ seasons: [9,8,7,6,5,4,3].map(season => ({season})) }),
+            getRaidPlayerSummaries: async seasons => seasons.flatMap(season => [
+              { season, player_id: '${alice}', total_damage: 100, battle_damage: 100, tokens: 1 },
+              { season, player_id: '${bob}', total_damage: 50, battle_damage: 50, tokens: 1 }
+            ]),
+            listArchivedWars: async () => [{
+              key: 'war', start: '2020-01-01T00:00:00Z', end: '2020-01-02T00:00:00Z',
+              guilds: [{ guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5' }],
+              data: { eventResults: [{ eventResultType: 'SUCCESS', eventResponseData: {
+                guildData: [{ guildId: '16551a8e-b3b6-4093-a046-fc1e2c7cdfd5', teamIndex: 1 }],
+                playerData: [],
+                activityLogs: [{ id: 'battle', type: 'battleFinished', userId: '${alice}', teamIndex: 1, score: 100 }]
+              }}] }
+            }]
+          };`
+        });
+
+      }
+      const sitePrefix = '/tacticus-guild/';
+      if (url.origin !== productionOrigin || !url.pathname.startsWith(sitePrefix)) return route.abort();
+      return route.fulfill({ path: join(sitePath, decodeURIComponent(url.pathname.slice(sitePrefix.length))) });
+    });
+
+    await page.goto(reportCardsUrl);
+    const table = page.getByRole('table');
+    await expect(table.getByRole('row')).toHaveCount(5);
+    await expect(table.getByRole('columnheader', { name: 'Season 8' })).toBeVisible();
+    await expect(table.getByRole('columnheader', { name: 'Season 4' })).toBeVisible();
+    await expect(table.getByRole('columnheader', { name: 'Season 9' })).toHaveCount(0);
+    await expect(table.getByRole('columnheader', { name: /2020-01-01 to 2020-01-02/ })).toBeVisible();
+    await expect(table.locator('tbody tr').filter({ hasText: 'Alice' })).toContainText('A+');
+    await expect(page.getByText('Unknown player (cccccccc)')).toBeVisible();
+    await table.getByRole('button', { name: 'Raid overall' }).click();
+    await table.getByRole('button', { name: 'Raid overall' }).click();
+    await expect(table.locator('tbody tr').first()).toContainText('Bob');
+    await expect(table.locator('tbody tr').last()).toContainText('Unknown player');
+
+    await page.getByRole('link', { name: 'Alice' }).click();
+    await expect(page.getByRole('heading', { name: 'Alice' })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Raid performance' })).toBeVisible();
+    await page.getByRole('link', { name: /Back to players/ }).click();
+    await expect(page.getByRole('link', { name: 'Alice' })).toBeVisible();
+});
+
+test('a viewed guild without a synced roster shows an unavailable state', async ({ page }) => {
+  const guild = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname === '/rest/v1/guilds') return route.fulfill({ json: [{ id: guild, name: 'Other Guild' }] });
+    if (url.pathname.endsWith('/src/lib/supabase-data.js')) {
+      return route.fulfill({
+        contentType: 'application/javascript',
+        body: 'window.supabaseData = { getGuildRoster: async () => null, getPlayers: async () => [], listArchivedWars: async () => [] };'
+      });
+    }
+    const sitePrefix = '/tacticus-guild/';
+    if (url.origin !== productionOrigin || !url.pathname.startsWith(sitePrefix)) return route.abort();
+    return route.fulfill({ path: join(sitePath, decodeURIComponent(url.pathname.slice(sitePrefix.length))) });
+  });
+  await page.goto(`${productionOrigin}/tacticus-guild/report-cards.html?guild=${guild}`);
+  await expect(page.getByRole('status').filter({ hasText: 'Guild roster unavailable' })).toBeVisible();
 });
