@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798679723,
+  "fetchedOn": 1798683540,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -2893,6 +2893,90 @@
       "machineOfWarDetails": {
         "unitId": "thousDaemonPrince",
         "power": 3107
+      }
+    },
+    {
+      "userId": "2140e769-888d-49c0-95e0-68ec21cd80a3",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 91947,
+      "damageType": "Battle",
+      "remainingHp": 1109800,
+      "maxHp": 7500000,
+      "startedOn": 1798680701,
+      "completedOn": 1798680846,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 214936
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 322264
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 340604
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 76394
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 203062
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 1312
+      }
+    },
+    {
+      "userId": "260cfd81-b5de-433e-bc13-cb5f9a08b137",
+      "tier": 4,
+      "set": 1,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss11Boss1TauRiptide",
+      "type": "Riptide",
+      "rarity": "Legendary",
+      "damageDealt": 527123,
+      "damageType": "Battle",
+      "remainingHp": 582677,
+      "maxHp": 7500000,
+      "startedOn": 1798681798,
+      "completedOn": 1798681980,
+      "heroDetails": [
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 643305
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 775290
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 628159
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 935505
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 900992
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 713700
       }
     }
   ]
