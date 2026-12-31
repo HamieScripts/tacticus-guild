@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798740987,
+  "fetchedOn": 1798748079,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -4660,6 +4660,150 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 2080
+      }
+    },
+    {
+      "userId": "411a05f6-d596-4c08-8707-702a16caf9c8",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 8652,
+      "damageType": "Bomb",
+      "remainingHp": 515078,
+      "maxHp": 1000000,
+      "startedOn": 1798745545,
+      "completedOn": 1798745545,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "411a05f6-d596-4c08-8707-702a16caf9c8",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 153185,
+      "damageType": "Battle",
+      "remainingHp": 361893,
+      "maxHp": 1000000,
+      "startedOn": 1798745551,
+      "completedOn": 1798745770,
+      "heroDetails": [
+        {
+          "unitId": "astraCreed",
+          "power": 521367
+        },
+        {
+          "unitId": "darkaAzrael",
+          "power": 109305
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 714002
+        },
+        {
+          "unitId": "eldarRanger",
+          "power": 870298
+        },
+        {
+          "unitId": "eldarAutarch",
+          "power": 158167
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "astraOrdnanceBattery",
+        "power": 1396
+      }
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 276832,
+      "damageType": "Battle",
+      "remainingHp": 85061,
+      "maxHp": 1000000,
+      "startedOn": 1798746172,
+      "completedOn": 1798746388,
+      "heroDetails": [
+        {
+          "unitId": "custoBladeChampion",
+          "power": 1025311
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 801637
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 767753
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 272947
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 494574
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 518336
+      }
+    },
+    {
+      "userId": "2c3c6126-aeed-49c2-8104-c0606402e091",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 85061,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 1000000,
+      "startedOn": 1798746752,
+      "completedOn": 1798746862,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 182320
+        },
+        {
+          "unitId": "genesKelermorph",
+          "power": 484160
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 884233
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 231580
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 263370
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 73768
       }
     }
   ]
