@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798737221,
+  "fetchedOn": 1798740987,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -4534,6 +4534,132 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 1324
+      }
+    },
+    {
+      "userId": "2c79743d-be0f-4db6-a4dd-39c5193e835a",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 158007,
+      "damageType": "Battle",
+      "remainingHp": 676751,
+      "maxHp": 1000000,
+      "startedOn": 1798737181,
+      "completedOn": 1798737291,
+      "heroDetails": [
+        {
+          "unitId": "necroDestroyer",
+          "power": 569558
+        },
+        {
+          "unitId": "adeptCelestine",
+          "power": 576182
+        },
+        {
+          "unitId": "ultraTitus",
+          "power": 601688
+        },
+        {
+          "unitId": "deathBlightlord",
+          "power": 593672
+        },
+        {
+          "unitId": "tyranDeathleaper",
+          "power": 543902
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 1324
+      }
+    },
+    {
+      "userId": "c62ee67f-0a9e-4e29-8861-320e57788e6c",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss2OrksNob",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 283614,
+      "damageType": "Battle",
+      "remainingHp": 716386,
+      "maxHp": 1000000,
+      "startedOn": 1798738955,
+      "completedOn": 1798739168,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 171387
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 113138
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 595986
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 583967
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 925840
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 109028
+      }
+    },
+    {
+      "userId": "171e7d15-8cda-4251-aa07-d2c4cb12e6a0",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss4MiniBoss1OrksBigMek",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 153021,
+      "damageType": "Battle",
+      "remainingHp": 523730,
+      "maxHp": 1000000,
+      "startedOn": 1798740515,
+      "completedOn": 1798740586,
+      "heroDetails": [
+        {
+          "unitId": "spaceBlackmane",
+          "power": 219801
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 205586
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 188050
+        },
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 369523
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 180484
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 2080
       }
     }
   ]
