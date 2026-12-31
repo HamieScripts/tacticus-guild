@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798694119,
+  "fetchedOn": 1798698183,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -3265,6 +3265,66 @@
       "machineOfWarDetails": {
         "unitId": "blackForgefiend",
         "power": 129
+      }
+    },
+    {
+      "userId": "4c0fc249-5935-4090-a6c2-e07341b833e5",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 9717,
+      "damageType": "Bomb",
+      "remainingHp": 9910119,
+      "maxHp": 10000000,
+      "startedOn": 1798695059,
+      "completedOn": 1798695059,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "4c0fc249-5935-4090-a6c2-e07341b833e5",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss10MiniBoss1AdmecMarshall",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 676132,
+      "damageType": "Battle",
+      "remainingHp": 123868,
+      "maxHp": 800000,
+      "startedOn": 1798695079,
+      "completedOn": 1798695370,
+      "heroDetails": [
+        {
+          "unitId": "thousAhriman",
+          "power": 439982
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 717338
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 767447
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 781167
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 674280
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 166322
       }
     }
   ]
