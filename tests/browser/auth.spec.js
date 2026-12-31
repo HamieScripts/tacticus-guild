@@ -118,7 +118,7 @@ test('a failed OAuth callback leaves public guild search usable and reports the 
   await page.goto(`/index.html?guild=${guild}#access_token=invalid&refresh_token=invalid&expires_in=3600&token_type=bearer`);
   await expect(page.getByText(/sign-in.*failed/i)).toBeVisible();
   await expect(page).not.toHaveURL(/access_token=/);
-  await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+  await expect(page).toHaveTitle(/Other Guild/);
   await openMenu(page);
   await page.getByRole('button', { name: 'Switch guild' }).click();
   await page.getByRole('searchbox', { name: /search guilds/i }).fill('other');
@@ -192,7 +192,7 @@ for (const callback of [
     await stubPublicData(page);
     await page.goto(`/index.html${callback.replace('GUILD', guild)}`);
     await expect(page.getByText('Sign-in was cancelled or failed. Please try again.')).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+    await expect(page).toHaveTitle(/Other Guild/);
     const url = new URL(page.url());
     expect(url.pathname).toBe('/index.html');
     expect(url.searchParams.get('guild')).toBe(guild);

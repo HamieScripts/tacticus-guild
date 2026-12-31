@@ -147,7 +147,7 @@ test('switching Guild clears obsolete battle filters and browser history restore
 test('a recorded Guild without wars shows No data yet without borrowing another Guild’s battles', async ({ page }) => {
   const requests = await stubBattles(page);
   await page.goto(`${log}?guild=${empty}`);
-  await expect(page.getByRole('heading', { name: 'Empty Guild', exact: true })).toBeVisible();
+  await expect(page).toHaveTitle(/Empty Guild/);
   await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
   await expect(page.locator('#battle-filter-guild')).toHaveValue(empty);
   await expect(page.locator('#battle-log-list article')).toHaveCount(0);

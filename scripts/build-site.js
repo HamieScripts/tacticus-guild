@@ -35,6 +35,7 @@ function renderWarPage(view) {
   html = html.replace("const topView = params.get('warView') === 'log' ? 'log' : 'season';", `const topView = '${view}';`);
   if (isLog) {
     html = html.replace(/<body\b([^>]*)>/, '<body$1 data-page="battle-log">')
+      .replace('>Guild Wars</h1>', '>Battle Log</h1>')
       .replace('id="war-top-panel-log" class="hidden"', 'id="war-top-panel-log"')
       .replace('>Guild Wars</h2>', '>Battle Log</h2>')
       .replace('>Showing 0 logs</p>', ' role="status">Loading battle log...</p>');

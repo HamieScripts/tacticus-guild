@@ -95,10 +95,17 @@
     return Number.isNaN(parsed) ? null : Math.round(parsed / 1000);
   }
 
-  async function fetchAll(queryFactory) {
+  async function fetchAll(queryFactory, { retryServerErrors = false } = {}) {
     const rows = [];
     for (let from = 0; ; from += PAGE_SIZE) {
-      const { data, error } = await queryFactory().range(from, from + PAGE_SIZE - 1);
+      let result;
+      for (let attempt = 0; ; attempt += 1) {
+        result = await queryFactory().range(from, from + PAGE_SIZE - 1);
+        if (!retryServerErrors || !result.error || ![500, 502, 503, 504].includes(result.status) || attempt === 2) break;
+        console.warn(`[Supabase] Raid summaries failed (${result.status}); retrying (${attempt + 1}/2): ${result.error.message}`);
+        await new Promise(resolve => setTimeout(resolve, 250 * (2 ** attempt)));
+      }
+      const { data, error } = result;
       if (error) throw new Error(error.message);
       rows.push(...data);
       if (data.length < PAGE_SIZE) return rows;
@@ -277,7 +284,7 @@
         .select('season,player_id,season_time,total_damage,battle_damage,tokens')
         .order('season').order('player_id');
       return seasons ? query.in('season', seasons) : query;
-    });
+    }, { retryServerErrors: true });
   }
 
   async function getRaidPlayerTotals() {

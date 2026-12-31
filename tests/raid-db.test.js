@@ -1,7 +1,36 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
 const { upsertSeason } = require('../scripts/lib/raid-db');
 const { shouldWriteToDatabase } = require('../scripts/fetch-guild-raid');
+
+test('raid summaries retry only the failed page without duplicating earlier rows', async () => {
+  const ranges = [];
+  const delays = [];
+  const warnings = [];
+  const firstPage = Array.from({ length: 1000 }, (_, index) => ({ player_id: String(index), season: 8 }));
+  const query = {
+    select: () => query, order: () => query, in: () => query,
+    range: async (from, to) => {
+      ranges.push([from, to]);
+      if (ranges.length === 2) return { status: 503, error: { message: 'unavailable' } };
+      return { status: 200, data: from === 0 ? firstPage : [{ player_id: 'last', season: 8 }] };
+    },
+  };
+  const context = {
+    window: {}, SUPABASE_URL: 'https://example.test', SUPABASE_ANON_KEY: 'test',
+    supabase: { createClient: () => ({ from: () => query }) },
+    console: { warn: message => warnings.push(message) },
+    setTimeout: (resolve, delay) => { delays.push(delay); resolve(); },
+  };
+  vm.runInNewContext(fs.readFileSync(require.resolve('../src/lib/supabase-data'), 'utf8'), context);
+  const rows = await context.window.supabaseData.getRaidPlayerSummaries([8]);
+  assert.deepEqual(Array.from(rows), [...firstPage, { player_id: 'last', season: 8 }]);
+  assert.deepEqual(ranges, [[0, 999], [1000, 1999], [1000, 1999]]);
+  assert.deepEqual(delays, [250]);
+  assert.equal(warnings.length, 1);
+});
 
 test('raid fetching writes to the database only when explicitly requested', () => {
   assert.equal(shouldWriteToDatabase([]), false);

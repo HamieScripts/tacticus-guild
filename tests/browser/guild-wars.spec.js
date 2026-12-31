@@ -34,7 +34,7 @@ test('season views show only the viewed opponent guild wars from its side', asyn
     };`,
   }));
   await page.goto(`/guild-wars.html?guild=${opponent}&dataset=${otherArchive}`);
-  await expect(page.getByRole('heading', { name: 'German Funsport' })).toBeVisible();
+  await expect(page).toHaveTitle(/German Funsport/);
   await expect(page.getByText('No data yet', { exact: true })).toBeHidden();
   await expect(page.locator('#war-opponent-select option')).toHaveCount(1);
   await expect(page.locator('#war-opponent-select')).toContainText('Praetorians of Terra');
@@ -65,7 +65,7 @@ test('season views distinguish an empty guild from an archive catalog failure', 
   });
   try {
     await page.goto(`/guild-wars.html?guild=${guild}`);
-    await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+    await expect(page).toHaveTitle(/Other Guild/);
     await expect(page.getByText('No data yet', { exact: true })).toBeHidden();
     await expect(page.locator('.site-scroll')).toBeHidden();
   } finally {

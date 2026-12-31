@@ -91,9 +91,7 @@
     let guilds = [];
     let homeGuildId = null;
     let catalogReady = false;
-    const heading = header.querySelector('h1');
     const originalTitle = document.title;
-    const originalHeading = heading.textContent;
     const notice = document.createElement('p');
     notice.className = 'guild-view-notice';
     notice.setAttribute('role', 'status');
@@ -121,12 +119,6 @@
     function showGuild(guild, unavailable) {
       if (!unavailable) ViewedGuild.setViewedGuild(guild);
       const name = unavailable ? 'Guild unavailable' : guild.name;
-      if (originalHeading === DEFAULT_GUILD.name) heading.textContent = name;
-      else {
-        heading.textContent = !unavailable && guild.id === DEFAULT_GUILD.id ? originalHeading : `${originalHeading} — ${name}`;
-        const label = header.querySelector('p');
-        if (label) label.textContent = name;
-      }
       document.title = originalTitle.replace(DEFAULT_GUILD.name, name);
       const awaitingWars = isWarSeasonsPage && !unavailable && guild.id !== DEFAULT_GUILD.id;
       const noData = unavailable || (guild.id !== DEFAULT_GUILD.id && !isHomePage && !awaitingWars && !supportsWarData);
@@ -214,7 +206,6 @@
           document.documentElement.setAttribute('data-guild-empty', '');
           delete document.documentElement.dataset.guildPending;
           document.title = originalTitle.replace(DEFAULT_GUILD.name, 'Guild unavailable');
-          heading.textContent = 'Guild unavailable';
           resolveGuildReady(false);
         }
       });

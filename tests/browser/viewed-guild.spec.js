@@ -18,21 +18,59 @@ async function openGuildPicker(page) {
   await page.getByRole('button', { name: 'Switch guild' }).click();
 }
 
-test('production navigation exposes Guild Teams, Player Stats and Report Cards', async ({ page, baseURL }) => {
+test('production navigation exposes only released pages', async ({ page, baseURL }) => {
   await page.route('http://guild.example/**', route =>
     route.fetch({ url: `${baseURL}${new URL(route.request().url()).pathname}` })
       .then(response => route.fulfill({ response })));
   await stubGuilds(page);
-  for (const path of ['index.html', 'guild-wars.html', 'guild-wars-battle-log.html', 'guild-raid.html', 'guild-teams.html', 'player-page.html']) {
+  for (const path of ['index.html', 'guild-wars.html', 'guild-wars-battle-log.html', 'guild-raid.html', 'guild-teams.html', 'player-page.html', 'report-cards.html']) {
     await page.goto(`http://guild.example/${path}`);
     const nav = page.getByRole('navigation', { name: 'Primary' });
-    for (const name of ['Guild Teams', 'Player Stats', 'Report Cards']) {
+    for (const name of ['Home', 'Guild Wars', 'Guild Raid', 'Report Cards']) {
       await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+    }
+    for (const name of ['Guild Teams', 'Player Stats']) {
+      await expect(nav.getByRole('link', { name, exact: true })).toBeHidden();
     }
   }
   await page.goto('http://guild.example/index.html');
-  for (const name of ['Guild Teams', 'Player Stats', 'Report Cards']) {
+  for (const name of ['Guild Wars', 'Guild Raid', 'Player Report Cards']) {
     await expect(page.locator('.site-scroll').getByRole('link', { name })).toBeVisible();
+  }
+  for (const name of ['Guild Teams', 'Player Stats']) {
+    await expect(page.locator('.site-scroll').getByRole('link', { name })).toBeHidden();
+  }
+});
+
+test('local navigation retains unfinished pages', async ({ page }) => {
+  await stubGuilds(page);
+  await page.goto('/index.html');
+  const nav = page.getByRole('navigation', { name: 'Primary' });
+  for (const name of ['Guild Teams', 'Player Stats', 'Report Cards']) {
+    await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  }
+});
+
+test('headers show page titles rather than the viewed guild', async ({ page }) => {
+  await stubGuilds(page);
+  const titles = {
+    'index.html': 'Home',
+    'guild-wars.html': 'Guild Wars',
+    'guild-wars-battle-log.html': 'Battle Log',
+    'guild-raid.html': 'Guild Raids',
+    'guild-teams.html': 'Guild Teams',
+    'player-page.html': 'Player Stats',
+    'report-cards.html': 'Player Report Cards',
+  };
+  for (const guild of [praetorians, other]) {
+    for (const [path, title] of Object.entries(titles)) {
+      await page.goto(`/${path}?guild=${guild}`);
+      await expect.poll(() => page.evaluate(() => ViewedGuild.getViewedGuild().id)).toBe(guild);
+      const header = page.locator('.site-header');
+      await expect(header.getByRole('heading', { level: 1 })).toHaveText(title);
+      await expect(header).not.toContainText('Praetorians of Terra');
+      await expect(header).not.toContainText('Other Guild');
+    }
   }
 });
 
@@ -43,7 +81,7 @@ test('searches and selects a recorded guild from navigation', async ({ page }) =
   await page.getByRole('searchbox', { name: /search guilds/i }).fill('other');
   await page.getByRole('button', { name: /Other Guild.*partial/i }).click();
   await expect(page).toHaveURL(new RegExp(`guild=${other}`));
-  await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+  await expect(page).toHaveTitle(/Other Guild/);
   await expect.poll(() => page.evaluate(() => ViewedGuild.getViewedGuild().id)).toBe(other);
 });
 
@@ -99,7 +137,7 @@ test('preserves the viewed guild in links and browser history with unrelated que
   await expect(page).toHaveURL(new RegExp(`guild-wars.html\\?tab=time&guild=${other}`));
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(`guild-wars.html\\?tab=time&guild=${praetorians}$`));
-  await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();
+  await expect(page).toHaveTitle(/Praetorians of Terra/);
   await page.goForward();
   await expect(page.getByText('No data yet', { exact: true })).toBeVisible();
 });
@@ -109,7 +147,6 @@ test('reports unavailable guilds and never shows another guild’s data', async 
   for (const path of ['guild-wars.html', 'guild-wars-battle-log.html', 'guild-raid.html', 'guild-teams.html', 'player-page.html', 'report-cards.html']) {
     await page.goto(`/${path}?guild=${other}`);
     await expect(page).toHaveTitle(/Other Guild/);
-    await expect(page.getByRole('heading', { name: /Other Guild/ }).first()).toBeVisible();
     if (path === 'report-cards.html') {
       await expect(page.getByRole('status').filter({ hasText: 'Guild roster unavailable' })).toBeVisible();
     } else {

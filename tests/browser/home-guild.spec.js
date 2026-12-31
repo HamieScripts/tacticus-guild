@@ -53,7 +53,7 @@ test('a User sets and changes their Home Guild, and the site opens on it', async
 
   await page.goto('/index.html?tab=time');
   await expect(page).toHaveURL(new RegExp(`tab=time&guild=${other}$`));
-  await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+  await expect(page).toHaveTitle(/Other Guild/);
 
   await page.goto(`/index.html?guild=${third}`);
   await menu(page).click();
@@ -71,7 +71,7 @@ test('?guild= wins over the Home Guild, and viewing never changes it', async ({ 
     await page.goto(`/index.html?guild=${id}`);
     await menu(page).click();
     await expect(indicator(page)).toHaveText('Home Guild: Other Guild');
-    await expect(page.getByRole('heading', { name: names[id] === '[TW] Praetorians of Terra' ? 'Praetorians of Terra' : names[id] })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => ViewedGuild.getViewedGuild().id)).toBe(id);
     expect(new URL(page.url()).searchParams.get('guild')).toBe(id);
   }
   expect(saved.guildId).toBe(other);
@@ -110,7 +110,7 @@ test('a User without a Home Guild sees Praetorians of Terra', async ({ page }) =
   await page.goto('/index.html');
   await menu(page).click();
   await expect(save(page)).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();
+  await expect(page).toHaveTitle(/Praetorians of Terra/);
   expect(new URL(page.url()).searchParams.get('guild')).toBe(praetorians);
 });
 
@@ -155,7 +155,7 @@ test('signing in to save a Home Guild completes the requested save once', async 
   expect(saved.guildId).toBe(other);
   expect(saves).toBe(1);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+  await expect(page).toHaveTitle(/Other Guild/);
   expect(saves).toBe(1);
 });
 
@@ -193,7 +193,7 @@ test('a stalled then failing Home Guild lookup leaves public pages usable', asyn
   }
   await menu(page).click();
   await expect(indicator(page)).toHaveText('Home Guild could not be loaded.');
-  await expect(page.getByRole('heading', { name: 'Praetorians of Terra' })).toBeVisible();
+  await expect(page).toHaveTitle(/Praetorians of Terra/);
   expect(new URL(page.url()).searchParams.get('guild')).toBe(praetorians);
 });
 
@@ -217,7 +217,7 @@ test('a Home Guild lookup that succeeds after the loading timeout still opens th
     release();
   }
   await expect(page).toHaveURL(new RegExp(`guild=${other}`));
-  await expect(page.getByRole('heading', { name: 'Other Guild' })).toBeVisible();
+  await expect(page).toHaveTitle(/Other Guild/);
 });
 
 test('a failed save is reported and keeps the previous Home Guild', async ({ page }) => {
