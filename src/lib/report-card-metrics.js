@@ -74,8 +74,9 @@
     players.forEach((player) => {
       player.averageDamage = player.tokens > 0 ? player.battleDamage / player.tokens : 0;
     });
-    assignGrades([...players.values()], 'totalDamage', 'grade', 'rank');
-    addPercentiles(players, 'totalDamage');
+    const activePlayers = new Map([...players.entries()].filter(([, player]) => player.totalDamage > 0));
+    assignGrades([...players.values()], 'totalDamage', 'grade', 'rank', false, player => player.totalDamage > 0);
+    addPercentiles(activePlayers, 'totalDamage');
 
     return {
       season: Number(data?.season),
@@ -94,7 +95,7 @@
     return Number.isFinite(start) && Number.isFinite(end) ? { start, end } : null;
   }
 
-  function selectWarSeasons(archives = [], seasonLimit = 3) {
+  function selectWarSeasons(archives = [], seasonLimit = 3, now = Date.now()) {
     const entries = [];
 
     (Array.isArray(archives) ? archives : []).forEach((dataset) => {
@@ -117,7 +118,10 @@
       previousStart = entry.start;
     });
 
-    return groups.slice(0, seasonLimit).map((entries, index) => {
+    const completed = groups.filter((entries, index) => (
+      index > 0 || entries.length >= 6 || now - entries[0].end >= 5 * 86400000
+    ));
+    return completed.slice(0, seasonLimit).map((entries, index) => {
       const start = entries.at(-1)?.start || entries[0]?.start;
       const end = entries[0]?.end;
       const startDate = new Date(start).toISOString().slice(0, 10);
@@ -125,6 +129,27 @@
       const seasonName = index === 0 ? 'Latest completed season' : `Completed war season ${index}`;
       return { label: `${seasonName} (${startDate} to ${endDate})`, start, end, isCurrent: false, entries };
     });
+  }
+
+  function buildWarSeasonReports(warReports) {
+    const seasons = new Map();
+    warReports.forEach(war => {
+      if (!seasons.has(war.seasonIndex)) seasons.set(war.seasonIndex, { wars: [], players: new Map() });
+      seasons.get(war.seasonIndex).wars.push(war);
+    });
+    seasons.forEach(season => {
+      season.wars.forEach(war => war.players.forEach((stats, userId) => {
+        if (!Number.isFinite(stats.rank) || stats.tokens <= 0) return;
+        if (!season.players.has(userId)) season.players.set(userId, { userId, ranks: [] });
+        season.players.get(userId).ranks.push(stats.rank);
+      }));
+      season.players.forEach(player => {
+        player.averageRank = player.ranks.reduce((total, rank) => total + rank, 0) / player.ranks.length;
+        player.incomplete = player.ranks.length < season.wars.length;
+      });
+      assignGrades([...season.players.values()], 'averageRank', 'grade', 'rank', true);
+    });
+    return seasons;
   }
 
   function buildWarStats(data, label = 'War') {
@@ -195,7 +220,7 @@
     return { label, players };
   }
 
-  function buildReportCards(raidSeasons, wars, playerDirectory = []) {
+  function buildReportCards(raidSeasons, wars, playerDirectory = [], rosterIds = null) {
     const nameMap = new Map();
     const profileMap = new Map();
     (Array.isArray(playerDirectory) ? playerDirectory : []).forEach((player) => {
@@ -222,7 +247,7 @@
       if (!cards.has(userId)) {
         cards.set(userId, {
           id: userId,
-          name: nameMap.get(userId) || userId,
+          name: nameMap.get(userId) || (Array.isArray(rosterIds) ? `Unknown player (${userId.slice(0, 8)})` : userId),
           avatarUnitId: profileMap.get(userId)?.avatarUnitId || '',
           avatarFrameId: profileMap.get(userId)?.avatarFrameId || '',
           activityTokens: 0,
@@ -250,10 +275,12 @@
       });
     });
 
+    if (Array.isArray(rosterIds)) rosterIds.forEach(ensurePlayer);
+    const roster = Array.isArray(rosterIds) ? new Set(rosterIds) : null;
     const topPlayers = [...cards.values()]
-      .filter((card) => activeWarPlayers.has(card.id))
+      .filter((card) => roster ? roster.has(card.id) : activeWarPlayers.has(card.id))
       .sort((left, right) => right.activityTokens - left.activityTokens || left.name.localeCompare(right.name))
-      .slice(0, 30)
+      .slice(0, roster ? undefined : 30)
       .map((card) => {
         const seasonsPlayed = card.raids.filter((entry) => entry.stats.totalDamage > 0);
         const totalDamage = seasonsPlayed.reduce((total, entry) => total + entry.stats.totalDamage, 0);
@@ -299,13 +326,14 @@
 
     topPlayers.sort((left, right) => left.name.localeCompare(right.name, 'en', { sensitivity: 'base' }));
 
-    return { raidReports, warReports, cards: topPlayers };
+    return { raidReports, warReports, warSeasonReports: buildWarSeasonReports(warReports), cards: topPlayers };
   }
 
   const api = {
     percentileRank,
     buildRaidSeasonStats,
     buildWarStats,
+    buildWarSeasonReports,
     buildReportCards,
     selectWarSeasons
   };
