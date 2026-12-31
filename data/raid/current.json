@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798719574,
+  "fetchedOn": 1798722879,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -3733,6 +3733,126 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 18784
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 109990,
+      "damageType": "Battle",
+      "remainingHp": 6145275,
+      "maxHp": 10000000,
+      "startedOn": 1798722232,
+      "completedOn": 1798722501,
+      "heroDetails": [
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 770590
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 785371
+        },
+        {
+          "unitId": "blackTerminator",
+          "power": 344670
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 367182
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 39869
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 10766,
+      "damageType": "Bomb",
+      "remainingHp": 6134509,
+      "maxHp": 10000000,
+      "startedOn": 1798722565,
+      "completedOn": 1798722565,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 8426,
+      "damageType": "Bomb",
+      "remainingHp": 6126083,
+      "maxHp": 10000000,
+      "startedOn": 1798722585,
+      "completedOn": 1798722585,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "86dc308e-8ca0-4470-ae78-ced2ef219eea",
+      "tier": 4,
+      "set": 2,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss10Boss1AdmecBelisarius",
+      "type": "BelisariusRW",
+      "rarity": "Legendary",
+      "damageDealt": 557015,
+      "damageType": "Battle",
+      "remainingHp": 5569068,
+      "maxHp": 10000000,
+      "startedOn": 1798722622,
+      "completedOn": 1798722802,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 652746
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 688826
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 717167
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 531741
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 881458
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 489346
       }
     }
   ]
