@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798780514,
+  "fetchedOn": 1798784657,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -6176,6 +6176,150 @@
         "unitId": "blackForgefiend",
         "power": 16415
       }
+    },
+    {
+      "userId": "a736e5fd-6a0b-4137-9ec0-526345cd6e96",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 392324,
+      "damageType": "Battle",
+      "remainingHp": 646921,
+      "maxHp": 1200000,
+      "startedOn": 1798783785,
+      "completedOn": 1798784089,
+      "heroDetails": [
+        {
+          "unitId": "custoTrajann",
+          "power": 685806
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 820554
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 766366
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 673649
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 810151
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 152768
+      }
+    },
+    {
+      "userId": "4c0fc249-5935-4090-a6c2-e07341b833e5",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 522813,
+      "damageType": "Battle",
+      "remainingHp": 677187,
+      "maxHp": 1200000,
+      "startedOn": 1798784129,
+      "completedOn": 1798784348,
+      "heroDetails": [
+        {
+          "unitId": "blackPossession",
+          "power": 717338
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 439982
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 767447
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 674280
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 781167
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 166322
+      }
+    },
+    {
+      "userId": "4c0fc249-5935-4090-a6c2-e07341b833e5",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 2,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss2DarkaCompanion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 677187,
+      "damageType": "Battle",
+      "remainingHp": 0,
+      "maxHp": 1200000,
+      "startedOn": 1798784377,
+      "completedOn": 1798784601,
+      "heroDetails": [
+        {
+          "unitId": "blackPossession",
+          "power": 717338
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 439982
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 767447
+        },
+        {
+          "unitId": "bloodMephiston",
+          "power": 674280
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 781167
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 166322
+      }
+    },
+    {
+      "userId": "4c0fc249-5935-4090-a6c2-e07341b833e5",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 10582,
+      "damageType": "Bomb",
+      "remainingHp": 14989418,
+      "maxHp": 15000000,
+      "startedOn": 1798784635,
+      "completedOn": 1798784635,
+      "heroDetails": [],
+      "machineOfWarDetails": null
     }
   ]
 }
