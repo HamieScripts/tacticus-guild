@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798812913,
+  "fetchedOn": 1798816482,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -6856,6 +6856,90 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 127322
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 135030,
+      "damageType": "Battle",
+      "remainingHp": 13235853,
+      "maxHp": 15000000,
+      "startedOn": 1798812649,
+      "completedOn": 1798812925,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 785371
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 770590
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 39869
+      }
+    },
+    {
+      "userId": "10a562a2-a23e-4b4c-bac1-f6bb3e13bafb",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 132117,
+      "damageType": "Battle",
+      "remainingHp": 13103736,
+      "maxHp": 15000000,
+      "startedOn": 1798812969,
+      "completedOn": 1798813303,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 785371
+        },
+        {
+          "unitId": "necroOverlord",
+          "power": 770590
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 545678
+        },
+        {
+          "unitId": "admecRuststalker",
+          "power": 647221
+        },
+        {
+          "unitId": "tauMarksman",
+          "power": 692247
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "necroReanimator",
+        "power": 39869
       }
     }
   ]
