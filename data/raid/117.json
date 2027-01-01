@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798769966,
+  "fetchedOn": 1798773499,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -5803,6 +5803,108 @@
       "machineOfWarDetails": {
         "unitId": "deathCrawler",
         "power": 127322
+      }
+    },
+    {
+      "userId": "2ced1809-940f-4ea3-a99a-64a858f7926c",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 601165,
+      "damageType": "Battle",
+      "remainingHp": 2640070,
+      "maxHp": 10400000,
+      "startedOn": 1798772781,
+      "completedOn": 1798772973,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 528675
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 675861
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 500330
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 426312
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 656246
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 85605
+      }
+    },
+    {
+      "userId": "185f6148-857c-436d-980a-f64f606df3d2",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 10214,
+      "damageType": "Bomb",
+      "remainingHp": 2629856,
+      "maxHp": 10400000,
+      "startedOn": 1798773072,
+      "completedOn": 1798773072,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "185f6148-857c-436d-980a-f64f606df3d2",
+      "tier": 4,
+      "set": 3,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss4Boss1OrksGhazghkull",
+      "type": "Ghazghkull",
+      "rarity": "Legendary",
+      "damageDealt": 245003,
+      "damageType": "Battle",
+      "remainingHp": 2384853,
+      "maxHp": 10400000,
+      "startedOn": 1798773097,
+      "completedOn": 1798773268,
+      "heroDetails": [
+        {
+          "unitId": "tyranWingedPrime",
+          "power": 399311
+        },
+        {
+          "unitId": "eldarFarseer",
+          "power": 132114
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 561059
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 198960
+        },
+        {
+          "unitId": "astraOrdnance",
+          "power": 171121
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 43254
       }
     }
   ]
