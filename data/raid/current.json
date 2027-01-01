@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798791528,
+  "fetchedOn": 1798794997,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -6356,6 +6356,66 @@
       "completedOn": 1798788980,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "171e7d15-8cda-4251-aa07-d2c4cb12e6a0",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 9280,
+      "damageType": "Bomb",
+      "remainingHp": 637641,
+      "maxHp": 1200000,
+      "startedOn": 1798793532,
+      "completedOn": 1798793532,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "171e7d15-8cda-4251-aa07-d2c4cb12e6a0",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 227335,
+      "damageType": "Battle",
+      "remainingHp": 410306,
+      "maxHp": 1200000,
+      "startedOn": 1798793538,
+      "completedOn": 1798793648,
+      "heroDetails": [
+        {
+          "unitId": "spaceBlackmane",
+          "power": 219801
+        },
+        {
+          "unitId": "blackHaarken",
+          "power": 205586
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 188050
+        },
+        {
+          "unitId": "bloodDeathCompany",
+          "power": 369523
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 601876
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 2080
+      }
     }
   ]
 }
