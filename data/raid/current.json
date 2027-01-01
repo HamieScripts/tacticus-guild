@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798809249,
+  "fetchedOn": 1798812913,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -6713,6 +6713,150 @@
       "completedOn": 1798809239,
       "heroDetails": [],
       "machineOfWarDetails": null
+    },
+    {
+      "userId": "44751b86-013b-4f72-becb-7726038c3e5d",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 607465,
+      "damageType": "Battle",
+      "remainingHp": 14038164,
+      "maxHp": 15000000,
+      "startedOn": 1798809356,
+      "completedOn": 1798809685,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 887601
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 718514
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 906661
+        },
+        {
+          "unitId": "bloodDante",
+          "power": 604900
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 734271
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 548075
+      }
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 9056,
+      "damageType": "Bomb",
+      "remainingHp": 14645629,
+      "maxHp": 15000000,
+      "startedOn": 1798809660,
+      "completedOn": 1798809660,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "813de1fc-b1c3-415c-bf4c-54970123bc73",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 490588,
+      "damageType": "Battle",
+      "remainingHp": 13547576,
+      "maxHp": 15000000,
+      "startedOn": 1798809667,
+      "completedOn": 1798809861,
+      "heroDetails": [
+        {
+          "unitId": "blackPossession",
+          "power": 870260
+        },
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 733063
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 820854
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 982287
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 616927
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "thousDaemonPrince",
+        "power": 602966
+      }
+    },
+    {
+      "userId": "667d435c-4668-4676-a002-e533709f1cc6",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 176693,
+      "damageType": "Battle",
+      "remainingHp": 13370883,
+      "maxHp": 15000000,
+      "startedOn": 1798811066,
+      "completedOn": 1798811203,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 945568
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 743036
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 849218
+        },
+        {
+          "unitId": "admecMarshall",
+          "power": 525116
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 475585
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 127322
+      }
     }
   ]
 }
