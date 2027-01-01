@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798794997,
+  "fetchedOn": 1798802004,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -6416,6 +6416,123 @@
         "unitId": "blackForgefiend",
         "power": 2080
       }
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 9645,
+      "damageType": "Bomb",
+      "remainingHp": 400661,
+      "maxHp": 1200000,
+      "startedOn": 1798799658,
+      "completedOn": 1798799658,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "735797d5-c9c1-4788-8395-f3a66f408995",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 306874,
+      "damageType": "Battle",
+      "remainingHp": 93787,
+      "maxHp": 1200000,
+      "startedOn": 1798799662,
+      "completedOn": 1798799822,
+      "heroDetails": [
+        {
+          "unitId": "orksWarboss",
+          "power": 538590
+        },
+        {
+          "unitId": "worldKharn",
+          "power": 404621
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 671402
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 305016
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 441522
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 656
+      }
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 9947,
+      "damageType": "Bomb",
+      "remainingHp": 14961452,
+      "maxHp": 15000000,
+      "startedOn": 1798801396,
+      "completedOn": 1798801396,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "129ec564-5fd6-402d-a981-c50d6623ae35",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 1,
+      "encounterType": "SideBoss",
+      "unitId": "GuildBoss12MiniBoss1DarkaTerminator",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 45160,
+      "damageType": "Battle",
+      "remainingHp": 48627,
+      "maxHp": 1200000,
+      "startedOn": 1798801436,
+      "completedOn": 1798801618,
+      "heroDetails": [
+        {
+          "unitId": "thousInfernalMaster",
+          "power": 165384
+        },
+        {
+          "unitId": "tyranNeurothrope",
+          "power": 262451
+        },
+        {
+          "unitId": "thousAhriman",
+          "power": 166282
+        },
+        {
+          "unitId": "blackPossession",
+          "power": 360071
+        },
+        {
+          "unitId": "blackAbaddon",
+          "power": 224398
+        }
+      ],
+      "machineOfWarDetails": null
     }
   ]
 }
