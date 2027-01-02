@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798906429,
+  "fetchedOn": 1798909959,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -9298,6 +9298,108 @@
       "machineOfWarDetails": {
         "unitId": "ultraDreadnought",
         "power": 1216
+      }
+    },
+    {
+      "userId": "b29d75a2-5540-4ded-9383-998307fa1a4a",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 255305,
+      "damageType": "Battle",
+      "remainingHp": 1605729,
+      "maxHp": 15000000,
+      "startedOn": 1798908031,
+      "completedOn": 1798908243,
+      "heroDetails": [
+        {
+          "unitId": "worldKharn",
+          "power": 801637
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 1025311
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 272947
+        },
+        {
+          "unitId": "emperExultant",
+          "power": 767753
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 796987
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 518336
+      }
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 9813,
+      "damageType": "Bomb",
+      "remainingHp": 1595916,
+      "maxHp": 15000000,
+      "startedOn": 1798908917,
+      "completedOn": 1798908917,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "8485b330-6671-46b7-a258-9a2ed7d0e5f0",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 241857,
+      "damageType": "Battle",
+      "remainingHp": 1354059,
+      "maxHp": 15000000,
+      "startedOn": 1798908921,
+      "completedOn": 1798909061,
+      "heroDetails": [
+        {
+          "unitId": "emperExultant",
+          "power": 892580
+        },
+        {
+          "unitId": "custoTrajann",
+          "power": 534322
+        },
+        {
+          "unitId": "custoVexilusPraetor",
+          "power": 419215
+        },
+        {
+          "unitId": "custoBladeChampion",
+          "power": 941060
+        },
+        {
+          "unitId": "orksWarboss",
+          "power": 779582
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "tyranBiovore",
+        "power": 99685
       }
     }
   ]
