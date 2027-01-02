@@ -1,5 +1,5 @@
 {
-  "fetchedOn": 1798909959,
+  "fetchedOn": 1798917101,
   "season": 117,
   "seasonConfigId": "guild_boss_season_config_3",
   "guild": {
@@ -9400,6 +9400,66 @@
       "machineOfWarDetails": {
         "unitId": "tyranBiovore",
         "power": 99685
+      }
+    },
+    {
+      "userId": "d0f556f1-7b07-406a-8d96-3050507f74c7",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 9909,
+      "damageType": "Bomb",
+      "remainingHp": 1344150,
+      "maxHp": 15000000,
+      "startedOn": 1798916235,
+      "completedOn": 1798916235,
+      "heroDetails": [],
+      "machineOfWarDetails": null
+    },
+    {
+      "userId": "d0f556f1-7b07-406a-8d96-3050507f74c7",
+      "tier": 4,
+      "set": 4,
+      "encounterIndex": 0,
+      "encounterType": "Boss",
+      "unitId": "GuildBoss12Boss1DarkaLion",
+      "type": "Lion",
+      "rarity": "Legendary",
+      "damageDealt": 39937,
+      "damageType": "Battle",
+      "remainingHp": 1304213,
+      "maxHp": 15000000,
+      "startedOn": 1798916243,
+      "completedOn": 1798916386,
+      "heroDetails": [
+        {
+          "unitId": "blackHaarken",
+          "power": 790991
+        },
+        {
+          "unitId": "necroDestroyer",
+          "power": 437952
+        },
+        {
+          "unitId": "blackTerminator",
+          "power": 587727
+        },
+        {
+          "unitId": "eldarMauganRa",
+          "power": 585213
+        },
+        {
+          "unitId": "ultraTigurius",
+          "power": 396774
+        }
+      ],
+      "machineOfWarDetails": {
+        "unitId": "blackForgefiend",
+        "power": 105260
       }
     }
   ]
